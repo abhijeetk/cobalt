@@ -598,6 +598,40 @@ TEST_F(StarboardRendererTest, GetMediaTimeReportsSeekTimeAfterBackwardSeek) {
   EXPECT_EQ(renderer_->GetMediaTime(), base::Milliseconds(20500));
 }
 
+TEST_F(StarboardRendererTest, FlushDoesNotReportBufferingHaveNothing) {
+  SbPlayer player = InitializeWithAudioAndVideo();
+  ASSERT_NO_FATAL_FAILURE(StartPlayback(player));
+  EXPECT_CALL(renderer_client_,
+              OnBufferingStateChange(BUFFERING_HAVE_ENOUGH,
+                                     BUFFERING_CHANGE_REASON_UNKNOWN));
+  player_status_cb_(player, context_, kSbPlayerStatePresenting, seek_ticket_);
+  task_environment_.RunUntilIdle();
+  testing::Mock::VerifyAndClearExpectations(&renderer_client_);
+
+  // Like RendererImpl, the renderer doesn't report BUFFERING_HAVE_NOTHING
+  // while it flushes and seeks.
+  EXPECT_CALL(renderer_client_, OnBufferingStateChange(_, _)).Times(0);
+  base::MockOnceClosure flush_cb;
+  EXPECT_CALL(flush_cb, Run());
+  renderer_->Flush(flush_cb.Get());
+  task_environment_.RunUntilIdle();
+
+  constexpr base::TimeDelta kSeekTime = base::Seconds(20);
+  int ticket = SB_PLAYER_INITIAL_TICKET;
+  EXPECT_CALL(mock_sbplayer_interface_, Seek(player, kSeekTime, _))
+      .WillOnce(SaveArg<2>(&ticket));
+  renderer_->StartPlayingFrom(kSeekTime);
+  task_environment_.RunUntilIdle();
+  testing::Mock::VerifyAndClearExpectations(&renderer_client_);
+
+  // The client gets BUFFERING_HAVE_ENOUGH once the SbPlayer presents again.
+  EXPECT_CALL(renderer_client_,
+              OnBufferingStateChange(BUFFERING_HAVE_ENOUGH,
+                                     BUFFERING_CHANGE_REASON_UNKNOWN));
+  player_status_cb_(player, context_, kSbPlayerStatePresenting, ticket);
+  task_environment_.RunUntilIdle();
+}
+
 TEST_F(StarboardRendererTest, StatisticsReportBytesDecodedAsDeltas) {
   SbPlayer player = InitializeWithAudioAndVideo();
   ASSERT_NO_FATAL_FAILURE(StartPlayback(player));

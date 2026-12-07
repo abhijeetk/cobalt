@@ -434,13 +434,11 @@ void StarboardRenderer::Flush(base::OnceClosure flush_cb) {
   // Reset |playback_rate_| after PrepareForSeek().
   playback_rate_ = 0.0;
 
-  if (buffering_state_ != BUFFERING_HAVE_NOTHING) {
-    buffering_state_ = BUFFERING_HAVE_NOTHING;
-    task_runner_->PostTask(
-        FROM_HERE,
-        base::BindOnce(&StarboardRenderer::OnBufferingStateChange,
-                       weak_factory_.GetWeakPtr(), buffering_state_));
-  }
+  // GetMediaTime() reports the seek time while |buffering_state_| is
+  // BUFFERING_HAVE_NOTHING. Like RendererImpl, don't report this to the
+  // client: the report could arrive after the pipeline has completed the
+  // seek, and would then lower the ready state before the SbPlayer presents.
+  buffering_state_ = BUFFERING_HAVE_NOTHING;
 
   // The function can be called when there are in-flight Demuxer::Read() calls
   // posted in OnDemuxerStreamRead(), we will wait until they are completed.

@@ -167,6 +167,9 @@ constexpr int64_t kSeekTimeout = 5'000'000;      // 5s
 constexpr int64_t kSettleTime = 1'000'000;  // 1s
 constexpr int kSeekTicket = 1;
 constexpr int kSecondSeekTicket = 2;
+// Non-zero, so it differs from the position before the seek.
+constexpr int64_t kSeekTarget = 1'250'000;  // 1.25s
+constexpr int64_t kSeekTolerance = 25'000;  // 25ms
 
 std::string GetFixtureUrl(const char* relative_path) {
   const std::string path = starboard::PrependContentPath(relative_path);
@@ -430,6 +433,26 @@ TEST_F(SbUrlPlayerPrepareTest, BackToBackSeeksReportPresentingOnce) {
                                              kLastSeekTicket, kSeekTimeout));
   DrainCallbacksFor(kSettleTime);
   EXPECT_EQ(CountPlayerState(kSbPlayerStatePresenting, kLastSeekTicket), 1);
+}
+
+TEST_F(SbUrlPlayerPrepareTest, GetInfoReportsSeekTargetOnceSeekIsIssued) {
+  ASSERT_NO_FATAL_FAILURE(CreatePlayer(kFixturePath));
+  ASSERT_NO_FATAL_FAILURE(WaitForPlayerState(
+      kSbPlayerStateInitialized, SB_PLAYER_INITIAL_TICKET, kPrepareTimeout));
+
+  SbPlayerSeek(player_, kSeekTarget, kSeekTicket);
+
+  // Like SbPlayerPrivateImpl::Seek(), the target is reported as soon as
+  // SbPlayerSeek() returns, before the seek completes.
+  SbPlayerInfo info = {};
+  SbPlayerGetInfo(player_, &info);
+  EXPECT_EQ(info.current_media_timestamp, kSeekTarget);
+
+  ASSERT_NO_FATAL_FAILURE(
+      WaitForPlayerState(kSbPlayerStatePresenting, kSeekTicket, kSeekTimeout));
+  SbPlayerGetInfo(player_, &info);
+  EXPECT_NEAR(info.current_media_timestamp, kSeekTarget, kSeekTolerance);
+  EXPECT_TRUE(errors().empty());
 }
 
 #endif  // BUILDFLAG(IS_IOS_TVOS)

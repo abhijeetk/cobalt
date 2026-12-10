@@ -434,13 +434,12 @@ void StarboardRenderer::Flush(base::OnceClosure flush_cb) {
   // Reset |playback_rate_| after PrepareForSeek().
   playback_rate_ = 0.0;
 
-  if (buffering_state_ != BUFFERING_HAVE_NOTHING) {
-    buffering_state_ = BUFFERING_HAVE_NOTHING;
-    task_runner_->PostTask(
-        FROM_HERE,
-        base::BindOnce(&StarboardRenderer::OnBufferingStateChange,
-                       weak_factory_.GetWeakPtr(), buffering_state_));
-  }
+  // Like RendererImpl, do not report BUFFERING_HAVE_NOTHING to the client on
+  // Flush(): the pipeline ends a seek on the next BUFFERING_HAVE_ENOUGH, and a
+  // HAVE_NOTHING arriving after the pipeline seek completes would end the seek
+  // in Blink at HAVE_CURRENT_DATA, before the SbPlayer presents. The state is
+  // kept so that GetMediaTime() reports |seek_time_| until then.
+  buffering_state_ = BUFFERING_HAVE_NOTHING;
 
   // The function can be called when there are in-flight Demuxer::Read() calls
   // posted in OnDemuxerStreamRead(), we will wait until they are completed.

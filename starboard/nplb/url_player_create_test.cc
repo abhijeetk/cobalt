@@ -455,6 +455,21 @@ TEST_F(SbUrlPlayerPrepareTest, GetInfoReportsSeekTargetOnceSeekIsIssued) {
   EXPECT_TRUE(errors().empty());
 }
 
+TEST_F(SbUrlPlayerPrepareTest, GetInfoIgnoresSeekBeforeInitialized) {
+  ASSERT_NO_FATAL_FAILURE(CreatePlayer(kFixturePath));
+
+  SbPlayerSeek(player_, kSeekTarget, kSeekTicket);
+
+  ASSERT_NO_FATAL_FAILURE(WaitForPlayerState(
+      kSbPlayerStateInitialized, SB_PLAYER_INITIAL_TICKET, kPrepareTimeout));
+
+  // The ignored seek leaves the paused player at the start.
+  SbPlayerInfo info = {};
+  SbPlayerGetInfo(player_, &info);
+  EXPECT_LT(info.current_media_timestamp, kSeekTarget);
+  EXPECT_TRUE(errors().empty());
+}
+
 #endif  // BUILDFLAG(IS_IOS_TVOS)
 
 }  // namespace

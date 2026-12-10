@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <unistd.h>
+
 #include <algorithm>
 #include <string>
 #include <utility>
@@ -170,6 +172,11 @@ constexpr int kSecondSeekTicket = 2;
 // Non-zero, so it differs from the position before the seek.
 constexpr int64_t kSeekTarget = 1'250'000;  // 1.25s
 constexpr int64_t kSeekTolerance = 25'000;  // 25ms
+// SbPlayerGetInfo() is expected to be inexpensive. AVPlayer reads used to
+// block it for 20 to 70ms after a rate change or a seek.
+constexpr int64_t kGetInfoBudget = 10'000;     // 10ms
+constexpr int64_t kGetInfoPollTime = 300'000;  // 300ms
+constexpr int64_t kGetInfoInterval = 5'000;    // 5ms
 
 std::string GetFixtureUrl(const char* relative_path) {
   const std::string path = starboard::PrependContentPath(relative_path);
@@ -296,6 +303,23 @@ class SbUrlPlayerPrepareTest : public ::testing::Test {
   }
 
   const std::vector<SbPlayerError>& errors() const { return errors_; }
+
+  // Calls SbPlayerGetInfo() off the main thread, as StarboardRenderer does,
+  // for |duration| while the main loop runs, and returns the longest call.
+  int64_t GetLongestGetInfoFor(int64_t duration) {
+    int64_t longest = 0;
+    starboard::RunTestBlockingAction([&] {
+      const int64_t end = starboard::CurrentMonotonicTime() + duration;
+      while (starboard::CurrentMonotonicTime() < end) {
+        SbPlayerInfo info = {};
+        const int64_t start = starboard::CurrentMonotonicTime();
+        SbPlayerGetInfo(player_, &info);
+        longest = std::max(longest, starboard::CurrentMonotonicTime() - start);
+        usleep(kGetInfoInterval);
+      }
+    });
+    return longest;
+  }
 
   SbPlayer player_ = kSbPlayerInvalid;
 
@@ -467,6 +491,28 @@ TEST_F(SbUrlPlayerPrepareTest, GetInfoIgnoresSeekBeforeInitialized) {
   SbPlayerInfo info = {};
   SbPlayerGetInfo(player_, &info);
   EXPECT_LT(info.current_media_timestamp, kSeekTarget);
+  EXPECT_TRUE(errors().empty());
+}
+
+TEST_F(SbUrlPlayerPrepareTest, GetInfoDoesNotBlockOnRateChangeOrSeek) {
+  ASSERT_NO_FATAL_FAILURE(CreatePlayer(kFixturePath));
+  ASSERT_NO_FATAL_FAILURE(WaitForPlayerState(
+      kSbPlayerStateInitialized, SB_PLAYER_INITIAL_TICKET, kPrepareTimeout));
+
+  ASSERT_TRUE(SbPlayerSetPlaybackRate(player_, 1.0));
+  EXPECT_LT(GetLongestGetInfoFor(kGetInfoPollTime), kGetInfoBudget)
+      << "after the playback rate was set to 1.";
+
+  SbPlayerSeek(player_, kSeekTarget, kSeekTicket);
+  EXPECT_LT(GetLongestGetInfoFor(kGetInfoPollTime), kGetInfoBudget)
+      << "after a seek while playing.";
+
+  ASSERT_TRUE(SbPlayerSetPlaybackRate(player_, 0.0));
+  EXPECT_LT(GetLongestGetInfoFor(kGetInfoPollTime), kGetInfoBudget)
+      << "after the playback rate was set to 0.";
+
+  ASSERT_NO_FATAL_FAILURE(
+      WaitForPlayerState(kSbPlayerStatePresenting, kSeekTicket, kSeekTimeout));
   EXPECT_TRUE(errors().empty());
 }
 

@@ -720,7 +720,10 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
 }
 
 - (NSTimeInterval)currentDate {
-  return _player.currentItem.currentDate.timeIntervalSince1970;
+  // Called from SbPlayerGetInfo(), which must not block, but
+  // AVPlayerItem.currentDate blocks like AVPlayer.currentTime. Nothing reads
+  // SbPlayerInfo.start_date on tvOS, so no date is reported.
+  return 0;
 }
 
 - (NSInteger)duration {

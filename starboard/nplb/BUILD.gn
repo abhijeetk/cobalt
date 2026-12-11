@@ -417,7 +417,10 @@ test("nplb") {
   }
 
   if (is_ios && target_platform == "tvos") {
-    sources += [ "url_player_create_test.cc" ]
+    sources += [
+      "url_player_create_test.cc",
+      "url_player_item_notification_test.mm",
+    ]
     deps += [ ":url_player_test_data" ]
 
     if (is_internal_build) {

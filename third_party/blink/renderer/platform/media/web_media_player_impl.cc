@@ -4,6 +4,9 @@
 
 #include "third_party/blink/renderer/platform/media/web_media_player_impl.h"
 
+#include <time.h>
+#define ABH_US() (clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 1000)
+
 #include <algorithm>
 #include <cmath>
 #include <limits>
@@ -1108,6 +1111,7 @@ void WebMediaPlayerImpl::OnFrozen() {
 void WebMediaPlayerImpl::Seek(double seconds) {
   DVLOG(1) << __func__ << "(" << seconds << "s)";
   DCHECK(main_task_runner_->BelongsToCurrentThread());
+  LOG(INFO) << "[ABHIJEET][SEEK] WMPI::Seek " << seconds << " ready_state=" << ready_state_ << " mono_us=" << ABH_US();
   DoSeek(base::Seconds(seconds), true);
 }
 
@@ -1818,6 +1822,7 @@ void WebMediaPlayerImpl::OnCdmAttached(bool success) {
 void WebMediaPlayerImpl::OnPipelineSeeked(bool time_updated) {
   TRACE_EVENT2("media", "WebMediaPlayerImpl::OnPipelineSeeked", "target",
                seek_time_.InSecondsF(), "id", media_player_id_);
+  LOG(INFO) << "[ABHIJEET][SEEK] WMPI::OnPipelineSeeked target=" << seek_time_ << " ready_state=" << ready_state_ << " mono_us=" << ABH_US();
   seeking_ = false;
   seek_time_ = base::TimeDelta();
 
@@ -2296,8 +2301,11 @@ void WebMediaPlayerImpl::OnBufferingStateChangeInternal(
 
   // Ignore buffering state changes caused by back-to-back seeking, so as not
   // to assume the second seek has finished when it was only the first seek.
-  if (pipeline_controller_->IsPendingSeek())
+  if (pipeline_controller_->IsPendingSeek()) {
+    LOG(INFO) << "[ABHIJEET][SEEK] WMPI::OnBufferingStateChange IGNORED (IsPendingSeek) state=" << state << " mono_us=" << ABH_US();
     return;
+  }
+  LOG(INFO) << "[ABHIJEET][SEEK] WMPI::OnBufferingStateChange HANDLED state=" << state << " ready_state=" << ready_state_ << " should_notify_time_changed=" << should_notify_time_changed_ << " media_time=" << pipeline_controller_->GetMediaTime() << " mono_us=" << ABH_US();
 
   media_log_->AddEvent<MediaLogEvent::kBufferingStateChanged>(
       media::SerializableBufferingState<

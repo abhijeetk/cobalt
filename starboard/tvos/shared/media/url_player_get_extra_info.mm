@@ -13,6 +13,8 @@
 // limitations under the License.
 
 #import <Foundation/Foundation.h>
+#include <pthread.h>  // [ABHIJEET] PROBE
+#include <time.h>     // [ABHIJEET] PROBE
 
 #include "starboard/common/log.h"
 #include "starboard/player.h"
@@ -33,7 +35,19 @@ void SbUrlPlayerGetExtraInfo(SbPlayer player,
     SB_DCHECK([playerManager isUrlPlayer:player]);
     SBDApplicationPlayer* applicationPlayer =
         [playerManager applicationPlayerForStarboardPlayer:player];
+    // [ABHIJEET] PROBE: time the loadedTimeRanges read.
+    const uint64_t abh0 = clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 1000;
     NSRange bufferRange = applicationPlayer.bufferRange;
+    const uint64_t abh1 = clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 1000;
+    static int abhCalls = 0;
+    if (abh1 - abh0 > 1000 || (++abhCalls % 50) == 0) {
+      SB_LOG(INFO) << "[ABHIJEET][SEEK] PROBE extrainfo bufferRange_us="
+                   << (abh1 - abh0) << " start_us=" << bufferRange.location
+                   << " len_us=" << bufferRange.length << " calls=" << abhCalls
+                   << " mono_us=" << abh1
+                   << " main=" << (NSThread.isMainThread ? 1 : 0)
+                   << " tid=" << pthread_mach_thread_np(pthread_self());
+    }
     out_url_player_info->buffer_start_timestamp = bufferRange.location;
     out_url_player_info->buffer_duration = bufferRange.length;
   }

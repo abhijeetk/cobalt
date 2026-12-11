@@ -14,6 +14,9 @@
 
 #include "media/starboard/starboard_renderer.h"
 
+#include <time.h>
+#define ABH_US() (clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 1000)
+
 #include "base/barrier_closure.h"
 #include "base/containers/flat_map.h"
 #include "base/feature_list.h"
@@ -431,11 +434,16 @@ void StarboardRenderer::Flush(base::OnceClosure flush_cb) {
     LOG(WARNING) << "StarboardRenderer::Flush() called without an "
                     "SbPlayerBridge, state="
                  << state_;
+    LOG(INFO) << "[ABHIJEET][SEEK] StarboardRenderer::Flush NULL BRIDGE, "
+                 "running flush_cb"
+              << " mono_us=" << ABH_US();
     std::move(flush_cb).Run();
     return;
   }
 
   LOG(INFO) << "Flushing StarboardRenderer.";
+  LOG(INFO) << "[ABHIJEET][SEEK] StarboardRenderer::Flush buffering_state="
+            << buffering_state_ << " mono_us=" << ABH_US();
 
   // Prepares the |player_bridge_| for Seek(), the |player_bridge_| won't
   // request more data from us before Seek() is called.
@@ -497,6 +505,9 @@ void StarboardRenderer::StartPlayingFrom(TimeDelta time) {
   }
 
   state_ = STATE_PLAYING;
+  LOG(INFO)
+      << "[ABHIJEET][SEEK] StarboardRenderer::StartPlayingFrom -> bridge Seek "
+      << time << " mono_us=" << ABH_US();
   player_bridge_->Seek(time);
 }
 
@@ -596,6 +607,9 @@ TimeDelta StarboardRenderer::GetMediaTime() {
   // Note that this has to be revisited if StarboardRenderer ever reports
   // underflow via BUFFERING_HAVE_NOTHING during playback, as media time would
   // then jump back to the last seek time.
+  LOG(INFO) << "[ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb="
+            << info.media_time << " buffering=" << buffering_state_
+            << " seek_time=" << seek_time_ << " mono_us=" << ABH_US();
   if (buffering_state_ == BUFFERING_HAVE_NOTHING) {
     media_time = seek_time_;
   }
@@ -1305,8 +1319,15 @@ void StarboardRenderer::OnPlayerStatus(SbPlayerState state) {
       std::move(init_cb_).Run(PipelineStatus(PIPELINE_OK));
       break;
     case kSbPlayerStatePrerolling:
+      LOG(INFO) << "[ABHIJEET][SEEK] StarboardRenderer::OnPlayerStatus "
+                   "Prerolling ignored, buffering_state_="
+                << buffering_state_ << " mono_us=" << ABH_US();
       break;
     case kSbPlayerStatePresenting:
+      LOG(INFO) << "[ABHIJEET][SEEK] StarboardRenderer::OnPlayerStatus "
+                   "Presenting -> post HAVE_ENOUGH, prev buffering="
+                << buffering_state_ << " seek_time=" << seek_time_
+                << " mono_us=" << ABH_US();
       buffering_state_ = BUFFERING_HAVE_ENOUGH;
       task_runner_->PostTask(
           FROM_HERE,
@@ -1320,6 +1341,9 @@ void StarboardRenderer::OnPlayerStatus(SbPlayerState state) {
 #endif  // BUILDFLAG(IS_IOS_TVOS)
       break;
     case kSbPlayerStateEndOfStream:
+      LOG(INFO)
+          << "[ABHIJEET][SEEK] StarboardRenderer::OnPlayerStatus EndOfStream"
+          << " mono_us=" << ABH_US();
       client_->OnEnded();
       break;
     case kSbPlayerStateDestroyed:
@@ -1556,6 +1580,11 @@ int StarboardRenderer::GetEstimatedMaxBuffers(TimeDelta write_duration,
 
 void StarboardRenderer::OnBufferingStateChange(BufferingState buffering_state) {
   DCHECK(task_runner_->RunsTasksInCurrentSequence());
+  LOG(INFO) << "[ABHIJEET][SEEK] StarboardRenderer::OnBufferingStateChange "
+               "(posted task runs) state="
+            << buffering_state
+            << " current buffering_state_=" << buffering_state_
+            << " mono_us=" << ABH_US();
   client_->OnBufferingStateChange(buffering_state,
                                   BUFFERING_CHANGE_REASON_UNKNOWN);
 }

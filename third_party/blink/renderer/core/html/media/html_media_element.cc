@@ -26,6 +26,9 @@
 
 #include "third_party/blink/renderer/core/html/media/html_media_element.h"
 
+#include <time.h>
+#define ABH_US() (clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 1000)
+
 #include <algorithm>
 #include <limits>
 #include <utility>
@@ -2683,6 +2686,7 @@ void HTMLMediaElement::Seek(double time) {
 
 void HTMLMediaElement::FinishSeek() {
   DVLOG(3) << "finishSeek(" << *this << ")";
+  LOG(INFO) << "[ABHIJEET][SEEK] HTMLMediaElement::FinishSeek -> queue seeked ready_state=" << ready_state_ << " current_playback_position=" << CurrentPlaybackPosition() << " mono_us=" << ABH_US();
 
   // 14 - Set the seeking IDL attribute to false.
   seeking_ = false;

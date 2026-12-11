@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>URL Player Seek To End Test</title>
+    <style>
+        body { background: #000; color: #fff; font-family: sans-serif; }
+        #status { font-size: 22px; font-family: monospace; margin: 6px 0; }
+        #result { font-size: 22px; margin: 6px 0; }
+        #log { font-family: monospace; font-size: 13px; white-space: pre; color: #ccc; }
+        .ok { color: #0a0; }
+        .error { color: #d00; }
+    </style>
+</head>
+<body>
+    <h3>URL Player: seek to the end, and seek while paused</h3>
+
+    <!--
+      Issue 1 verification gates (ISSUE-1-FLUSH-PLAN.md section 7.2).
+      One case per launch, picked with ?case=NAME. ?src=URL sets the stream.
+
+      endplay      playing, seek to duration
+      nearplay     playing, seek to duration - 0.2 s
+      endpaused    paused, seek to duration
+      nearpaused   paused, seek to duration - 0.2 s
+      pausedmid    paused, seek to the middle
+      endthenmid   playing, seek to duration, then GAP ms later to the middle
+
+      End cases PASS when the element leaves `seeking` (`seeked` and/or
+      `ended` fired) within SEEKED_TIMEOUT_MS. FAIL if still seeking then.
+      pausedmid PASSES when `seeked` comes with readyState >= 3.
+      endthenmid PASSES when `seeked` comes at the middle with readyState >= 3,
+      it is no longer seeking, and `ended` is false.
+    -->
+
+    <video id="video" muted width="640" height="360"></video>
+    <div id="status">--</div>
+    <div id="result">--</div>
+    <div id="log"></div>
+
+    <script>
+    (async function() {
+        // ---------------------------------------------------------------
+        // Settings
+        // ---------------------------------------------------------------
+        var SEEKED_TIMEOUT_MS = 10000;  // Same as hls-seek-ticket-test.html.
+        var OBSERVE_MS = 3000;          // Keep logging events after the verdict.
+        var NEAR_END_S = 0.2;
+        var GAP_MS = 30;                // endthenmid gap, as in the seek page.
+        var HAVE_FUTURE_DATA = 3;
+
+        var video = document.getElementById('video');
+        var logEl = document.getElementById('log');
+
+        // Cobalt has no URLSearchParams in every version, so parse by hand.
+        function getParam(name) {
+            var query = window.location.search.replace(/^\?/, '').split('&');
+            for (var i = 0; i < query.length; i++) {
+                var kv = query[i].split('=');
+                if (decodeURIComponent(kv[0]) === name) {
+                    return kv.length > 1 ? decodeURIComponent(kv[1]) : '';
+                }
+            }
+            return null;
+        }
+
+        var caseName = getParam('case') || 'endplay';
+        var src = getParam('src') || 'streams/x36xhzz/x36xhzz.m3u8';
+
+        // ---------------------------------------------------------------
+        // Logging
+        // ---------------------------------------------------------------
+        function log(msg) {
+            var line = '[' + (performance.now() / 1000).toFixed(3) + 's] ' + msg;
+            logEl.textContent += line + '\n';
+            console.log('[SeekEndTest] ' + msg);
+        }
+
+        function wait(ms) {
+            return new Promise(function(r) { setTimeout(r, ms); });
+        }
+
+        function state() {
+            return 'currentTime=' + video.currentTime.toFixed(3) +
+                ' readyState=' + video.readyState +
+                ' seeking=' + video.seeking +
+                ' ended=' + video.ended +
+                ' paused=' + video.paused;
+        }
+
+        setInterval(function() {
+            document.getElementById('status').textContent =
+                caseName + ' | ' + state();
+        }, 100);
+
+        // ---------------------------------------------------------------
+        // Event recording: ms since the first seek of the case.
+        // ---------------------------------------------------------------
+        var t0 = 0;
+        var recording = false;
+        var events = [];
+
+        ['seeking', 'seeked', 'ended', 'pause', 'playing', 'waiting',
+         'canplay', 'canplaythrough', 'error'].forEach(function(ev) {
+            video.addEventListener(ev, function() {
+                if (!recording) {
+                    log('event ' + ev + ' (before the test) ' + state());
+                    return;
+                }
+                var ms = Math.round(performance.now() - t0);
+                events.push({ name: ev, ms: ms, rs: video.readyState,
+                              ct: video.currentTime });
+                log('  TL +' + ms + 'ms event ' + ev + '  ' + state());
+            });
+        });
+
+        function first(name, fromIndex) {
+            for (var i = fromIndex || 0; i < events.length; i++) {
+                if (events[i].name === name) return events[i];
+            }
+            return null;
+        }
+
+        function eventList() {
+            return events.map(function(e) {
+                return e.name + '@' + e.ms + '(rs' + e.rs + ',t' + e.ct.toFixed(2) + ')';
+            }).join(',');
+        }
+
+        function seekTo(t) {
+            log('  TL +' + Math.round(performance.now() - t0) +
+                'ms JS sets currentTime = ' + t.toFixed(3));
+            video.currentTime = t;
+        }
+
+        // Resolves when |done()| is true or the timeout passes.
+        async function waitUntil(done, timeoutMs) {
+            var start = performance.now();
+            while (performance.now() - start < timeoutMs) {
+                if (done()) return true;
+                await wait(20);
+            }
+            return done();
+        }
+
+        // ---------------------------------------------------------------
+        // Start playback
+        // ---------------------------------------------------------------
+        log('case=' + caseName + ' src=' + src);
+        video.muted = true;
+        video.src = src;
+        var p = video.play();
+        if (p && p.catch) p.catch(function(e) { log('play() rejected: ' + e); });
+
+        await new Promise(function(r) {
+            video.addEventListener('playing', function f() {
+                video.removeEventListener('playing', f);
+                r();
+            });
+        });
+        await wait(1500);
+
+        var duration = video.duration;
+        log('duration=' + duration + ' ' + state());
+        if (!isFinite(duration) || !(duration > 0)) {
+            log('RESULT case=' + caseName + ' FAIL (duration not finite)');
+            log('Summary: FAIL case=' + caseName);
+            return;
+        }
+        var mid = Math.round(duration / 2);
+
+        // ---------------------------------------------------------------
+        // Cases
+        // ---------------------------------------------------------------
+        var CASES = {
+            endplay:    { paused: false, targets: [duration] },
+            nearplay:   { paused: false, targets: [duration - NEAR_END_S] },
+            endpaused:  { paused: true,  targets: [duration] },
+            nearpaused: { paused: true,  targets: [duration - NEAR_END_S] },
+            pausedmid:  { paused: true,  targets: [mid] },
+            endthenmid: { paused: false, targets: [duration, mid] }
+        };
+        var tc = CASES[caseName];
+        if (!tc) {
+            log('RESULT case=' + caseName + ' FAIL (unknown case)');
+            log('Summary: FAIL case=' + caseName);
+            return;
+        }
+
+        if (tc.paused) {
+            video.pause();
+            await wait(1000);
+            log('paused before the seek: ' + state());
+        }
+
+        // The seek(s) under test.
+        t0 = performance.now();
+        recording = true;
+        seekTo(tc.targets[0]);
+        if (tc.targets.length > 1) {
+            await wait(GAP_MS);
+            seekTo(tc.targets[1]);
+        }
+        var lastSeekIndex = events.length;
+
+        // Leaves `seeking` with `seeked` or `ended` after the last seek.
+        var left = await waitUntil(function() {
+            var done = first('seeked', lastSeekIndex) || first('ended', lastSeekIndex);
+            return !video.seeking && done !== null;
+        }, SEEKED_TIMEOUT_MS);
+        var verdictMs = Math.round(performance.now() - t0);
+        var stateAtVerdict = state();
+
+        // Keep watching, to record late `seeked` / `ended` and their order.
+        await wait(OBSERVE_MS);
+        recording = false;
+
+        // ---------------------------------------------------------------
+        // Verdict
+        // ---------------------------------------------------------------
+        var seeked = first('seeked', lastSeekIndex);
+        var ended = first('ended', lastSeekIndex);
+        var result = 'PASS';
+        var why = '';
+        if (!left) {
+            result = 'FAIL';
+            why = 'still seeking after ' + SEEKED_TIMEOUT_MS + 'ms';
+        } else if (caseName === 'pausedmid') {
+            if (!seeked) { result = 'FAIL'; why = 'no seeked'; }
+            else if (seeked.rs < HAVE_FUTURE_DATA) {
+                result = 'FAIL'; why = 'seeked at readyState ' + seeked.rs;
+            }
+        } else if (caseName === 'endthenmid') {
+            if (!seeked) { result = 'FAIL'; why = 'no seeked'; }
+            else if (seeked.rs < HAVE_FUTURE_DATA) {
+                result = 'FAIL'; why = 'seeked at readyState ' + seeked.rs;
+            } else if (Math.abs(seeked.ct - mid) > 1) {
+                result = 'FAIL'; why = 'seeked at t=' + seeked.ct.toFixed(2);
+            } else if (ended || video.ended) {
+                result = 'FAIL'; why = 'ended after the seek to the middle';
+            }
+        }
+
+        log('RESULT case=' + caseName + ' ' + result + (why ? ' (' + why + ')' : '') +
+            ' duration=' + duration.toFixed(3) +
+            ' targets=' + tc.targets.map(function(t) { return t.toFixed(3); }).join('>') +
+            ' seekedMs=' + (seeked ? seeked.ms : -1) +
+            ' rsAtSeeked=' + (seeked ? seeked.rs : -1) +
+            ' endedMs=' + (ended ? ended.ms : -1) +
+            ' rsAtEnded=' + (ended ? ended.rs : -1) +
+            ' verdictMs=' + verdictMs +
+            ' atVerdict{' + stateAtVerdict + '}' +
+            ' final{' + state() + '}' +
+            ' events=' + eventList());
+        var resultEl = document.getElementById('result');
+        resultEl.textContent = result + (why ? ' (' + why + ')' : '');
+        resultEl.className = result === 'PASS' ? 'ok' : 'error';
+        log('Summary: ' + result + ' case=' + caseName);
+    })();
+    </script>
+</body>
+</html>

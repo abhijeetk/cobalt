@@ -1,0 +1,63 @@
+diff --git a/starboard/nplb/url_player_create_test.cc b/starboard/nplb/url_player_create_test.cc
+index fd6a948eb4af..8ea1750ec5a1 100644
+--- a/starboard/nplb/url_player_create_test.cc
++++ b/starboard/nplb/url_player_create_test.cc
+@@ -415,6 +415,23 @@ TEST_F(SbUrlPlayerPrepareTest, SeekBeforeInitializedIsIgnored) {
+                                              kSecondSeekTicket, kSeekTimeout));
+ }
+ 
++TEST_F(SbUrlPlayerPrepareTest, BackToBackSeeksReportPresentingOnce) {
++  ASSERT_NO_FATAL_FAILURE(CreatePlayer(kFixturePath));
++  ASSERT_NO_FATAL_FAILURE(WaitForPlayerState(
++      kSbPlayerStateInitialized, SB_PLAYER_INITIAL_TICKET, kPrepareTimeout));
++  SbPlayerSeek(player_, 0, kSeekTicket);
++  ASSERT_NO_FATAL_FAILURE(
++      WaitForPlayerState(kSbPlayerStatePresenting, kSeekTicket, kSeekTimeout));
++
++  constexpr int kLastSeekTicket = 3;
++  SbPlayerSeek(player_, 2'500'000, kSecondSeekTicket);
++  SbPlayerSeek(player_, 1'250'000, kLastSeekTicket);
++  ASSERT_NO_FATAL_FAILURE(WaitForPlayerState(kSbPlayerStatePresenting,
++                                             kLastSeekTicket, kSeekTimeout));
++  DrainCallbacksFor(kSettleTime);
++  EXPECT_EQ(CountPlayerState(kSbPlayerStatePresenting, kLastSeekTicket), 1);
++}
++
+ #endif  // BUILDFLAG(IS_IOS_TVOS)
+ 
+ }  // namespace
+diff --git a/starboard/tvos/shared/media/application_player.mm b/starboard/tvos/shared/media/application_player.mm
+index 2d745e849c15..932138c680b3 100644
+--- a/starboard/tvos/shared/media/application_player.mm
++++ b/starboard/tvos/shared/media/application_player.mm
+@@ -629,16 +629,25 @@ - (void)setCurrentMediaTime:(NSInteger)currentMediaTime {
+     return;
+   }
+   [self updatePlayerState:kSbPlayerStatePrerolling];
++  const int seekTicket = _ticket;
+   __weak SBDApplicationPlayer* weakSelf = self;
+   [_player seekToTime:CMTimeMake(currentMediaTime, 1000000)
+         toleranceBefore:kCMTimeZero
+          toleranceAfter:kCMTimeZero
+       completionHandler:^(BOOL finished) {
+-        SBDApplicationPlayer* strongSelf = weakSelf;
+-        if (!strongSelf) {
+-          return;
+-        }
+-        [strongSelf updatePlayerState:kSbPlayerStatePresenting];
++        // AVPlayer does not document this handler's queue; |_ticket| is
++        // written on main.
++        dispatch_async(dispatch_get_main_queue(), ^{
++          SBDApplicationPlayer* strongSelf = weakSelf;
++          if (!strongSelf) {
++            return;
++          }
++          // A newer seek has replaced this one and reports its own completion.
++          if (seekTicket != strongSelf->_ticket) {
++            return;
++          }
++          [strongSelf updatePlayerState:kSbPlayerStatePresenting];
++        });
+       }];
+ }
+ 

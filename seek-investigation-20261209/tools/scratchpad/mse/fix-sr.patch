@@ -1,0 +1,65 @@
+commit b448c4ea45fe7f6904248f634b5fe4a7632c7c00
+Author: Abhijeet Kandalkar <abhijeet@igalia.com>
+Date:   Thu Dec 10 19:29:49 2026 +0530
+
+    media: Do not report BUFFERING_HAVE_NOTHING from StarboardRenderer::Flush()
+    
+    StarboardRenderer::Flush() posts OnBufferingStateChange(HAVE_NOTHING)
+    to the client. The posted task runs after |flush_cb|, so the Flush
+    reply and the HAVE_NOTHING race to the main thread. When the
+    HAVE_NOTHING arrives after the pipeline seek completes,
+    WebMediaPlayerImpl takes it as an underflow and sets readyState to
+    HAVE_CURRENT_DATA. HTMLMediaElement, still seeking, then fires a second
+    "waiting" and finishes the seek: "seeked" fires before the SbPlayer has
+    presented at the new position. On the tvOS URL player this happened in
+    about one seek in three, with "seeked" coming 1 to 14 ms after the seek
+    instead of when AVPlayer completed it.
+    
+    No Chromium renderer reports HAVE_NOTHING to the pipeline on flush.
+    RendererImpl::Flush() reports nothing, and RendererImpl absorbs the
+    HAVE_NOTHING its sub-renderers post on flush, as WaitingForEnoughData()
+    is false unless it is playing. FlingingRenderer::Flush() is a no-op,
+    and its StartPlayingFrom() reports HAVE_ENOUGH so that Blink gets the
+    seek completion signal. The pipeline ends a seek on the next
+    HAVE_ENOUGH, which StarboardRenderer reports when the SbPlayer presents.
+    
+    The post was added behind kCobaltReportBufferingStateDuringFlush,
+    disabled by default (#6178), and enabled unconditionally by #10105 to
+    align with Chromium's default implementation, which it does not.
+    This restores the earlier default. Keep setting |buffering_state_| to
+    HAVE_NOTHING, so that GetMediaTime() still reports the seek time until
+    the SbPlayer presents.
+    
+    Reporting underflow while playing, the original goal of #6178
+    (b/307362589), is separate from flush and is not changed here.
+    
+    Add tests for a flush followed by a seek, and for a flush deferred by an
+    in-flight demuxer read: neither reports a buffering state change until
+    the SbPlayer presents.
+    
+    Bug: 492224356
+
+diff --git a/media/starboard/starboard_renderer.cc b/media/starboard/starboard_renderer.cc
+index 64c608c6bf821..84f769b7fe360 100644
+--- a/media/starboard/starboard_renderer.cc
++++ b/media/starboard/starboard_renderer.cc
+@@ -434,13 +434,12 @@ void StarboardRenderer::Flush(base::OnceClosure flush_cb) {
+   // Reset |playback_rate_| after PrepareForSeek().
+   playback_rate_ = 0.0;
+ 
+-  if (buffering_state_ != BUFFERING_HAVE_NOTHING) {
+-    buffering_state_ = BUFFERING_HAVE_NOTHING;
+-    task_runner_->PostTask(
+-        FROM_HERE,
+-        base::BindOnce(&StarboardRenderer::OnBufferingStateChange,
+-                       weak_factory_.GetWeakPtr(), buffering_state_));
+-  }
++  // Like RendererImpl, do not report BUFFERING_HAVE_NOTHING to the client on
++  // Flush(): the pipeline ends a seek on the next BUFFERING_HAVE_ENOUGH, and a
++  // HAVE_NOTHING arriving after the pipeline seek completes would end the seek
++  // in Blink at HAVE_CURRENT_DATA, before the SbPlayer presents. The state is
++  // kept so that GetMediaTime() reports |seek_time_| until then.
++  buffering_state_ = BUFFERING_HAVE_NOTHING;
+ 
+   // The function can be called when there are in-flight Demuxer::Read() calls
+   // posted in OnDemuxerStreamRead(), we will wait until they are completed.

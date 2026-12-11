@@ -1,0 +1,128 @@
+filter=SbUrlPlayer*:SbPlayerUrlTest* args=
+[0;33mNote: Google Test filter = SbUrlPlayer*:SbPlayerUrlTest*
+[m[0;32m[==========] [mRunning 10 tests from 2 test suites.
+[0;32m[----------] [mGlobal test environment set-up.
+[tvos_audio_out/18471:1210/084201.276638(UTC):INFO:thread.cc(141)] Thread started: name=tvos_audio_out, priority=5
+[0;32m[----------] [m3 tests from SbPlayerUrlTest
+[0;32m[ RUN      ] [mSbPlayerUrlTest.SunnyDay
+[0;32m[       OK ] [mSbPlayerUrlTest.SunnyDay (12 ms)
+[0;32m[ RUN      ] [mSbPlayerUrlTest.NullCallbacks
+[0;32m[       OK ] [mSbPlayerUrlTest.NullCallbacks (0 ms)
+[0;32m[ RUN      ] [mSbPlayerUrlTest.MultiPlayer
+[0;32m[       OK ] [mSbPlayerUrlTest.MultiPlayer (0 ms)
+[0;32m[----------] [m3 tests from SbPlayerUrlTest (12 ms total)
+
+[0;32m[----------] [m7 tests from SbUrlPlayerPrepareTest
+[0;32m[ RUN      ] [mSbUrlPlayerPrepareTest.MetadataIsValidAtInitialized
+[/259:1210/084201.292267(UTC):INFO:application_player.mm(1076)] [ABHIJEET][SEEK] destroy mono_us=602978071654 main=1 tid=259
+[/259:1210/084201.292312(UTC):INFO:application_player.mm(1194)] [ABHIJEET][SEEK] shutdownPlayer replacing item with nil mono_us=602978071700 main=1 tid=259
+[/259:1210/084201.292346(UTC):INFO:application_player.mm(1197)] [ABHIJEET][SEEK] shutdownPlayer item replaced mono_us=602978071722 main=1 tid=259
+[/259:1210/084201.330238(UTC):INFO:application_player.mm(429)] [ABHIJEET][SEEK] PROBE actionAtItemEnd=1 probes=none mono_us=602978109619 main=1 tid=259
+[/259:1210/084201.445032(UTC):INFO:application_player.mm(618)] [UrlPlayer] AVPlayer and its item are ready to play.
+[/259:1210/084201.445067(UTC):INFO:application_player.mm(1098)] [ABHIJEET][SEEK] updatePlayerState state=0 ticket=0 avplayer_t=-1 mono_us=602978224448 main=1 tid=259
+[/259:1210/084201.445095(UTC):INFO:url_player_create_test.cc(331)] URL player state 0 ticket 0
+[0;32m[       OK ] [mSbUrlPlayerPrepareTest.MetadataIsValidAtInitialized (1155 ms)
+[0;32m[ RUN      ] [mSbUrlPlayerPrepareTest.PrepareFailureIsReportedWithoutInitialized
+[/259:1210/084202.447254(UTC):INFO:application_player.mm(1076)] [ABHIJEET][SEEK] destroy mono_us=602979226637 main=1 tid=259
+[/259:1210/084202.447393(UTC):INFO:application_player.mm(1194)] [ABHIJEET][SEEK] shutdownPlayer replacing item with nil mono_us=602979226768 main=1 tid=259
+[/259:1210/084202.447953(UTC):INFO:application_player.mm(1197)] [ABHIJEET][SEEK] shutdownPlayer item replaced mono_us=602979227330 main=1 tid=259
+[/259:1210/084202.448338(UTC):ERROR:application_player.mm(375)] [UrlPlayer] Failed to load the asset tracks: Error Domain=AVFoundationErrorDomain Code=-11800 "The operation could not be completed" UserInfo={NSUnderlyingError=0x11000a8c9f0 {Error Domain=NSOSStatusErrorDomain Code=-17913 "(null)"}, NSLocalizedFailureReason=An unknown error occurred (-17913), AVErrorFailedDependenciesKey=(
+    "assetProperty_Tracks"
+), NSURL=file:///Users/abhijeet/Library/Developer/CoreSimulator/Devices/011B3A91-D628-43E8-969E-671832900A4B/data/Containers/Bundle/Application/69BDEDD3-2371-4507-BB78-D4EF62D14F60/nplb.app/content/test/starboard/nplb/url_player/does-not-exist.mp4, NSLocalizedDescription=The operation could not be completed}
+[/259:1210/084202.448406(UTC):INFO:url_player_create_test.cc(344)] URL player error 3: AV key value is not loaded.
+[0;32m[       OK ] [mSbUrlPlayerPrepareTest.PrepareFailureIsReportedWithoutInitialized (2 ms)
+[0;32m[ RUN      ] [mSbUrlPlayerPrepareTest.SeekAfterInitializedReachesPresenting
+[/259:1210/084202.449446(UTC):INFO:application_player.mm(1076)] [ABHIJEET][SEEK] destroy mono_us=602979228822 main=1 tid=259
+[/259:1210/084202.449486(UTC):INFO:application_player.mm(1194)] [ABHIJEET][SEEK] shutdownPlayer replacing item with nil mono_us=602979228851 main=1 tid=259
+[/259:1210/084202.449515(UTC):INFO:application_player.mm(1197)] [ABHIJEET][SEEK] shutdownPlayer item replaced mono_us=602979228876 main=1 tid=259
+[/259:1210/084202.451699(UTC):INFO:application_player.mm(429)] [ABHIJEET][SEEK] PROBE actionAtItemEnd=1 probes=none mono_us=602979231077 main=1 tid=259
+[/259:1210/084202.465592(UTC):INFO:application_player.mm(618)] [UrlPlayer] AVPlayer and its item are ready to play.
+[/259:1210/084202.465632(UTC):INFO:application_player.mm(1098)] [ABHIJEET][SEEK] updatePlayerState state=0 ticket=0 avplayer_t=-1 mono_us=602979245002 main=1 tid=259
+[/259:1210/084202.465663(UTC):INFO:url_player_create_test.cc(331)] URL player state 0 ticket 0
+[/259:1210/084202.465721(UTC):INFO:application_player.mm(1022)] [ABHIJEET][SEEK] seekTo (caller) target_us=0 ticket=1 mono_us=602979245087 main=1 tid=259
+[/259:1210/084202.465755(UTC):INFO:application_player.mm(1025)] [ABHIJEET][SEEK] seekTo (main queue) target_us=0 ticket 0 -> 1 initialized=1 mono_us=602979245135 main=1 tid=259
+[/259:1210/084202.465800(UTC):INFO:application_player.mm(837)] [ABHIJEET][SEEK] setCurrentMediaTime target_us=0 ticket=1 avplayer_t=-1 mono_us=602979245166 main=1 tid=259
+[/259:1210/084202.465826(UTC):INFO:application_player.mm(1098)] [ABHIJEET][SEEK] updatePlayerState state=1 ticket=1 avplayer_t=-1 mono_us=602979245186 main=1 tid=259
+[/259:1210/084202.465845(UTC):INFO:url_player_create_test.cc(331)] URL player state 1 ticket 1
+[/259:1210/084202.465875(UTC):INFO:application_player.mm(874)] [ABHIJEET][SEEK] seekToTime returned target_us=0 took_us=32 mono_us=602979245239 main=1 tid=259
+[/259:1210/084202.477100(UTC):INFO:application_player.mm(852)] [ABHIJEET][SEEK] seekToTime completion finished=1 target_us=0 start_ticket=1 cur_ticket=1 avplayer_t=-1 since_issue_us=11261 mono_us=602979256469 main=1 tid=259
+[/259:1210/084202.477132(UTC):INFO:application_player.mm(1098)] [ABHIJEET][SEEK] updatePlayerState state=2 ticket=1 avplayer_t=-1 mono_us=602979256510 main=1 tid=259
+[/259:1210/084202.477172(UTC):INFO:url_player_create_test.cc(331)] URL player state 2 ticket 1
+[0;32m[       OK ] [mSbUrlPlayerPrepareTest.SeekAfterInitializedReachesPresenting (28 ms)
+[0;32m[ RUN      ] [mSbUrlPlayerPrepareTest.SeekBeforeInitializedIsIgnored
+[/259:1210/084202.477853(UTC):INFO:application_player.mm(1022)] [ABHIJEET][SEEK] seekTo (caller) target_us=0 ticket=1 mono_us=602979257223 main=1 tid=259
+[/259:1210/084202.477946(UTC):INFO:application_player.mm(1076)] [ABHIJEET][SEEK] destroy mono_us=602979257321 main=1 tid=259
+[/259:1210/084202.478112(UTC):INFO:application_player.mm(1194)] [ABHIJEET][SEEK] shutdownPlayer replacing item with nil mono_us=602979257478 main=1 tid=259
+[/259:1210/084202.478643(UTC):INFO:application_player.mm(1197)] [ABHIJEET][SEEK] shutdownPlayer item replaced mono_us=602979258017 main=1 tid=259
+[/259:1210/084202.478715(UTC):INFO:application_player.mm(1025)] [ABHIJEET][SEEK] seekTo (main queue) target_us=0 ticket 0 -> 1 initialized=0 mono_us=602979258084 main=1 tid=259
+[/259:1210/084202.478745(UTC):WARNING:application_player.mm(1032)] [UrlPlayer] Seek to 0 ignored: the player is not initialized yet.
+[/259:1210/084202.479620(UTC):INFO:application_player.mm(429)] [ABHIJEET][SEEK] PROBE actionAtItemEnd=1 probes=none mono_us=602979259008 main=1 tid=259
+[/259:1210/084202.494868(UTC):INFO:application_player.mm(618)] [UrlPlayer] AVPlayer and its item are ready to play.
+[/259:1210/084202.494915(UTC):INFO:application_player.mm(1098)] [ABHIJEET][SEEK] updatePlayerState state=0 ticket=0 avplayer_t=-1 mono_us=602979274279 main=1 tid=259
+[/259:1210/084202.494943(UTC):INFO:url_player_create_test.cc(331)] URL player state 0 ticket 0
+[/259:1210/084203.495595(UTC):INFO:application_player.mm(1022)] [ABHIJEET][SEEK] seekTo (caller) target_us=0 ticket=2 mono_us=602980274981 main=1 tid=259
+[/259:1210/084203.495693(UTC):INFO:application_player.mm(1025)] [ABHIJEET][SEEK] seekTo (main queue) target_us=0 ticket 0 -> 2 initialized=1 mono_us=602980275046 main=1 tid=259
+[/259:1210/084203.495728(UTC):INFO:application_player.mm(837)] [ABHIJEET][SEEK] setCurrentMediaTime target_us=0 ticket=2 avplayer_t=-1 mono_us=602980275088 main=1 tid=259
+[/259:1210/084203.495762(UTC):INFO:application_player.mm(1098)] [ABHIJEET][SEEK] updatePlayerState state=1 ticket=2 avplayer_t=-1 mono_us=602980275116 main=1 tid=259
+[/259:1210/084203.495787(UTC):INFO:url_player_create_test.cc(331)] URL player state 1 ticket 2
+[/259:1210/084203.495832(UTC):INFO:application_player.mm(874)] [ABHIJEET][SEEK] seekToTime returned target_us=0 took_us=52 mono_us=602980275193 main=1 tid=259
+[/259:1210/084203.502268(UTC):INFO:application_player.mm(852)] [ABHIJEET][SEEK] seekToTime completion finished=1 target_us=0 start_ticket=2 cur_ticket=2 avplayer_t=-1 since_issue_us=6496 mono_us=602980281636 main=1 tid=259
+[/259:1210/084203.502317(UTC):INFO:application_player.mm(1098)] [ABHIJEET][SEEK] updatePlayerState state=2 ticket=2 avplayer_t=-1 mono_us=602980281675 main=1 tid=259
+[/259:1210/084203.502352(UTC):INFO:url_player_create_test.cc(331)] URL player state 2 ticket 2
+[0;32m[       OK ] [mSbUrlPlayerPrepareTest.SeekBeforeInitializedIsIgnored (1025 ms)
+[0;32m[ RUN      ] [mSbUrlPlayerPrepareTest.GetInfoReportsSeekTargetOnceSeekIsIssued
+[/259:1210/084203.503159(UTC):INFO:application_player.mm(1076)] [ABHIJEET][SEEK] destroy mono_us=602980282525 main=1 tid=259
+[/259:1210/084203.503409(UTC):INFO:application_player.mm(1194)] [ABHIJEET][SEEK] shutdownPlayer replacing item with nil mono_us=602980282777 main=1 tid=259
+[/259:1210/084203.503951(UTC):INFO:application_player.mm(1197)] [ABHIJEET][SEEK] shutdownPlayer item replaced mono_us=602980283306 main=1 tid=259
+[/259:1210/084203.504981(UTC):INFO:application_player.mm(429)] [ABHIJEET][SEEK] PROBE actionAtItemEnd=1 probes=none mono_us=602980284347 main=1 tid=259
+[/259:1210/084203.521210(UTC):INFO:application_player.mm(618)] [UrlPlayer] AVPlayer and its item are ready to play.
+[/259:1210/084203.521254(UTC):INFO:application_player.mm(1098)] [ABHIJEET][SEEK] updatePlayerState state=0 ticket=0 avplayer_t=-1 mono_us=602980300610 main=1 tid=259
+[/259:1210/084203.521285(UTC):INFO:url_player_create_test.cc(331)] URL player state 0 ticket 0
+[/259:1210/084203.521340(UTC):INFO:application_player.mm(1022)] [ABHIJEET][SEEK] seekTo (caller) target_us=1250000 ticket=1 mono_us=602980300689 main=1 tid=259
+[/259:1210/084203.521382(UTC):INFO:application_player.mm(1025)] [ABHIJEET][SEEK] seekTo (main queue) target_us=1250000 ticket 0 -> 1 initialized=1 mono_us=602980300730 main=1 tid=259
+[/259:1210/084203.521404(UTC):INFO:application_player.mm(837)] [ABHIJEET][SEEK] setCurrentMediaTime target_us=1250000 ticket=1 avplayer_t=-1 mono_us=602980300750 main=1 tid=259
+[/259:1210/084203.521423(UTC):INFO:application_player.mm(1098)] [ABHIJEET][SEEK] updatePlayerState state=1 ticket=1 avplayer_t=-1 mono_us=602980300771 main=1 tid=259
+[/259:1210/084203.521443(UTC):INFO:url_player_create_test.cc(331)] URL player state 1 ticket 1
+[/259:1210/084203.521488(UTC):INFO:application_player.mm(874)] [ABHIJEET][SEEK] seekToTime returned target_us=1250000 took_us=39 mono_us=602980300838 main=1 tid=259
+[/259:1210/084203.566856(UTC):INFO:application_player.mm(852)] [ABHIJEET][SEEK] seekToTime completion finished=1 target_us=1250000 start_ticket=1 cur_ticket=1 avplayer_t=-1 since_issue_us=45423 mono_us=602980346223 main=1 tid=259
+[/259:1210/084203.566911(UTC):INFO:application_player.mm(1098)] [ABHIJEET][SEEK] updatePlayerState state=2 ticket=1 avplayer_t=-1 mono_us=602980346263 main=1 tid=259
+[/259:1210/084203.566944(UTC):INFO:url_player_create_test.cc(331)] URL player state 2 ticket 1
+[0;32m[       OK ] [mSbUrlPlayerPrepareTest.GetInfoReportsSeekTargetOnceSeekIsIssued (64 ms)
+[0;32m[ RUN      ] [mSbUrlPlayerPrepareTest.GetInfoIgnoresSeekBeforeInitialized
+[/259:1210/084203.567668(UTC):INFO:application_player.mm(1022)] [ABHIJEET][SEEK] seekTo (caller) target_us=1250000 ticket=1 mono_us=602980347021 main=1 tid=259
+[/259:1210/084203.567736(UTC):INFO:application_player.mm(1076)] [ABHIJEET][SEEK] destroy mono_us=602980347088 main=1 tid=259
+[/259:1210/084203.567843(UTC):INFO:application_player.mm(1194)] [ABHIJEET][SEEK] shutdownPlayer replacing item with nil mono_us=602980347200 main=1 tid=259
+[/259:1210/084203.568465(UTC):INFO:application_player.mm(1197)] [ABHIJEET][SEEK] shutdownPlayer item replaced mono_us=602980347822 main=1 tid=259
+[/259:1210/084203.568545(UTC):INFO:application_player.mm(1025)] [ABHIJEET][SEEK] seekTo (main queue) target_us=1250000 ticket 0 -> 1 initialized=0 mono_us=602980347905 main=1 tid=259
+[/259:1210/084203.568583(UTC):WARNING:application_player.mm(1032)] [UrlPlayer] Seek to 1250000 ignored: the player is not initialized yet.
+[/259:1210/084203.569660(UTC):INFO:application_player.mm(429)] [ABHIJEET][SEEK] PROBE actionAtItemEnd=1 probes=none mono_us=602980349013 main=1 tid=259
+[/259:1210/084203.585288(UTC):INFO:application_player.mm(618)] [UrlPlayer] AVPlayer and its item are ready to play.
+[/259:1210/084203.585327(UTC):INFO:application_player.mm(1098)] [ABHIJEET][SEEK] updatePlayerState state=0 ticket=0 avplayer_t=-1 mono_us=602980364678 main=1 tid=259
+[/259:1210/084203.585353(UTC):INFO:url_player_create_test.cc(331)] URL player state 0 ticket 0
+[0;32m[       OK ] [mSbUrlPlayerPrepareTest.GetInfoIgnoresSeekBeforeInitialized (18 ms)
+[0;32m[ RUN      ] [mSbUrlPlayerPrepareTest.GetInfoDoesNotBlockOnRateChangeOrSeek
+[/259:1210/084203.586135(UTC):INFO:application_player.mm(1076)] [ABHIJEET][SEEK] destroy mono_us=602980365493 main=1 tid=259
+[/259:1210/084203.586290(UTC):INFO:application_player.mm(1194)] [ABHIJEET][SEEK] shutdownPlayer replacing item with nil mono_us=602980365646 main=1 tid=259
+[/259:1210/084203.586848(UTC):INFO:application_player.mm(1197)] [ABHIJEET][SEEK] shutdownPlayer item replaced mono_us=602980366205 main=1 tid=259
+[/259:1210/084203.587955(UTC):INFO:application_player.mm(429)] [ABHIJEET][SEEK] PROBE actionAtItemEnd=1 probes=none mono_us=602980367313 main=1 tid=259
+[/259:1210/084203.603504(UTC):INFO:application_player.mm(618)] [UrlPlayer] AVPlayer and its item are ready to play.
+[/259:1210/084203.603543(UTC):INFO:application_player.mm(1098)] [ABHIJEET][SEEK] updatePlayerState state=0 ticket=0 avplayer_t=-1 mono_us=602980382906 main=1 tid=259
+[/259:1210/084203.603585(UTC):INFO:url_player_create_test.cc(331)] URL player state 0 ticket 0
+[/259:1210/084203.603620(UTC):INFO:application_player.mm(736)] [ABHIJEET][SEEK] setPlaybackRate 1 avplayer_rate=0 avplayer_t=-1 mono_us=602980382975 main=1 tid=259
+[/259:1210/084203.907094(UTC):INFO:application_player.mm(1022)] [ABHIJEET][SEEK] seekTo (caller) target_us=1250000 ticket=1 mono_us=602980686465 main=1 tid=259
+[/259:1210/084203.907178(UTC):INFO:application_player.mm(1025)] [ABHIJEET][SEEK] seekTo (main queue) target_us=1250000 ticket 0 -> 1 initialized=1 mono_us=602980686533 main=1 tid=259
+[/259:1210/084203.907213(UTC):INFO:application_player.mm(837)] [ABHIJEET][SEEK] setCurrentMediaTime target_us=1250000 ticket=1 avplayer_t=-1 mono_us=602980686558 main=1 tid=259
+[/259:1210/084203.907235(UTC):INFO:application_player.mm(1098)] [ABHIJEET][SEEK] updatePlayerState state=1 ticket=1 avplayer_t=-1 mono_us=602980686576 main=1 tid=259
+[/259:1210/084203.907253(UTC):INFO:url_player_create_test.cc(331)] URL player state 1 ticket 1
+[/259:1210/084203.907286(UTC):INFO:application_player.mm(874)] [ABHIJEET][SEEK] seekToTime returned target_us=1250000 took_us=43 mono_us=602980686638 main=1 tid=259
+[/259:1210/084204.005625(UTC):INFO:application_player.mm(852)] [ABHIJEET][SEEK] seekToTime completion finished=1 target_us=1250000 start_ticket=1 cur_ticket=1 avplayer_t=-1 since_issue_us=98384 mono_us=602980784979 main=1 tid=259
+[/259:1210/084204.005670(UTC):INFO:application_player.mm(1098)] [ABHIJEET][SEEK] updatePlayerState state=2 ticket=1 avplayer_t=-1 mono_us=602980785015 main=1 tid=259
+[/259:1210/084204.005695(UTC):INFO:url_player_create_test.cc(331)] URL player state 2 ticket 1
+[/259:1210/084204.210323(UTC):INFO:application_player.mm(736)] [ABHIJEET][SEEK] setPlaybackRate 0 avplayer_rate=1 avplayer_t=-1 mono_us=602980989690 main=1 tid=259
+[0;32m[       OK ] [mSbUrlPlayerPrepareTest.GetInfoDoesNotBlockOnRateChangeOrSeek (929 ms)
+[0;32m[----------] [m7 tests from SbUrlPlayerPrepareTest (3224 ms total)
+
+[0;32m[----------] [mGlobal test environment tear-down
+[0;32m[==========] [m10 tests from 2 test suites ran. (3239 ms total)
+[0;32m[  PASSED  ] [m10 tests.
+org.chromium.ost.chrome.unittests.dev: 13170

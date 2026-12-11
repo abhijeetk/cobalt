@@ -1,0 +1,103 @@
+diff --git a/a/media/starboard/starboard_renderer.cc b/b/media/starboard/starboard_renderer.cc
+index 64c608c..84f769b 100644
+--- a/a/media/starboard/starboard_renderer.cc
++++ b/b/media/starboard/starboard_renderer.cc
+@@ -434,13 +434,12 @@ void StarboardRenderer::Flush(base::OnceClosure flush_cb) {
+   // Reset |playback_rate_| after PrepareForSeek().
+   playback_rate_ = 0.0;
+ 
+-  if (buffering_state_ != BUFFERING_HAVE_NOTHING) {
+-    buffering_state_ = BUFFERING_HAVE_NOTHING;
+-    task_runner_->PostTask(
+-        FROM_HERE,
+-        base::BindOnce(&StarboardRenderer::OnBufferingStateChange,
+-                       weak_factory_.GetWeakPtr(), buffering_state_));
+-  }
++  // Like RendererImpl, do not report BUFFERING_HAVE_NOTHING to the client on
++  // Flush(): the pipeline ends a seek on the next BUFFERING_HAVE_ENOUGH, and a
++  // HAVE_NOTHING arriving after the pipeline seek completes would end the seek
++  // in Blink at HAVE_CURRENT_DATA, before the SbPlayer presents. The state is
++  // kept so that GetMediaTime() reports |seek_time_| until then.
++  buffering_state_ = BUFFERING_HAVE_NOTHING;
+ 
+   // The function can be called when there are in-flight Demuxer::Read() calls
+   // posted in OnDemuxerStreamRead(), we will wait until they are completed.
+diff --git a/a/media/starboard/starboard_renderer_unittest.cc b/b/media/starboard/starboard_renderer_unittest.cc
+index 45238f5..1ced12d 100644
+--- a/a/media/starboard/starboard_renderer_unittest.cc
++++ b/b/media/starboard/starboard_renderer_unittest.cc
+@@ -598,6 +598,74 @@ TEST_F(StarboardRendererTest, GetMediaTimeReportsSeekTimeAfterBackwardSeek) {
+   EXPECT_EQ(renderer_->GetMediaTime(), base::Milliseconds(20500));
+ }
+ 
++// Like RendererImpl, Flush() does not report BUFFERING_HAVE_NOTHING to the
++// client. The pipeline ends a seek on the next BUFFERING_HAVE_ENOUGH, which
++// comes when the SbPlayer presents. A HAVE_NOTHING arriving after the pipeline
++// seek completes would end the seek in Blink at HAVE_CURRENT_DATA.
++TEST_F(StarboardRendererTest, SeekReportsOnlyHaveEnoughWhenPresenting) {
++  SbPlayer player = InitializeWithAudioAndVideo();
++  ASSERT_NO_FATAL_FAILURE(StartPlayback(player));
++  EXPECT_CALL(renderer_client_,
++              OnBufferingStateChange(BUFFERING_HAVE_ENOUGH,
++                                     BUFFERING_CHANGE_REASON_UNKNOWN));
++  player_status_cb_(player, context_, kSbPlayerStatePresenting, seek_ticket_);
++  task_environment_.RunUntilIdle();
++  testing::Mock::VerifyAndClearExpectations(&renderer_client_);
++
++  // Flush and seek: no buffering state change until the SbPlayer presents.
++  EXPECT_CALL(mock_sbplayer_interface_, Seek(player, base::Seconds(20), _))
++      .WillOnce(SaveArg<2>(&seek_ticket_));
++  EXPECT_CALL(renderer_client_, OnBufferingStateChange(_, _)).Times(0);
++  base::MockOnceClosure flush_cb;
++  EXPECT_CALL(flush_cb, Run());
++  renderer_->Flush(flush_cb.Get());
++  renderer_->StartPlayingFrom(base::Seconds(20));
++  task_environment_.RunUntilIdle();
++  testing::Mock::VerifyAndClearExpectations(&renderer_client_);
++
++  EXPECT_CALL(renderer_client_,
++              OnBufferingStateChange(BUFFERING_HAVE_ENOUGH,
++                                     BUFFERING_CHANGE_REASON_UNKNOWN));
++  player_status_cb_(player, context_, kSbPlayerStatePresenting, seek_ticket_);
++  task_environment_.RunUntilIdle();
++}
++
++// A Flush() deferred by an in-flight demuxer read does not report
++// BUFFERING_HAVE_NOTHING either, and runs |flush_cb| once the read completes.
++TEST_F(StarboardRendererTest, DeferredFlushDoesNotReportBufferingStateChange) {
++  SbPlayer player = InitializeWithAudioAndVideo();
++  ASSERT_NO_FATAL_FAILURE(StartPlayback(player));
++  EXPECT_CALL(renderer_client_,
++              OnBufferingStateChange(BUFFERING_HAVE_ENOUGH,
++                                     BUFFERING_CHANGE_REASON_UNKNOWN));
++  player_status_cb_(player, context_, kSbPlayerStatePresenting, seek_ticket_);
++  task_environment_.RunUntilIdle();
++  testing::Mock::VerifyAndClearExpectations(&renderer_client_);
++
++  // Have the renderer start a video read and hold it in flight.
++  DemuxerStream::ReadCB read_cb;
++  EXPECT_CALL(*streams_[1], OnRead(_))
++      .WillOnce(
++          Invoke([&](DemuxerStream::ReadCB& cb) { read_cb = std::move(cb); }));
++  ASSERT_TRUE(decoder_status_cb_);
++  decoder_status_cb_(player, context_, kSbMediaTypeVideo,
++                     kSbPlayerDecoderStateNeedsData, seek_ticket_);
++  task_environment_.RunUntilIdle();
++  ASSERT_FALSE(read_cb.is_null());
++
++  EXPECT_CALL(renderer_client_, OnBufferingStateChange(_, _)).Times(0);
++  base::MockOnceClosure flush_cb;
++  EXPECT_CALL(flush_cb, Run()).Times(0);
++  renderer_->Flush(flush_cb.Get());
++  task_environment_.RunUntilIdle();
++  testing::Mock::VerifyAndClearExpectations(&flush_cb);
++
++  // The demuxer aborts the read for the seek, which completes the flush.
++  EXPECT_CALL(flush_cb, Run());
++  std::move(read_cb).Run(DemuxerStream::kAborted, {});
++  task_environment_.RunUntilIdle();
++}
++
+ TEST_F(StarboardRendererTest, StatisticsReportBytesDecodedAsDeltas) {
+   SbPlayer player = InitializeWithAudioAndVideo();
+   ASSERT_NO_FATAL_FAILURE(StartPlayback(player));

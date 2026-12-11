@@ -23,11 +23,28 @@ main_dec_9 = ae64fb7e1b852  "cobalt: Enable kCobaltFlushStorageOnFreeze by defau
               b448c4ea45fe7  media: Do not report BUFFERING_HAVE_NOTHING from StarboardRenderer::Flush()
               3e8a172f98154  seek-investigation: Add notes, test pages, tools and logs (this folder)
               ec153c46b89fc  DO NOT SUBMIT: Add [ABHIJEET][SEEK] seek tracing
-              <next>         seek-investigation: branch notes update
+              def9349b0b28c  seek-investigation: Record the tracing commit in BRANCHES.md
+              ed233fdc86e1b  seek-investigation: Record issue 12 and prioritize open work
+              <next>         seek-investigation: Record issues 8 and 10 branches
+
+main_dec_9 = ae64fb7e1b852   (independent branches: each fix can land without the stack above)
+ |
+ |-- wip/issue-10-tvos-url-player-notifications-on-main   (2026-12-11)
+ |     0e1315173dc1f  tvos: Run AVPlayerItem notification handlers on the main queue
+ |     a42aeca51631a  seek-investigation: Add issue 10 implementation notes
+ |
+ `-- wip/issue-8-starboard-renderer-flush-without-bridge   (2026-12-11)
+       4bc9aa2a009ba  media: Run flush_cb in StarboardRenderer::Flush without a player bridge
+       184d888b89785  seek-investigation: Add issue 8 implementation notes
 ```
 
 Branch names follow `wip/issue-<number>-<topic>`, where the number is the issue number in
 `REPORT.md`.
+
+Issues 8 and 10 were branched from `main_dec_9`, not stacked, because they can land on their own
+(`PRIORITIES.md`). Their fix commits apply cleanly on `b448c4ea45fe7`. Issue 10's conflicts only
+with the DO NOT SUBMIT tracing commit `ec153c46b89fc`. Their notes live on their own branches, not
+in this folder: read them with `git show <branch>:seek-investigation-20261209/ISSUE-<n>-IMPLEMENTATION.md`.
 
 ## What each branch is for
 
@@ -36,6 +53,8 @@ Branch names follow `wip/issue-<number>-<topic>`, where the number is the issue 
 | `main_dec_9` | The base that was investigated (issues A1 to E20) | `REPORT.md` |
 | `tvos-url-player-nonblocking-getinfo` | First implementation of the issue 4 fix (SbPlayerGetInfo blocking), test-first, in 3 commits. Kept for comparison: it has no PR 14549 underneath | `GETINFO-FIX-IMPLEMENTATION.md`, `GETINFO-FIX-DEVICE.md` |
 | `wip/issue-4-tvos-url-player-nonblocking-getinfo` | The same 3 commits rebased onto PR 14549 (issue 3) | `GETINFO-FIX-REBASE.md` |
+| `wip/issue-10-tvos-url-player-notifications-on-main` | Issue 10 fix: AVPlayerItem stalled and end notifications run `updatePlayerState` on main (in place on main, else `dispatch_async`). nplb test `url_player_item_notification_test.mm`, red then green | `ISSUE-10-IMPLEMENTATION.md` (on that branch) |
+| `wip/issue-8-starboard-renderer-flush-without-bridge` | Issue 8 fix: `Flush` runs `flush_cb` when `player_bridge_` is null, `state_` unchanged. Defensive: not reachable from the pipeline today. Test `StarboardRendererTest.FlushWithoutPlayerBridgeRunsFlushCallback`, red (timeout) then green | `ISSUE-8-IMPLEMENTATION.md` (on that branch) |
 | `wip/issue-1-starboard-renderer-flush-no-have-nothing` | Issue 1 (and 2) fix, stacked on the issue 4 branch by owner decision. The PR 14549 dependency is described in `ISSUE-1-FLUSH-PLAN.md` | `ISSUE-1-FLUSH-PLAN*.md`, `ISSUE-1-IMPLEMENTATION.md`, `ISSUE-1-SEEKEND.md`, `ISSUE-1-MSE.md` |
 
 ## Commit rules on these branches
@@ -70,6 +89,8 @@ Branch names follow `wip/issue-<number>-<topic>`, where the number is the issue 
 | Issue 4, first implementation | `tvos-url-player-nonblocking-getinfo` plus tracing | `impl-*`, `device-*` (before rebase) |
 | Issue 4 on PR 14549, issue 1 baseline | `d6c0ecd7cfd7a` plus tracing | `wip-sim-*`, `wip-device-*` |
 | Issue 1 fix | `b448c4ea45fe7` plus tracing | `impl-issue1-*`, `device-issue1-*`, `seekend-*`, `mse-*`, `youtube-device-*` |
+| Issue 10 fix | `0e1315173dc1f` (no tracing), simulator nplb | scratchpad only; summary in `ISSUE-10-IMPLEMENTATION.md` |
+| Issue 8 fix | `4bc9aa2a009ba` (no tracing), simulator `media_unittests` | scratchpad `issue8/`; summary in `ISSUE-8-IMPLEMENTATION.md` |
 | Issue 1 "base" comparisons | `b448c4ea45fe7` plus tracing, with the fix reverse-applied in the working tree (no checkout) | `seekend-sim-base-*`, `mse-sim-base-*` |
 
 ## Where the other files are

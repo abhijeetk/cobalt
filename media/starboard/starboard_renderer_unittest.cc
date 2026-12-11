@@ -28,6 +28,7 @@
 #include "base/test/metrics/histogram_tester.h"
 #include "base/test/mock_callback.h"
 #include "base/test/task_environment.h"
+#include "base/test/test_future.h"
 #include "base/test/test_simple_task_runner.h"
 #include "build/build_config.h"
 #include "media/base/decoder_buffer.h"
@@ -404,6 +405,30 @@ TEST_F(StarboardRendererTest, InitializeWithInvalidSbPlayer) {
   task_environment_.RunUntilIdle();
 
   renderer_.reset();
+}
+
+// Renderer::Flush() requires `flush_cb` to run. When SbPlayer creation fails,
+// the renderer has no SbPlayerBridge, so Flush() has nothing to flush but
+// must still complete, and a following StartPlayingFrom() must be a no-op.
+TEST_F(StarboardRendererTest, FlushWithoutPlayerBridgeRunsFlushCallback) {
+  AddStream(DemuxerStream::AUDIO, /*encrypted=*/false);
+  AddStream(DemuxerStream::VIDEO, /*encrypted=*/false);
+
+  EXPECT_CALL(mock_sbplayer_interface_, Create(_, _, _, _, _, _, _, _))
+      .WillOnce(Return(kSbPlayerInvalid));
+  base::test::TestFuture<PipelineStatus> init_future;
+  renderer_->Initialize(&media_resource_, &renderer_client_,
+                        init_future.GetCallback());
+  EXPECT_EQ(init_future.Get().code(), DECODER_ERROR_NOT_SUPPORTED);
+
+  base::test::TestFuture<void> flush_future;
+  renderer_->Flush(flush_future.GetCallback());
+  EXPECT_TRUE(flush_future.Wait())
+      << "Flush() did not run flush_cb without an SbPlayerBridge";
+
+  // No SbPlayer exists, so no Seek() reaches the StrictMock SbPlayer
+  // interface.
+  renderer_->StartPlayingFrom(base::TimeDelta());
 }
 
 TEST_F(StarboardRendererTest, RecordsSbPlayerCreateLatencies) {

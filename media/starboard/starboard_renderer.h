@@ -246,7 +246,13 @@ class MEDIA_EXPORT StarboardRenderer : public Renderer,
                              TimeDelta time_ahead_of_playback,
                              bool is_preroll);
 
-  void OnBufferingStateChange(BufferingState state);
+  // Posts a buffering state change to |client_|. It is dropped if Flush() is
+  // called before it runs (see |flush_count_|).
+  void PostBufferingStateChange(BufferingState state,
+                                BufferingStateChangeReason reason);
+  void OnBufferingStateChange(BufferingState state,
+                              BufferingStateChangeReason reason,
+                              int flush_count);
 
   void NotifyError(PipelineStatus status);
   void OnConcealFallbackSuspend();
@@ -256,6 +262,12 @@ class MEDIA_EXPORT StarboardRenderer : public Renderer,
   const std::unique_ptr<MediaLog> media_log_;
   raw_ptr<CdmContext> cdm_context_;
   BufferingState buffering_state_;
+  // Incremented by Flush(). A buffering state change posted before a Flush()
+  // must not reach |client_| after it: once the pipeline seek completes, a
+  // late BUFFERING_HAVE_NOTHING would end the seek in Blink at
+  // HAVE_CURRENT_DATA, and a late BUFFERING_HAVE_ENOUGH would end it before
+  // the SbPlayer presents.
+  int flush_count_ = 0;
   const TimeDelta audio_write_duration_local_;
   const TimeDelta audio_write_duration_remote_;
   const std::string max_video_capabilities_;

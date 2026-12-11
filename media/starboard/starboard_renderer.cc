@@ -422,6 +422,8 @@ void StarboardRenderer::Flush(base::OnceClosure flush_cb) {
   DCHECK(!pending_flush_cb_);
   DCHECK(flush_cb);
 
+  ++flush_count_;
+
   if (!player_bridge_) {
     // There is nothing to flush without an SbPlayerBridge (e.g. after
     // SbPlayer creation failed), but the Renderer contract still requires
@@ -1308,10 +1310,8 @@ void StarboardRenderer::OnPlayerStatus(SbPlayerState state) {
       break;
     case kSbPlayerStatePresenting:
       buffering_state_ = BUFFERING_HAVE_ENOUGH;
-      task_runner_->PostTask(
-          FROM_HERE,
-          base::BindOnce(&StarboardRenderer::OnBufferingStateChange,
-                         weak_factory_.GetWeakPtr(), buffering_state_));
+      PostBufferingStateChange(buffering_state_,
+                               BUFFERING_CHANGE_REASON_UNKNOWN);
       UpdateAudioWriteDuration();
 #if BUILDFLAG(IS_IOS_TVOS)
       if (IsUrlPlayer()) {
@@ -1554,10 +1554,27 @@ int StarboardRenderer::GetEstimatedMaxBuffers(TimeDelta write_duration,
   return estimated_max_buffers > 0 ? estimated_max_buffers : 1;
 }
 
-void StarboardRenderer::OnBufferingStateChange(BufferingState buffering_state) {
+void StarboardRenderer::PostBufferingStateChange(
+    BufferingState state,
+    BufferingStateChangeReason reason) {
   DCHECK(task_runner_->RunsTasksInCurrentSequence());
-  client_->OnBufferingStateChange(buffering_state,
-                                  BUFFERING_CHANGE_REASON_UNKNOWN);
+  task_runner_->PostTask(
+      FROM_HERE,
+      base::BindOnce(&StarboardRenderer::OnBufferingStateChange,
+                     weak_factory_.GetWeakPtr(), state, reason, flush_count_));
+}
+
+void StarboardRenderer::OnBufferingStateChange(
+    BufferingState state,
+    BufferingStateChangeReason reason,
+    int flush_count) {
+  DCHECK(task_runner_->RunsTasksInCurrentSequence());
+  if (flush_count != flush_count_) {
+    LOG(INFO) << "StarboardRenderer dropped buffering state " << state
+              << " posted before Flush().";
+    return;
+  }
+  client_->OnBufferingStateChange(state, reason);
 }
 
 SbDecodeTarget StarboardRenderer::GetSbDecodeTarget() {

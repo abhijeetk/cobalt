@@ -406,11 +406,27 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
 }
 
 - (void)playbackStalled:(NSNotification*)notification {
-  [self updatePlayerState:kSbPlayerStatePrerolling];
+  [self updatePlayerStateOnMainThread:kSbPlayerStatePrerolling];
 }
 
 - (void)playerItemDidReachEnd:(NSNotification*)notification {
-  [self updatePlayerState:kSbPlayerStateEndOfStream];
+  [self updatePlayerStateOnMainThread:kSbPlayerStateEndOfStream];
+}
+
+// AVPlayerItem notifications may be posted on a thread other than the one the
+// observer registered on (AVPlayerItem.h), while the player state, and the
+// ticket it is reported with, are written on the main thread. A notification
+// that already arrives on the main thread is handled in place, so it keeps its
+// order relative to seeks queued on the main queue.
+- (void)updatePlayerStateOnMainThread:(SbPlayerState)state {
+  if ([NSThread isMainThread]) {
+    [self updatePlayerState:state];
+    return;
+  }
+  __weak SBDApplicationPlayer* weakSelf = self;
+  dispatch_async(dispatch_get_main_queue(), ^{
+    [weakSelf updatePlayerState:state];
+  });
 }
 
 - (void)playerStatusDidChange:(AVPlayer*)player {

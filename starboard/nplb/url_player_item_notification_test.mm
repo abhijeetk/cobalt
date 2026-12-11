@@ -184,5 +184,49 @@ TEST_F(SbUrlPlayerItemNotificationTest,
       << "EndOfStream was reported off the main thread.";
 }
 
+// A stall after the player has presented is an underflow during playback. It
+// is reported as Prerolling, and Presenting is reported again once AVPlayer
+// can continue. The fixture is a local file, so playback can continue at once.
+TEST_F(SbUrlPlayerItemNotificationTest,
+       PlaybackStalledAfterPresentingReportsPresentingWhenPlaybackCanContinue) {
+  ASSERT_NO_FATAL_FAILURE(CreatePlayerAndWaitForInitialized());
+  constexpr int kSeekTicket = SB_PLAYER_INITIAL_TICKET + 1;
+  SbPlayerSeek(player_, 0, kSeekTicket);
+  ASSERT_TRUE(WaitForState(kSbPlayerStatePresenting, kStateTimeout).valid)
+      << "The seek did not complete.";
+  AVPlayerItem* item = GetPlayerItem();
+  ASSERT_TRUE(item != nil);
+
+  PostFromBackgroundQueue(AVPlayerItemPlaybackStalledNotification, item);
+
+  const StatusEvent prerolling =
+      WaitForState(kSbPlayerStatePrerolling, kStateTimeout);
+  ASSERT_TRUE(prerolling.valid) << "The stall was not reported as Prerolling.";
+  EXPECT_EQ(prerolling.ticket, kSeekTicket);
+  const StatusEvent presenting =
+      WaitForState(kSbPlayerStatePresenting, kStateTimeout);
+  ASSERT_TRUE(presenting.valid) << "The end of the stall was not reported.";
+  EXPECT_EQ(presenting.ticket, kSeekTicket);
+  EXPECT_TRUE(presenting.on_main_thread);
+}
+
+// Before the player has presented, the pipeline is still waiting for the
+// seek's Presenting, so a stall does not report one of its own.
+TEST_F(SbUrlPlayerItemNotificationTest,
+       PlaybackStalledBeforePresentingDoesNotReportPresenting) {
+  ASSERT_NO_FATAL_FAILURE(CreatePlayerAndWaitForInitialized());
+  AVPlayerItem* item = GetPlayerItem();
+  ASSERT_TRUE(item != nil);
+
+  PostFromBackgroundQueue(AVPlayerItemPlaybackStalledNotification, item);
+
+  ASSERT_TRUE(WaitForState(kSbPlayerStatePrerolling, kStateTimeout).valid)
+      << "The stall was not reported as Prerolling.";
+  constexpr int64_t kNoPresentingTimeout = 1'000'000;  // 1s
+  EXPECT_FALSE(
+      WaitForState(kSbPlayerStatePresenting, kNoPresentingTimeout).valid)
+      << "A stall before the first seek reported Presenting.";
+}
+
 }  // namespace
 }  // namespace nplb

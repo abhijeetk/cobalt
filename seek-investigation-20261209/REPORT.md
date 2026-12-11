@@ -31,6 +31,13 @@ that confirmed or ruled out the items that were open in the first pass.
 | 9 | Platform stalls (Prerolling from `playbackStalled`) are ignored by StarboardRenderer, so no underflow is ever reported. | `starboard_renderer.cc:1299-1300`; `application_player.mm:389-391` | No `waiting` / readyState drop during rebuffering; currentTime frozen with readyState 3. | Medium | VERIFIED (forced-stall run, see F) |
 | 10 | AVPlayerItem notifications (stalled, end) may arrive on any thread and call `updatePlayerState`, which writes `_playerState`, `_errorOccurred`, `_frameWidth/_frameHeight` and reads `_ticket` without a lock. | `application_player.mm:389-395, 702-727`; SDK `AVPlayerItem.h:23` | Data race if a notification arrives off main. | Low | Code + SDK VERIFIED; observed on main in 2/2 (stall, end), off-main not observed |
 | 11 | `currentMediaTime` converts through `float`. | `application_player.mm:593` | Precision is about 0.5 ms at 4438 s and 7.8 ms at 24 h. | Low | VERIFIED (arithmetic) |
+| 12 | Found later (2026-12-10, Apple TV, during the issue 4 work). After a fast AVPlayer seek completes (216-264 ms) and Presenting is reported, AVPlayer does not start playing for another 1.05-2.35 s, although the rate is 1 and the target is inside the reported buffered range. The wrapper reports Presenting on seek completion, not when AVPlayer actually plays. | `application_player.mm` seek completion handler; AVPlayer `timeControlStatus` (not traced yet) | currentTime frozen at the seek target for 1-2 s after `seeked` and `playing` (3 of 27 device page runs on `d6c0ecd7cfd7a`). | Medium | Observed on device; cause UNKNOWN. See `GETINFO-FIX-REBASE.md` section 5 and `PRIORITIES.md` |
+
+Status after the fixes (2026-12-11, see `PRIORITIES.md` and `BRANCHES.md`):
+issues 1 and 2 fixed by `b448c4ea45fe7`; issue 3 by PR 14549 (`7d6796801b4fa`); issue 4 by
+`b67c12d397842`, `706b91b7be800` and `d6c0ecd7cfd7a`; issue 6 (confirmed on device) fixed by the
+issue 4 commits; issue 11 fixed by `b67c12d397842` (`CMTimeConvertScale`, no `float`). Open:
+5, 7, 8, 9, 10 and 12.
 
 WRONG suspicions, kept on purpose:
 

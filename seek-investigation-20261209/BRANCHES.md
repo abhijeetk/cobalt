@@ -27,6 +27,20 @@ main_dec_9 = ae64fb7e1b852  "cobalt: Enable kCobaltFlushStorageOnFreeze by defau
               ed233fdc86e1b  seek-investigation: Record issue 12 and prioritize open work
               <next>         seek-investigation: Record issues 8 and 10 branches
 
+wip/issue-1-starboard-renderer-flush-no-have-nothing at b448c4ea45fe7
+ |
+ `-- wip/issue-1-8-10-combined   (2026-12-11, issues 1, 8 and 10 together, rebuilt in rule order)
+       f240ea31ad6fa  tvos: Run AVPlayerItem notification handlers on the main queue   (= 0e1315173dc1f)
+       e2ca44ad3e808  media: Run flush_cb in StarboardRenderer::Flush without a player bridge (= 4bc9aa2a009ba)
+       43ed30b26e28b  seek-investigation: Add notes, test pages, tools and logs       (= 3e8a172f98154)
+       22281e8b9d0b1  seek-investigation: Add issue 10 implementation notes           (= a42aeca51631a)
+       d6666dba6698e  seek-investigation: Add issue 8 implementation notes            (= 184d888b89785)
+       04e172cc8af31  seek-investigation: Record the tracing commit in BRANCHES.md    (= def9349b0b28c)
+       7bafda639fc78  seek-investigation: Record issue 12 and prioritize open work    (= ed233fdc86e1b)
+       6355e93537569  seek-investigation: Record issues 8 and 10 branches             (= 2115d63ba451a)
+       538fe3d0b3dd3  DO NOT SUBMIT: Add [ABHIJEET][SEEK] seek tracing                (= ec153c46b89fc, conflicts resolved)
+       <next>         seek-investigation: Record the combined branch
+
 main_dec_9 = ae64fb7e1b852   (independent branches: each fix can land without the stack above)
  |
  |-- wip/issue-10-tvos-url-player-notifications-on-main   (2026-12-11)
@@ -48,11 +62,17 @@ in this folder: read them with `git show <branch>:seek-investigation-20261209/IS
 
 ## What each branch is for
 
+On `wip/issue-1-8-10-combined`, commits are named by their hashes on the branch where they were
+made. The notes copied from the other branches keep those original hashes (for example the
+tracing commit is `ec153c46b89fc` there and `538fe3d0b3dd3` here): use the table in the lineage
+above to map them.
+
 | Branch | Purpose | Main documents |
 |---|---|---|
 | `main_dec_9` | The base that was investigated (issues A1 to E20) | `REPORT.md` |
 | `tvos-url-player-nonblocking-getinfo` | First implementation of the issue 4 fix (SbPlayerGetInfo blocking), test-first, in 3 commits. Kept for comparison: it has no PR 14549 underneath | `GETINFO-FIX-IMPLEMENTATION.md`, `GETINFO-FIX-DEVICE.md` |
 | `wip/issue-4-tvos-url-player-nonblocking-getinfo` | The same 3 commits rebased onto PR 14549 (issue 3) | `GETINFO-FIX-REBASE.md` |
+| `wip/issue-1-8-10-combined` | All fixes so far in one branch: issues 1 to 4, 6, 8, 10 and 11. Built from `b448c4ea45fe7`: the issue 10 and 8 fix commits first (same patches as on their branches, checked with `git patch-id`), then the notes, then the tracing at the tip. Two conflicts in the tracing commit were resolved by keeping the fix and its trace lines: in `application_player.mm` the trace logs stay before `updatePlayerStateOnMainThread:`; in `StarboardRenderer::Flush` the null-bridge trace now says "running flush_cb". Note: the trace lines in the two notification handlers read `_ticket` on the posting thread, which the fix commit does not | this file (section "Which results were measured where") |
 | `wip/issue-10-tvos-url-player-notifications-on-main` | Issue 10 fix: AVPlayerItem stalled and end notifications run `updatePlayerState` on main (in place on main, else `dispatch_async`). nplb test `url_player_item_notification_test.mm`, red then green | `ISSUE-10-IMPLEMENTATION.md` (on that branch) |
 | `wip/issue-8-starboard-renderer-flush-without-bridge` | Issue 8 fix: `Flush` runs `flush_cb` when `player_bridge_` is null, `state_` unchanged. Defensive: not reachable from the pipeline today. Test `StarboardRendererTest.FlushWithoutPlayerBridgeRunsFlushCallback`, red (timeout) then green | `ISSUE-8-IMPLEMENTATION.md` (on that branch) |
 | `wip/issue-1-starboard-renderer-flush-no-have-nothing` | Issue 1 (and 2) fix, stacked on the issue 4 branch by owner decision. The PR 14549 dependency is described in `ISSUE-1-FLUSH-PLAN.md` | `ISSUE-1-FLUSH-PLAN*.md`, `ISSUE-1-IMPLEMENTATION.md`, `ISSUE-1-SEEKEND.md`, `ISSUE-1-MSE.md` |
@@ -91,6 +111,7 @@ in this folder: read them with `git show <branch>:seek-investigation-20261209/IS
 | Issue 1 fix | `b448c4ea45fe7` plus tracing | `impl-issue1-*`, `device-issue1-*`, `seekend-*`, `mse-*`, `youtube-device-*` |
 | Issue 10 fix | `0e1315173dc1f` (no tracing), simulator nplb | scratchpad only; summary in `ISSUE-10-IMPLEMENTATION.md` |
 | Issue 8 fix | `4bc9aa2a009ba` (no tracing), simulator `media_unittests` | scratchpad `issue8/`; summary in `ISSUE-8-IMPLEMENTATION.md` |
+| Combined branch, simulator | `538fe3d0b3dd3` (with tracing) | scratchpad `combined/`. Build `cobalt nplb media_unittests` rc 0. `media_unittests` `StarboardRendererTest.*:StarboardRendererWrapperTest.*:StarboardRendererClientTest.*`: 64 of 64. nplb `SbUrlPlayer*:SbPlayerUrlTest*`: 13 of 13, 3 runs. No full suites, no device and no page runs |
 | Issue 1 "base" comparisons | `b448c4ea45fe7` plus tracing, with the fix reverse-applied in the working tree (no checkout) | `seekend-sim-base-*`, `mse-sim-base-*` |
 
 ## Where the other files are

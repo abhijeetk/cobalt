@@ -186,6 +186,35 @@ class StarboardRendererTest : public testing::Test {
     task_environment_.RunUntilIdle();
   }
 
+  // StartPlayback(), then has `player` present, as at the end of a seek.
+  void StartPlaybackAndPresent(SbPlayer player) {
+    ASSERT_NO_FATAL_FAILURE(StartPlayback(player));
+    EXPECT_CALL(renderer_client_,
+                OnBufferingStateChange(BUFFERING_HAVE_ENOUGH,
+                                       BUFFERING_CHANGE_REASON_UNKNOWN));
+    player_status_cb_(player, context_, kSbPlayerStatePresenting, seek_ticket_);
+    task_environment_.RunUntilIdle();
+    testing::Mock::VerifyAndClearExpectations(&renderer_client_);
+  }
+
+  // Queues Flush() as a task, behind any task already posted.
+  void PostFlush(base::OnceClosure flush_cb) {
+    task_environment_.GetMainThreadTaskRunner()->PostTask(
+        FROM_HERE,
+        base::BindOnce(&StarboardRenderer::Flush,
+                       base::Unretained(renderer_.get()), std::move(flush_cb)));
+  }
+
+  // Appends each buffering state change the client receives to `events`.
+  void RecordEvents(std::vector<std::string>* events) {
+    EXPECT_CALL(renderer_client_, OnBufferingStateChange(_, _))
+        .WillRepeatedly([events](BufferingState state,
+                                 BufferingStateChangeReason /*reason*/) {
+          events->push_back(state == BUFFERING_HAVE_ENOUGH ? "have_enough"
+                                                           : "have_nothing");
+        });
+  }
+
   // Has the renderer write one sample of `size` bytes of `type` to `player`,
   // then has `player` deallocate it so SbPlayerBridge counts it as decoded.
   // Requires InitializeWithAudioAndVideo(), which adds the audio stream at
@@ -689,6 +718,158 @@ TEST_F(StarboardRendererTest, DeferredFlushDoesNotReportBufferingStateChange) {
   EXPECT_CALL(flush_cb, Run());
   std::move(read_cb).Run(DemuxerStream::kAborted, {});
   task_environment_.RunUntilIdle();
+}
+
+// A platform player that runs out of data during playback reports
+// kSbPlayerStatePrerolling with the current ticket (the tvOS URL player does
+// this on AVPlayerItemPlaybackStalledNotification). Like RendererImpl, report
+// it to the client as underflow, so that the page gets readyState
+// HAVE_CURRENT_DATA and a "waiting" event.
+TEST_F(StarboardRendererTest, PrerollingDuringPlaybackReportsHaveNothing) {
+  SbPlayer player = InitializeWithAudioAndVideo();
+  ASSERT_NO_FATAL_FAILURE(StartPlaybackAndPresent(player));
+
+  EXPECT_CALL(renderer_client_, OnBufferingStateChange(BUFFERING_HAVE_NOTHING,
+                                                       DEMUXER_UNDERFLOW));
+  player_status_cb_(player, context_, kSbPlayerStatePrerolling, seek_ticket_);
+  task_environment_.RunUntilIdle();
+}
+
+TEST_F(StarboardRendererTest,
+       PrerollingTwiceDuringPlaybackReportsHaveNothingOnce) {
+  SbPlayer player = InitializeWithAudioAndVideo();
+  ASSERT_NO_FATAL_FAILURE(StartPlaybackAndPresent(player));
+
+  EXPECT_CALL(renderer_client_,
+              OnBufferingStateChange(BUFFERING_HAVE_NOTHING, DEMUXER_UNDERFLOW))
+      .Times(1);
+  player_status_cb_(player, context_, kSbPlayerStatePrerolling, seek_ticket_);
+  player_status_cb_(player, context_, kSbPlayerStatePrerolling, seek_ticket_);
+  task_environment_.RunUntilIdle();
+}
+
+TEST_F(StarboardRendererTest, PresentingAfterStallReportsHaveEnough) {
+  SbPlayer player = InitializeWithAudioAndVideo();
+  ASSERT_NO_FATAL_FAILURE(StartPlaybackAndPresent(player));
+
+  testing::InSequence sequence;
+  EXPECT_CALL(renderer_client_, OnBufferingStateChange(BUFFERING_HAVE_NOTHING,
+                                                       DEMUXER_UNDERFLOW));
+  EXPECT_CALL(renderer_client_,
+              OnBufferingStateChange(BUFFERING_HAVE_ENOUGH,
+                                     BUFFERING_CHANGE_REASON_UNKNOWN));
+  player_status_cb_(player, context_, kSbPlayerStatePrerolling, seek_ticket_);
+  task_environment_.RunUntilIdle();
+  player_status_cb_(player, context_, kSbPlayerStatePresenting, seek_ticket_);
+  task_environment_.RunUntilIdle();
+}
+
+// A Prerolling for a seek, before the SbPlayer presents, is not underflow: the
+// pipeline is still seeking and the seek ends on the next HAVE_ENOUGH.
+TEST_F(StarboardRendererTest, PrerollingDuringSeekDoesNotReportHaveNothing) {
+  SbPlayer player = InitializeWithAudioAndVideo();
+  ASSERT_NO_FATAL_FAILURE(StartPlaybackAndPresent(player));
+
+  EXPECT_CALL(mock_sbplayer_interface_, Seek(player, base::Seconds(20), _))
+      .WillOnce(SaveArg<2>(&seek_ticket_));
+  EXPECT_CALL(renderer_client_, OnBufferingStateChange(_, _)).Times(0);
+  base::MockOnceClosure flush_cb;
+  EXPECT_CALL(flush_cb, Run());
+  renderer_->Flush(flush_cb.Get());
+  renderer_->StartPlayingFrom(base::Seconds(20));
+  player_status_cb_(player, context_, kSbPlayerStatePrerolling, seek_ticket_);
+  task_environment_.RunUntilIdle();
+}
+
+// During a stall, media time is the SbPlayer's, not the last seek time:
+// reporting the seek time would move currentTime backwards.
+TEST_F(StarboardRendererTest, GetMediaTimeDuringStallReportsPlayerTime) {
+  SbPlayer player = InitializeWithAudioAndVideo();
+  ASSERT_NO_FATAL_FAILURE(StartPlaybackAndPresent(player));
+
+  constexpr base::TimeDelta kStallTime = base::Seconds(30);
+  EXPECT_CALL(mock_sbplayer_interface_, GetInfo(player, _))
+      .WillRepeatedly(Invoke([&](SbPlayer /*player*/, SbPlayerInfo* info) {
+        *info = {};
+        info->current_media_timestamp = kStallTime.InMicroseconds();
+        info->duration = SB_PLAYER_NO_DURATION;
+      }));
+  player_status_cb_(player, context_, kSbPlayerStatePrerolling, seek_ticket_);
+  task_environment_.RunUntilIdle();
+  EXPECT_EQ(renderer_->GetMediaTime(), kStallTime);
+}
+
+// A seek during a stall reports the seek time until the SbPlayer presents.
+TEST_F(StarboardRendererTest, SeekDuringStallReportsSeekTimeUntilPresenting) {
+  SbPlayer player = InitializeWithAudioAndVideo();
+  ASSERT_NO_FATAL_FAILURE(StartPlaybackAndPresent(player));
+
+  base::TimeDelta platform_media_time = base::Seconds(30);
+  EXPECT_CALL(mock_sbplayer_interface_, GetInfo(player, _))
+      .WillRepeatedly(Invoke([&](SbPlayer /*player*/, SbPlayerInfo* info) {
+        *info = {};
+        info->current_media_timestamp = platform_media_time.InMicroseconds();
+        info->duration = SB_PLAYER_NO_DURATION;
+      }));
+  EXPECT_CALL(renderer_client_, OnBufferingStateChange(_, _))
+      .Times(AnyNumber());
+  player_status_cb_(player, context_, kSbPlayerStatePrerolling, seek_ticket_);
+  task_environment_.RunUntilIdle();
+
+  EXPECT_CALL(mock_sbplayer_interface_, Seek(player, base::Seconds(20), _))
+      .WillOnce(SaveArg<2>(&seek_ticket_));
+  base::MockOnceClosure flush_cb;
+  EXPECT_CALL(flush_cb, Run());
+  renderer_->Flush(flush_cb.Get());
+  renderer_->StartPlayingFrom(base::Seconds(20));
+  task_environment_.RunUntilIdle();
+  EXPECT_EQ(renderer_->GetMediaTime(), base::Seconds(20));
+
+  platform_media_time = base::Milliseconds(20500);
+  player_status_cb_(player, context_, kSbPlayerStatePresenting, seek_ticket_);
+  task_environment_.RunUntilIdle();
+  EXPECT_EQ(renderer_->GetMediaTime(), base::Milliseconds(20500));
+}
+
+// The renderer posts buffering state changes to the client. A change posted
+// before a Flush() must not reach the client after it: once the pipeline seek
+// completes, a late HAVE_NOTHING would end the seek in Blink at
+// HAVE_CURRENT_DATA, and a late HAVE_ENOUGH would end it before the SbPlayer
+// presents.
+TEST_F(StarboardRendererTest, StallPostedBeforeFlushIsNotReportedAfterIt) {
+  SbPlayer player = InitializeWithAudioAndVideo();
+  ASSERT_NO_FATAL_FAILURE(StartPlaybackAndPresent(player));
+
+  std::vector<std::string> events;
+  RecordEvents(&events);
+  base::MockOnceClosure flush_cb;
+  EXPECT_CALL(flush_cb, Run()).WillOnce([&] { events.push_back("flush"); });
+
+  // The status task runs first and posts the buffering change; the Flush()
+  // task queued behind it runs before that change is delivered.
+  player_status_cb_(player, context_, kSbPlayerStatePrerolling, seek_ticket_);
+  PostFlush(flush_cb.Get());
+  task_environment_.RunUntilIdle();
+
+  EXPECT_EQ(events.back(), "flush");
+}
+
+TEST_F(StarboardRendererTest, RecoveryPostedBeforeFlushIsNotReportedAfterIt) {
+  SbPlayer player = InitializeWithAudioAndVideo();
+  ASSERT_NO_FATAL_FAILURE(StartPlaybackAndPresent(player));
+  player_status_cb_(player, context_, kSbPlayerStatePrerolling, seek_ticket_);
+  task_environment_.RunUntilIdle();
+
+  std::vector<std::string> events;
+  RecordEvents(&events);
+  base::MockOnceClosure flush_cb;
+  EXPECT_CALL(flush_cb, Run()).WillOnce([&] { events.push_back("flush"); });
+
+  player_status_cb_(player, context_, kSbPlayerStatePresenting, seek_ticket_);
+  PostFlush(flush_cb.Get());
+  task_environment_.RunUntilIdle();
+
+  EXPECT_EQ(events.back(), "flush");
 }
 
 TEST_F(StarboardRendererTest, StatisticsReportBytesDecodedAsDeltas) {

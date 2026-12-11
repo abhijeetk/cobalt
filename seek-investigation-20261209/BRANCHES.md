@@ -50,6 +50,17 @@ main_dec_9 = ae64fb7e1b852   (independent branches: each fix can land without th
  `-- wip/issue-8-starboard-renderer-flush-without-bridge   (2026-12-11)
        4bc9aa2a009ba  media: Run flush_cb in StarboardRenderer::Flush without a player bridge
        184d888b89785  seek-investigation: Add issue 8 implementation notes
+
+main_dec_9 = ae64fb7e1b852
+ |
+ `-- wip/p1-upstream-ready   (2026-12-11, fix commits only, messages ready for upstream; no notes, no tracing)
+       d5e6df3104dbf  tvos: Drop completions of superseded URL seeks          (= 7d6796801b4fa, PR 14549)
+       a001128d87ef3  tvos: Report URL player media time without blocking      (= b67c12d397842, reworded)
+       d80d565130edb  tvos: Do not report a dropped URL player seek as the media time (= 706b91b7be800, reworded)
+       d443ee5bbbbcb  tvos: Do not read the URL player date in SbPlayerGetInfo()       (= d6c0ecd7cfd7a, reworded)
+       e62d9227dfd68  media: Do not report BUFFERING_HAVE_NOTHING from StarboardRenderer::Flush() (= b448c4ea45fe7)
+       d96139e1989b8  tvos: Run AVPlayerItem notification handlers on the main queue   (= 0e1315173dc1f, reworded)
+       4afcc6d57b0ba  media: Run flush_cb in StarboardRenderer::Flush without a player bridge (= 4bc9aa2a009ba, reworded)
 ```
 
 Branch names follow `wip/issue-<number>-<topic>`, where the number is the issue number in
@@ -75,6 +86,7 @@ above to map them.
 | `wip/issue-1-8-10-combined` | All fixes so far in one branch: issues 1 to 4, 6, 8, 10 and 11. Built from `b448c4ea45fe7`: the issue 10 and 8 fix commits first (same patches as on their branches, checked with `git patch-id`), then the notes, then the tracing at the tip. Two conflicts in the tracing commit were resolved by keeping the fix and its trace lines: in `application_player.mm` the trace logs stay before `updatePlayerStateOnMainThread:`; in `StarboardRenderer::Flush` the null-bridge trace now says "running flush_cb". Note: the trace lines in the two notification handlers read `_ticket` on the posting thread, which the fix commit does not | this file (section "Which results were measured where") |
 | `wip/issue-10-tvos-url-player-notifications-on-main` | Issue 10 fix: AVPlayerItem stalled and end notifications run `updatePlayerState` on main (in place on main, else `dispatch_async`). nplb test `url_player_item_notification_test.mm`, red then green | `ISSUE-10-IMPLEMENTATION.md` (on that branch) |
 | `wip/issue-8-starboard-renderer-flush-without-bridge` | Issue 8 fix: `Flush` runs `flush_cb` when `player_bridge_` is null, `state_` unchanged. Defensive: not reachable from the pipeline today. Test `StarboardRendererTest.FlushWithoutPlayerBridgeRunsFlushCallback`, red (timeout) then green | `ISSUE-8-IMPLEMENTATION.md` (on that branch) |
+| `wip/p1-upstream-ready` | P1: the 7 fix commits only, from `main_dec_9`, same patches (`git patch-id`), messages reworded: `Refs:` trailers removed, `Bug: TBD` where no bug number is known. Tree equals the combined branch without notes and tracing. Full simulator suites run | `P1-UPSTREAM-PREP.md` |
 | `wip/issue-1-starboard-renderer-flush-no-have-nothing` | Issue 1 (and 2) fix, stacked on the issue 4 branch by owner decision. The PR 14549 dependency is described in `ISSUE-1-FLUSH-PLAN.md` | `ISSUE-1-FLUSH-PLAN*.md`, `ISSUE-1-IMPLEMENTATION.md`, `ISSUE-1-SEEKEND.md`, `ISSUE-1-MSE.md` |
 
 ## Commit rules on these branches
@@ -100,6 +112,8 @@ above to map them.
   - The `Refs: seek-investigation-20261209/...` trailers on `b67c12d397842`, `706b91b7be800` and
     `d6c0ecd7cfd7a` point to local files. Reword them (for example to a bug ID) or remove them.
   - `7d6796801b4fa` is PR 14549 and lands through that PR.
+  - Done on `wip/p1-upstream-ready` (2026-12-11, `P1-UPSTREAM-PREP.md`): the trailers are removed.
+    Five commits now end with `Bug: TBD`, which the owner replaces with real bug numbers.
 
 ## Which results were measured where
 
@@ -112,6 +126,7 @@ above to map them.
 | Issue 10 fix | `0e1315173dc1f` (no tracing), simulator nplb | scratchpad only; summary in `ISSUE-10-IMPLEMENTATION.md` |
 | Issue 8 fix | `4bc9aa2a009ba` (no tracing), simulator `media_unittests` | scratchpad `issue8/`; summary in `ISSUE-8-IMPLEMENTATION.md` |
 | Combined branch, simulator | `538fe3d0b3dd3` (with tracing) | scratchpad `combined/`. Build `cobalt nplb media_unittests` rc 0. `media_unittests` `StarboardRendererTest.*:StarboardRendererWrapperTest.*:StarboardRendererClientTest.*`: 64 of 64. nplb `SbUrlPlayer*:SbPlayerUrlTest*`: 13 of 13, 3 runs. No full suites, no device and no page runs |
+| P1 branch, simulator, full suites | `4afcc6d57b0ba` (no tracing), compared with `main_dec_9` | scratchpad `p1/`. Build rc 0. `media_unittests` 6,787 of 6,799 pass, nplb 250 pass, 4,006 skip of 4,300; every failure and crash also happens on `main_dec_9`. Targeted: 64 of 64, 13 of 13. Summary in `P1-UPSTREAM-PREP.md` |
 | Issue 1 "base" comparisons | `b448c4ea45fe7` plus tracing, with the fix reverse-applied in the working tree (no checkout) | `seekend-sim-base-*`, `mse-sim-base-*` |
 
 ## Where the other files are

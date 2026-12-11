@@ -1305,6 +1305,16 @@ void StarboardRenderer::OnPlayerStatus(SbPlayerState state) {
       std::move(init_cb_).Run(PipelineStatus(PIPELINE_OK));
       break;
     case kSbPlayerStatePrerolling:
+      // A Prerolling after the SbPlayer has presented, with no seek pending,
+      // means it ran out of data during playback (e.g. the tvOS URL player on
+      // a network stall). Like RendererImpl, report it as underflow. The next
+      // kSbPlayerStatePresenting reports BUFFERING_HAVE_ENOUGH again.
+      if (state_ == STATE_PLAYING && !seek_pending_ &&
+          buffering_state_ == BUFFERING_HAVE_ENOUGH) {
+        LOG(INFO) << "StarboardRenderer: underflow during playback.";
+        buffering_state_ = BUFFERING_HAVE_NOTHING;
+        PostBufferingStateChange(buffering_state_, DEMUXER_UNDERFLOW);
+      }
       break;
     case kSbPlayerStatePresenting:
       buffering_state_ = BUFFERING_HAVE_ENOUGH;

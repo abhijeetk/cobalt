@@ -423,6 +423,15 @@ void StarboardRenderer::Flush(base::OnceClosure flush_cb) {
   DCHECK(flush_cb);
 
   if (!player_bridge_) {
+    // There is nothing to flush without an SbPlayerBridge (e.g. after
+    // SbPlayer creation failed), but the Renderer contract still requires
+    // |flush_cb| to run, or the caller's seek never completes. |state_| is
+    // not set to STATE_FLUSHED, so a following StartPlayingFrom() takes its
+    // STATE_ERROR early return instead of using the null |player_bridge_|.
+    LOG(WARNING) << "StarboardRenderer::Flush() called without an "
+                    "SbPlayerBridge, state="
+                 << state_;
+    std::move(flush_cb).Run();
     return;
   }
 

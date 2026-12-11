@@ -1,0 +1,252 @@
+diff --git a/starboard/nplb/url_player_create_test.cc b/starboard/nplb/url_player_create_test.cc
+index fd6a948eb4af4..3c099afbe8c58 100644
+--- a/starboard/nplb/url_player_create_test.cc
++++ b/starboard/nplb/url_player_create_test.cc
+@@ -12,6 +12,8 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
++#include <unistd.h>
++
+ #include <algorithm>
+ #include <string>
+ #include <utility>
+@@ -167,6 +169,14 @@ constexpr int64_t kSeekTimeout = 5'000'000;      // 5s
+ constexpr int64_t kSettleTime = 1'000'000;  // 1s
+ constexpr int kSeekTicket = 1;
+ constexpr int kSecondSeekTicket = 2;
++// Non-zero, so it differs from the position before the seek.
++constexpr int64_t kSeekTarget = 1'250'000;  // 1.25s
++constexpr int64_t kSeekTolerance = 25'000;  // 25ms
++// SbPlayerGetInfo() is expected to be inexpensive. AVPlayer reads used to
++// block it for 20 to 70ms after a rate change or a seek.
++constexpr int64_t kGetInfoBudget = 10'000;     // 10ms
++constexpr int64_t kGetInfoPollTime = 300'000;  // 300ms
++constexpr int64_t kGetInfoInterval = 5'000;    // 5ms
+ 
+ std::string GetFixtureUrl(const char* relative_path) {
+   const std::string path = starboard::PrependContentPath(relative_path);
+@@ -294,6 +304,23 @@ class SbUrlPlayerPrepareTest : public ::testing::Test {
+ 
+   const std::vector<SbPlayerError>& errors() const { return errors_; }
+ 
++  // Calls SbPlayerGetInfo() off the main thread, as StarboardRenderer does,
++  // for |duration| while the main loop runs, and returns the longest call.
++  int64_t GetLongestGetInfoFor(int64_t duration) {
++    int64_t longest = 0;
++    starboard::RunTestBlockingAction([&] {
++      const int64_t end = starboard::CurrentMonotonicTime() + duration;
++      while (starboard::CurrentMonotonicTime() < end) {
++        SbPlayerInfo info = {};
++        const int64_t start = starboard::CurrentMonotonicTime();
++        SbPlayerGetInfo(player_, &info);
++        longest = std::max(longest, starboard::CurrentMonotonicTime() - start);
++        usleep(kGetInfoInterval);
++      }
++    });
++    return longest;
++  }
++
+   SbPlayer player_ = kSbPlayerInvalid;
+ 
+  private:
+@@ -415,6 +442,63 @@ TEST_F(SbUrlPlayerPrepareTest, SeekBeforeInitializedIsIgnored) {
+                                              kSecondSeekTicket, kSeekTimeout));
+ }
+ 
++TEST_F(SbUrlPlayerPrepareTest, GetInfoReportsSeekTargetOnceSeekIsIssued) {
++  ASSERT_NO_FATAL_FAILURE(CreatePlayer(kFixturePath));
++  ASSERT_NO_FATAL_FAILURE(WaitForPlayerState(
++      kSbPlayerStateInitialized, SB_PLAYER_INITIAL_TICKET, kPrepareTimeout));
++
++  SbPlayerSeek(player_, kSeekTarget, kSeekTicket);
++
++  // Like SbPlayerPrivateImpl::Seek(), the target is reported as soon as
++  // SbPlayerSeek() returns, before the seek completes.
++  SbPlayerInfo info = {};
++  SbPlayerGetInfo(player_, &info);
++  EXPECT_EQ(info.current_media_timestamp, kSeekTarget);
++
++  ASSERT_NO_FATAL_FAILURE(
++      WaitForPlayerState(kSbPlayerStatePresenting, kSeekTicket, kSeekTimeout));
++  SbPlayerGetInfo(player_, &info);
++  EXPECT_NEAR(info.current_media_timestamp, kSeekTarget, kSeekTolerance);
++  EXPECT_TRUE(errors().empty());
++}
++
++TEST_F(SbUrlPlayerPrepareTest, GetInfoIgnoresSeekBeforeInitialized) {
++  ASSERT_NO_FATAL_FAILURE(CreatePlayer(kFixturePath));
++
++  SbPlayerSeek(player_, kSeekTarget, kSeekTicket);
++
++  ASSERT_NO_FATAL_FAILURE(WaitForPlayerState(
++      kSbPlayerStateInitialized, SB_PLAYER_INITIAL_TICKET, kPrepareTimeout));
++
++  // The ignored seek leaves the paused player at the start.
++  SbPlayerInfo info = {};
++  SbPlayerGetInfo(player_, &info);
++  EXPECT_LT(info.current_media_timestamp, kSeekTarget);
++  EXPECT_TRUE(errors().empty());
++}
++
++TEST_F(SbUrlPlayerPrepareTest, GetInfoDoesNotBlockOnRateChangeOrSeek) {
++  ASSERT_NO_FATAL_FAILURE(CreatePlayer(kFixturePath));
++  ASSERT_NO_FATAL_FAILURE(WaitForPlayerState(
++      kSbPlayerStateInitialized, SB_PLAYER_INITIAL_TICKET, kPrepareTimeout));
++
++  ASSERT_TRUE(SbPlayerSetPlaybackRate(player_, 1.0));
++  EXPECT_LT(GetLongestGetInfoFor(kGetInfoPollTime), kGetInfoBudget)
++      << "after the playback rate was set to 1.";
++
++  SbPlayerSeek(player_, kSeekTarget, kSeekTicket);
++  EXPECT_LT(GetLongestGetInfoFor(kGetInfoPollTime), kGetInfoBudget)
++      << "after a seek while playing.";
++
++  ASSERT_TRUE(SbPlayerSetPlaybackRate(player_, 0.0));
++  EXPECT_LT(GetLongestGetInfoFor(kGetInfoPollTime), kGetInfoBudget)
++      << "after the playback rate was set to 0.";
++
++  ASSERT_NO_FATAL_FAILURE(
++      WaitForPlayerState(kSbPlayerStatePresenting, kSeekTicket, kSeekTimeout));
++  EXPECT_TRUE(errors().empty());
++}
++
+ #endif  // BUILDFLAG(IS_IOS_TVOS)
+ 
+ }  // namespace
+diff --git a/starboard/tvos/shared/media/application_player.mm b/starboard/tvos/shared/media/application_player.mm
+index 2d745e849c157..c6e9d54545214 100644
+--- a/starboard/tvos/shared/media/application_player.mm
++++ b/starboard/tvos/shared/media/application_player.mm
+@@ -16,6 +16,7 @@
+ 
+ #import <MediaPlayer/MediaPlayer.h>
+ 
++#include <algorithm>
+ #include <limits>
+ 
+ #include "starboard/common/log.h"
+@@ -218,6 +219,24 @@ @implementation SBDApplicationPlayer {
+    *  @brief Indicates that the output doesn't have hdcp protection.
+    */
+   bool _insufficientExternalProtection;
++
++  /**
++   *  @brief The target of the last seek, in microseconds. Reported as the
++   *      current media time while @c _seekPending. Protected by
++   *      @synchronized(self).
++   */
++  NSInteger _seekTime;
++
++  /**
++   *  @brief The ticket of the last seek. Protected by @synchronized(self).
++   */
++  int _seekTicket;
++
++  /**
++   *  @brief Indicates that the last seek has not completed yet. Protected by
++   *      @synchronized(self).
++   */
++  bool _seekPending;
+ }
+ 
+ @synthesize totalDroppedFrames = _totalDroppedFrames;
+@@ -583,15 +602,25 @@ - (void)setVolume:(double)volume {
+ }
+ 
+ - (NSInteger)currentMediaTime {
+-  if (!_player) {
+-    return 0;
++  // Called from SbPlayerGetInfo(), which must not block. AVPlayer.currentTime
++  // can block for tens of ms after a seek or a rate change, but the item's
++  // timebase does not. The timebase keeps the old time until the seek
++  // completes, so the seek target is reported until then.
++  @synchronized(self) {
++    if (_seekPending) {
++      return _seekTime;
++    }
+   }
+-  CMTime currentTime = _player.currentTime;
+-  if (!currentTime.timescale) {
+-    return -1;
++  // The item owns the timebase, so hold the item while the timebase is read.
++  AVPlayerItem* item = _player.currentItem;
++  CMTimebaseRef timebase = item.timebase;
++  if (!timebase) {
++    return 0;
+   }
+-  float time = (float)currentTime.value / currentTime.timescale;
+-  return time * 1000000;
++  int64_t mediaTime = CMTimeConvertScale(CMTimebaseGetTime(timebase), 1000000,
++                                         kCMTimeRoundingMethod_QuickTime)
++                          .value;
++  return std::max(mediaTime, 0ll);
+ }
+ 
+ - (NSRange)bufferRange {
+@@ -626,9 +655,16 @@ - (void)setCurrentMediaTime:(NSInteger)currentMediaTime {
+       _player.currentItem.status != AVPlayerItemStatusReadyToPlay) {
+     SB_LOG(ERROR) << "[UrlPlayer] Seek to " << currentMediaTime
+                   << " ignored: the player is not ready to play.";
++    @synchronized(self) {
++      // Left set if a later seek is pending.
++      if (_seekTicket == _ticket) {
++        _seekPending = false;
++      }
++    }
+     return;
+   }
+   [self updatePlayerState:kSbPlayerStatePrerolling];
++  const int seekTicket = _ticket;
+   __weak SBDApplicationPlayer* weakSelf = self;
+   [_player seekToTime:CMTimeMake(currentMediaTime, 1000000)
+         toleranceBefore:kCMTimeZero
+@@ -638,17 +674,36 @@ - (void)setCurrentMediaTime:(NSInteger)currentMediaTime {
+         if (!strongSelf) {
+           return;
+         }
++        @synchronized(strongSelf) {
++          // Left set if a later seek is pending.
++          if (strongSelf->_seekTicket == seekTicket) {
++            strongSelf->_seekPending = false;
++          }
++        }
+         [strongSelf updatePlayerState:kSbPlayerStatePresenting];
+       }];
+ }
+ 
+ - (void)seekTo:(NSInteger)time ticket:(int)ticket {
++  // Set before returning, so that SbPlayerGetInfo() reports the target as soon
++  // as SbPlayerSeek() returns.
++  @synchronized(self) {
++    _seekTime = time;
++    _seekTicket = ticket;
++    _seekPending = true;
++  }
+   dispatch_async(dispatch_get_main_queue(), ^{
+     // Return before assigning _ticket, so that the Initialized still to come
+     // carries SB_PLAYER_INITIAL_TICKET.
+     if (!self->_initializedReported) {
+       SB_LOG(WARNING) << "[UrlPlayer] Seek to " << time
+                       << " ignored: the player is not initialized yet.";
++      @synchronized(self) {
++        // Left set if a later seek is pending.
++        if (self->_seekTicket == ticket) {
++          self->_seekPending = false;
++        }
++      }
+       return;
+     }
+     self->_ticket = ticket;
+@@ -657,7 +712,10 @@ - (void)seekTo:(NSInteger)time ticket:(int)ticket {
+ }
+ 
+ - (NSTimeInterval)currentDate {
+-  return _player.currentItem.currentDate.timeIntervalSince1970;
++  // Called from SbPlayerGetInfo(), which must not block, but
++  // AVPlayerItem.currentDate blocks like AVPlayer.currentTime. Nothing reads
++  // SbPlayerInfo.start_date on tvOS, so no date is reported.
++  return 0;
+ }
+ 
+ - (NSInteger)duration {

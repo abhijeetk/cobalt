@@ -1,0 +1,75 @@
+# Branch history of the seek investigation
+
+This records how the branches for this work came about, so that any result can be traced back to
+the commit it was measured on. Nothing here was pushed or posted.
+
+## Lineage
+
+```
+main_dec_9 = ae64fb7e1b852  "cobalt: Enable kCobaltFlushStorageOnFreeze by default (#14521)"
+ |
+ |-- tvos-url-player-nonblocking-getinfo   (2026-12-10, first issue 4 implementation, without PR 14549)
+ |     28149efc15095  tvos: Report URL player media time without blocking
+ |     70d09ec4a8f57  tvos: Do not report a dropped URL player seek as the media time
+ |     b9a23c744fa20  tvos: Do not read the URL player date in SbPlayerGetInfo()
+ |
+ `-- wip/issue-4-tvos-url-player-nonblocking-getinfo   (2026-12-10, issue 4 rebased onto PR 14549)
+       7d6796801b4fa  tvos: Drop completions of superseded URL seeks          (PR 14549, applied from its diff)
+       b67c12d397842  tvos: Report URL player media time without blocking      (= 28149efc15095 on the PR)
+       706b91b7be800  tvos: Do not report a dropped URL player seek as the media time (= 70d09ec4a8f57)
+       d6c0ecd7cfd7a  tvos: Do not read the URL player date in SbPlayerGetInfo()       (= b9a23c744fa20)
+        |
+        `-- wip/issue-1-starboard-renderer-flush-no-have-nothing   (2026-12-10, from d6c0ecd7cfd7a)
+              b448c4ea45fe7  media: Do not report BUFFERING_HAVE_NOTHING from StarboardRenderer::Flush()
+              <next>         seek-investigation: notes, test pages, tools and logs (this folder)
+```
+
+Branch names follow `wip/issue-<number>-<topic>`, where the number is the issue number in
+`REPORT.md`.
+
+## What each branch is for
+
+| Branch | Purpose | Main documents |
+|---|---|---|
+| `main_dec_9` | The base that was investigated (issues A1 to E20) | `REPORT.md` |
+| `tvos-url-player-nonblocking-getinfo` | First implementation of the issue 4 fix (SbPlayerGetInfo blocking), test-first, in 3 commits. Kept for comparison: it has no PR 14549 underneath | `GETINFO-FIX-IMPLEMENTATION.md`, `GETINFO-FIX-DEVICE.md` |
+| `wip/issue-4-tvos-url-player-nonblocking-getinfo` | The same 3 commits rebased onto PR 14549 (issue 3) | `GETINFO-FIX-REBASE.md` |
+| `wip/issue-1-starboard-renderer-flush-no-have-nothing` | Issue 1 (and 2) fix, stacked on the issue 4 branch by owner decision. The PR 14549 dependency is described in `ISSUE-1-FLUSH-PLAN.md` | `ISSUE-1-FLUSH-PLAN*.md`, `ISSUE-1-IMPLEMENTATION.md`, `ISSUE-1-SEEKEND.md`, `ISSUE-1-MSE.md` |
+
+## Commit rules on these branches
+
+- Code changes and notes are kept apart. Each fix is its own commit, with its tests in the same
+  commit, so it builds and passes on its own and can be cherry-picked without the notes.
+- The investigation folder (notes, test pages, tools, logs) goes in a separate commit at the tip of
+  the branch. Leave it out when sending a fix upstream.
+- The `[ABHIJEET][SEEK]` tracing is never committed. It stays uncommitted in the working tree, and
+  a copy is saved as a patch: `seek-tracing-logs-at-b448c4ea45fe7.patch` (10 files, applies on
+  `b448c4ea45fe7`). The older `seek-tracing-logs.patch` is an earlier version.
+- To be fixed before anything goes upstream:
+  - The `Refs: seek-investigation-20261209/...` trailers on `b67c12d397842`, `706b91b7be800` and
+    `d6c0ecd7cfd7a` point to local files. Reword them (for example to a bug ID) or remove them.
+  - `7d6796801b4fa` is PR 14549 and lands through that PR.
+
+## Which results were measured where
+
+| Results | Build | Logs (`runs/`) |
+|---|---|---|
+| Baseline investigation | `main_dec_9` plus tracing | `sim-*`, `getinfo-*`, `verify-*` |
+| Issue 4, first implementation | `tvos-url-player-nonblocking-getinfo` plus tracing | `impl-*`, `device-*` (before rebase) |
+| Issue 4 on PR 14549, issue 1 baseline | `d6c0ecd7cfd7a` plus tracing | `wip-sim-*`, `wip-device-*` |
+| Issue 1 fix | `b448c4ea45fe7` plus tracing | `impl-issue1-*`, `device-issue1-*`, `seekend-*`, `mse-*`, `youtube-device-*` |
+| Issue 1 "base" comparisons | `b448c4ea45fe7` plus tracing, with the fix reverse-applied in the working tree (no checkout) | `seekend-sim-base-*`, `mse-sim-base-*` |
+
+## Where the other files are
+
+- `test-pages/`: copies of the test pages served from
+  `/Users/abhijeet/Desktop/upstream-v1/test-pages/hls-urlplayer/` (`hls-seek-ticket-test.html`,
+  `seek-end-test.html`, `mse-seek-test.html`) and the manifest of the MSE media `mse/media-b/`.
+  The media itself is not copied. Rebuild it with
+  `mse/make_media.py <filtered playlist> <out dir> 24` from source segments 11 to 34 (see
+  `ISSUE-1-IMPLEMENTATION.md` section 10.3).
+- `tools/scratchpad/`: the scripts, analyzers and patches that were kept in the session scratchpad
+  (`/private/tmp/claude-501/s/861199886679/scratchpad/`), copied here because that folder is
+  temporary. Logs and build outputs are not copied.
+- `impl/`, `impl-device/`, `seekend/`, `mse/`, `probe/`, `getinfo-fix/`: the run scripts used by the
+  documents.

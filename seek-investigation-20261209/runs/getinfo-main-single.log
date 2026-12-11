@@ -1,0 +1,813 @@
+URL=http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3
+[1210/092618.837151:INFO:cobalt/app/cobalt_switch_defaults.cc:139] First argument differs from initial URL: "http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3" vs. "https://www.youtube.com/tv"
+[1210/092618.837204:WARNING:cobalt/app/cobalt_switch_defaults.cc:143] Overriding initial URL with first argument
+[tvos_audio_out/18435:1210/035618.837288(UTC):INFO:thread.cc(141)] Thread started: name=tvos_audio_out, priority=5
+[72433:26486096:1210/092618.837991:INFO:cobalt/media/audio/cobalt_audio_device_factory.cc:59] Register CobaltAudioDeviceFactory
+[72433:26486096:1210/092618.840565:INFO:cobalt/browser/cobalt_content_browser_client.cc:1568] CobaltCommandLine: enable_features=[WebAudioRemoveAudioDestinationResampler], disable_features=[], enable_h5vcc_settings=[]
+[72433:26486096:1210/092618.840598:INFO:cobalt/browser/cobalt_content_browser_client.cc:1575] CobaltCommandLine: 'autoplay-policy': 'no-user-gesture-required'
+'content-shell-host-window-size': '1920x1080'
+'disable-accelerated-video-decode': ''
+'disable-accelerated-video-encode': ''
+'disable-gpu-shader-disk-cache': ''
+'disable-in-process-stack-traces': ''
+'enable-aggressive-domstorage-flushing': ''
+'enable-blink-features': 'PreciseMemoryInfo'
+'enable-features': 'WebAudioRemoveAudioDestinationResampler'
+'enable-spatial-navigation': ''
+'enable-viewport': ''
+'enable-zero-copy': ''
+'gpu-rasterization-msaa-sample-count': '4'
+'hide-scrollbars': ''
+'ignore-gpu-blocklist': ''
+'no-sandbox': ''
+'no-zygote': ''
+'remote-allow-origins': 'http://localhost:9222'
+'remote-debugging-port': '9222'
+'single-process': ''
+'url': 'http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3'
+'use-mobile-user-agent': ''
+'user-data-dir': '/Users/abhijeet/Library/Developer/CoreSimulator/Devices/011B3A91-D628-43E8-969E-671832900A4B/data/Containers/Data/Application/97A4C1C1-E289-44CE-9248-C987EC1708EB/Library/Caches'
+[72433:26486096:1210/092618.840679:WARNING:cobalt/browser/cobalt_content_browser_client.cc:272] Configured DIR_CACHE quotas sum to 23068672 bytes, which is less than budget of 25165824 bytes; adding excess 2097152 bytes to HTTP cache.
+[72433:26486096:1210/092618.840750:INFO:base/threading/hang_watcher.cc:540] Freeze detection: HangWatcher initialized
+[72433:26486096:1210/092618.841340:INFO:base/allocator/partition_alloc_support.cc:1212] PartitionAlloc: main root re-creation executed (new root created)
+[72433:26486096:1210/092618.842389:INFO:cobalt/browser/cobalt_browser_main_parts.cc:718] Cobalt Persistent Histogram Allocator (BrowserStabilityMetrics, 128 KB) initialized at: /Users/abhijeet/Library/Developer/CoreSimulator/Devices/011B3A91-D628-43E8-969E-671832900A4B/data/Containers/Data/Application/97A4C1C1-E289-44CE-9248-C987EC1708EB/Library/Caches/BrowserStabilityMetrics/BrowserStabilityMetrics-6B1A22E2-11AF1.pma
+[72433:26486096:1210/092618.842581:INFO:cobalt/browser/cobalt_browser_main_parts.cc:769] Native CommandLine: /Users/abhijeet/Library/Developer/CoreSimulator/Devices/011B3A91-D628-43E8-969E-671832900A4B/data/Containers/Bundle/Application/CFF6900F-10CC-4F64-9E80-CEC4F6B31625/cobalt.app/cobalt --autoplay-policy=no-user-gesture-required --content-shell-host-window-size=1920x1080 --disable-accelerated-video-decode --disable-accelerated-video-encode --disable-in-process-stack-traces --enable-blink-features=PreciseMemoryInfo --enable-features=WebAudioRemoveAudioDestinationResampler --enable-zero-copy --gpu-rasterization-msaa-sample-count=4 --hide-scrollbars --ignore-gpu-blocklist --no-sandbox --no-zygote --remote-allow-origins=http://localhost:9222 --remote-debugging-port=9222 --single-process --url=http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 --enable-viewport --use-mobile-user-agent --single-process --enable-spatial-navigation --enable-aggressive-domstorage-flushing --disable-gpu-shader-disk-cache --user-data-dir=/Users/abhijeet/Library/Developer/CoreSimulator/Devices/011B3A91-D628-43E8-969E-671832900A4B/data/Containers/Data/Application/97A4C1C1-E289-44CE-9248-C987EC1708EB/Library/Caches http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3
+[72433:26486096:1210/092618.842708:INFO:cobalt/browser/cobalt_browser_main_parts.cc:1097] Cobalt Metrics Service initialized.
+2026-12-10 09:26:18.880 cobalt[72433:26486096] Using System chosen default audio output device
+[72433:26486096:1210/092618.888558:INFO:cobalt/browser/cobalt_browser_main_parts.cc:1108] Metrics Service is now running/recording.
+
+DevTools listening on ws://127.0.0.1:9222/devtools/browser/16e9f9e7-9d4c-45b8-baf7-bdd3a621e1a8
+[72433:26486096:1210/092618.891757:INFO:cobalt/shell/browser/shell.cc:780] JS injection for filename: html_media_element_extension_on_java_bridge.js
+[72433:26486148:1210/092618.897473:INFO:media/starboard/decoder_buffer_allocator.cc:92] Allocated decoder buffer pool on demand.
+[72433:26486096:1210/092618.897717:INFO:cobalt/browser/cobalt_browser_main_parts.cc:989] CobaltBrowserMainParts::StartStorageMigration started.
+[72433:26486096:1210/092618.897754:INFO:cobalt/shell/browser/migrate_storage_record/migration_manager.cc:477] Starting Pre-MainLoop Migration.
+[72433:26486096:1210/092618.897809:INFO:cobalt/shell/browser/migrate_storage_record/migration_manager.cc:495] Migration sentinel file found. Skipping migration.
+[72433:26486096:1210/092618.897836:INFO:cobalt/shell/browser/migrate_storage_record/migration_manager.cc:496] RunMigration fast path took 0 ms.
+2026-12-10 09:26:18.898 cobalt[72433:26486096] Warning: Unable to create restoration in progress marker file
+[72433:26486096:1210/092618.918175:INFO:cobalt/browser/cobalt_browser_main_parts.cc:1016] Migration complete. Proceeding with deferred launchShell.
+[72433:26486096:1210/092618.918214:INFO:cobalt/browser/cobalt_browser_main_parts.cc:1036] Clearing cached splash assets in Finch's crash safe mode.
+[72433:26486096:1210/092618.920982:INFO:gpu/command_buffer/client/raster_implementation.cc:773] RasterImplementation: CobaltInProcessDirectRaster enabled, reducing initial transfer buffer size to 1024 bytes (was 65536 bytes)
+[72433:26486096:1210/092618.921189:INFO:gpu/command_buffer/client/raster_implementation.cc:773] RasterImplementation: CobaltInProcessDirectRaster enabled, reducing initial transfer buffer size to 1024 bytes (was 65536 bytes)
+[72433:26486096:1210/092618.921415:INFO:cobalt/shell/browser/splash_cache.cc:251] Cleared cached splash assets with result: 0
+[72433:26486148:1210/092618.922066:INFO:gpu/command_buffer/client/raster_implementation.cc:773] RasterImplementation: CobaltInProcessDirectRaster enabled, reducing initial transfer buffer size to 1024 bytes (was 65536 bytes)
+[72433:26486150:1210/092618.923357:INFO:gpu/command_buffer/client/raster_implementation.cc:773] RasterImplementation: CobaltInProcessDirectRaster enabled, reducing initial transfer buffer size to 1024 bytes (was 65536 bytes)
+[72433:26486150:1210/092618.924364:INFO:gpu/command_buffer/client/raster_implementation.cc:773] RasterImplementation: CobaltInProcessDirectRaster enabled, reducing initial transfer buffer size to 1024 bytes (was 65536 bytes)
+[72433:26486096:1210/092618.925190:WARNING:cobalt/browser/lifecycle/cobalt_lifecycle_manager.cc:327] OnControllerDisconnect for frame=0x13800d83000
+[72433:26486096:1210/092618.925504:INFO:cobalt/browser/lifecycle/cobalt_lifecycle_manager.cc:307] Rebind: Proactively re-binding frame=0x13800d83000
+[72433:26486096:1210/092618.925541:INFO:cobalt/shell/browser/shell.cc:744] Navigated to http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3
+[72433:26486148:1210/092618.927311:INFO:third_party/blink/renderer/modules/mediasource/media_source.cc:571] isTypeSupported("video/webm; codecs=\"vp9\";") -> false
+[72433:26486096:1210/092618.927492:INFO:cobalt/shell/browser/h5vcc_scheme_url_loader_factory.cc:118] Fallback splash: splash.png
+[72433:26486096:1210/092618.927545:INFO:cobalt/shell/browser/h5vcc_scheme_url_loader_factory.cc:153] Cached splash assets are disabled. Using built-in splash.png.
+[72433:26486096:1210/092618.936109:INFO:CONSOLE:153] "[SeekTicketTest] Setting video.src to: http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486148:1210/092618.937897:INFO:gpu/command_buffer/client/raster_implementation.cc:773] RasterImplementation: CobaltInProcessDirectRaster enabled, reducing initial transfer buffer size to 1024 bytes (was 65536 bytes)
+[72433:26486148:1210/092618.938052:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:3020] Renderer Type is StarboardRenderer.
+[72433:26486148:1210/092618.938114:INFO:media/mojo/clients/starboard/starboard_renderer_client.cc:88] StarboardRendererClient constructed.
+[72433:26486144:1210/092618.938190:INFO:media/starboard/starboard_renderer.cc:222] StarboardRenderer constructed: audio_write_duration_local=1 s, audio_write_duration_remote=10 s, max_video_capabilities="", max_samples_per_write=12, view_port_size=0x0, experimental_features={}
+[72433:26486096:1210/092618.938339:INFO:CONSOLE:153] "[SeekTicketTest] waiting: t=0.00 readyState=0", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486160:1210/092618.940934:INFO:gpu/command_buffer/client/raster_implementation.cc:773] RasterImplementation: CobaltInProcessDirectRaster enabled, reducing initial transfer buffer size to 1024 bytes (was 65536 bytes)
+[72433:26486144:1210/092618.941054:INFO:media/starboard/starboard_renderer.cc:262] Initializing StarboardRenderer.
+[72433:26486144:1210/092618.941091:INFO:media/starboard/sbplayer_bridge.cc:756] CreateUrlPlayer passed url http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8
+[72433:26486144:1210/092618.943677:INFO:media/starboard/sbplayer_bridge.cc:127] Cobalt.Media.LatencyTiming.SbPlayerCreate took 2551 us.
+[72433:26486144:1210/092618.943715:INFO:media/starboard/sbplayer_bridge.cc:783] Playing in punch-out mode.
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035618.943746(UTC):INFO:application_player.mm(676)] [ABHIJEET][SEEK] setVolume 1 mono_us=585835808376 main=0 tid=68355
+[72433:26486159:1210/092618.943755:INFO:media/mojo/clients/starboard/starboard_renderer_client.cc:262] StarboardRendererClient doesn't stop video rendering sink, since the video is not playing.
+[CrBrowserMain/259:1210/035618.946180(UTC):INFO:application_player.mm(408)] [ABHIJEET][SEEK] PROBE actionAtItemEnd=1 probes=main mono_us=585835810800 main=1 tid=259
+[CrBrowserMain/259:1210/035618.948432(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=timer ct=0 ct_us=3 date=0 date_us=1698 ticket=0 mono_us=585835813054 main=1 tid=259
+[CrBrowserMain/259:1210/035618.986123(UTC):INFO:system_hide_splash_screen.cc(19)] SbSystemHideSplashScreen(): Platform/system splash screen dismissed.
+[CrBrowserMain/259:1210/035619.067395(UTC):INFO:application_player.mm(540)] [UrlPlayer] AVPlayer and its item are ready to play.
+[CrBrowserMain/259:1210/035619.067434(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] updatePlayerState state=0 ticket=0 avplayer_t=-1 mono_us=585835932061 main=1 tid=259
+[72433:26486144:1210/092619.067499:INFO:media/starboard/sbplayer_bridge.cc:1244] [ABHIJEET][SEEK] SbPlayerBridge::OnPlayerStatus ACCEPTED state=0 ticket=0 cur=0 seek_pending=0 mono_us=585835932126
+[72433:26486144:1210/092619.067582:INFO:media/starboard/sbplayer_bridge.cc:127] Cobalt.Media.LatencyTiming.SbPlayerCreateToInitialized took 126438 us.
+[72433:26486144:1210/092619.067630:INFO:media/starboard/sbplayer_bridge.cc:500] [ABHIJEET][SEEK] SbPlayerBridge::PrepareForSeek ticket=2 mono_us=585835932252
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035619.067687(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 0 avplayer_rate=0 avplayer_t=0 mono_us=585835932434 main=0 tid=68355
+[72433:26486144:1210/092619.067849:INFO:media/starboard/starboard_renderer.cc:1285] StarboardRenderer::OnPlayerStatus() called with kSbPlayerStateInitialized
+[72433:26486144:1210/092619.068633:INFO:media/starboard/starboard_renderer.cc:532] StarboardRenderer changes volume from 1 to 0.
+[72433:26486159:1210/092619.068636:INFO:media/base/pipeline_impl.cc:1089] [ABHIJEET][SEEK] RendererWrapper::CompleteSeek posted OnSeekDone seek_time=0 s mono_us=585835933262
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035619.068685(UTC):INFO:application_player.mm(676)] [ABHIJEET][SEEK] setVolume 0 mono_us=585835933305 main=0 tid=68355
+[72433:26486144:1210/092619.068735:INFO:media/starboard/starboard_renderer.cc:464] StarboardRenderer::StartPlayingFrom() called with 0 s.
+[72433:26486144:1210/092619.068786:INFO:media/starboard/starboard_renderer.cc:497] [ABHIJEET][SEEK] StarboardRenderer::StartPlayingFrom -> bridge Seek 0 s mono_us=585835933405
+[72433:26486144:1210/092619.068822:INFO:media/starboard/sbplayer_bridge.cc:529] [ABHIJEET][SEEK] SbPlayerBridge::Seek time=0 s ticket=3 mono_us=585835933479
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035619.068902(UTC):INFO:application_player.mm(815)] [ABHIJEET][SEEK] seekTo (caller) target_us=0 ticket=3 mono_us=585835933538 main=0 tid=68355
+[72433:26486144:1210/092619.068950:INFO:media/starboard/sbplayer_bridge.cc:531] [ABHIJEET][SEEK] SbPlayerBridge::Seek SbPlayerSeek returned mono_us=585835933589
+[CrBrowserMain/259:1210/035619.068953(UTC):INFO:application_player.mm(818)] [ABHIJEET][SEEK] seekTo (main queue) target_us=0 ticket 0 -> 3 initialized=1 mono_us=585835933596 main=1 tid=259
+[72433:26486148:1210/092619.068962:INFO:media/base/pipeline_impl.cc:1768] [ABHIJEET][SEEK] PipelineImpl::OnSeekDone (main) seek_time_=-inf s mono_us=585835933610
+[CrBrowserMain/259:1210/035619.069012(UTC):INFO:application_player.mm(726)] [ABHIJEET][SEEK] setCurrentMediaTime target_us=0 ticket=3 avplayer_t=-1 mono_us=585835933628 main=1 tid=259
+[72433:26486148:1210/092619.069035:INFO:media/filters/pipeline_controller.cc:354] [ABHIJEET][SEEK] PipelineController::Dispatch -> seeked_cb (OnPipelineSeeked) mono_us=585835933668
+[CrBrowserMain/259:1210/035619.069039(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] updatePlayerState state=1 ticket=3 avplayer_t=-1 mono_us=585835933681 main=1 tid=259
+[72433:26486148:1210/092619.069098:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:1825] [ABHIJEET][SEEK] WMPI::OnPipelineSeeked target=0 s ready_state=1 mono_us=585835933710
+[CrBrowserMain/259:1210/035619.069120(UTC):INFO:application_player.mm(756)] [ABHIJEET][SEEK] seekToTime returned target_us=0 took_us=42 mono_us=585835933745 main=1 tid=259
+[CrBrowserMain/259:1210/035619.069598(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=after_seek_issue ct=0 ct_us=165 date=0 date_us=276 ticket=3 mono_us=585835934217 main=1 tid=259
+[72433:26486144:1210/092619.069616:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=0 s buffering=0 seek_time=0 s mono_us=585835934231
+[72433:26486144:1210/092619.069666:INFO:media/starboard/starboard_renderer.cc:509] StarboardRenderer changes playback rate from 0 to 0.
+[CrBrowserMain/259:1210/035619.069673(UTC):INFO:application_player.mm(740)] [ABHIJEET][SEEK] seekToTime completion finished=1 target_us=0 start_ticket=3 cur_ticket=3 avplayer_t=-1 since_issue_us=604 mono_us=585835934307 main=1 tid=259
+[72433:26486159:1210/092619.069663:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=0 s max_time=0 s mono_us=585835934295
+[72433:26486144:1210/092619.069721:INFO:media/starboard/sbplayer_bridge.cc:1244] [ABHIJEET][SEEK] SbPlayerBridge::OnPlayerStatus ACCEPTED state=1 ticket=3 cur=3 seek_pending=0 mono_us=585835934340
+[72433:26486144:1210/092619.069757:INFO:media/starboard/starboard_renderer.cc:1285] StarboardRenderer::OnPlayerStatus() called with kSbPlayerStatePrerolling
+[72433:26486144:1210/092619.069782:INFO:media/starboard/starboard_renderer.cc:1307] [ABHIJEET][SEEK] StarboardRenderer::OnPlayerStatus Prerolling ignored, buffering_state_=0 mono_us=585835934390
+[72433:26486144:1210/092619.069806:INFO:media/starboard/starboard_renderer.cc:532] StarboardRenderer changes volume from 0 to 0.
+[72433:26486144:1210/092619.069830:INFO:media/starboard/starboard_renderer.cc:509] StarboardRenderer changes playback rate from 0 to 1.
+[72433:26486144:1210/092619.069853:INFO:media/starboard/sbplayer_bridge.cc:561] [ABHIJEET][SEEK] SbPlayerBridge::SetPlaybackRate -> SbPlayer rate=1 mono_us=585835934462
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035619.069874(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 1 avplayer_rate=0 avplayer_t=0 mono_us=585835934485 main=0 tid=68355
+[CrBrowserMain/259:1210/035619.069893(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=completion ct=0 ct_us=165 date=0 date_us=7 ticket=3 mono_us=585835934519 main=1 tid=259
+[CrBrowserMain/259:1210/035619.069930(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] updatePlayerState state=2 ticket=3 avplayer_t=-1 mono_us=585835934549 main=1 tid=259
+[72433:26486144:1210/092619.070072:INFO:media/starboard/sbplayer_bridge.cc:1244] [ABHIJEET][SEEK] SbPlayerBridge::OnPlayerStatus ACCEPTED state=2 ticket=3 cur=3 seek_pending=0 mono_us=585835934701
+[72433:26486144:1210/092619.070122:INFO:media/starboard/sbplayer_bridge.cc:1652] 
+SbPlayer startup latencies: 129002 us
+  Event name                              time since last event
+  SbPlayerCreate() called                 0 us
+  kSbPlayerStateInitialized received      126511 us
+  kSbPlayerStatePrerolling received       2127 us
+  First media sample(s) written [a/v]     0/0 us
+  kSbPlayerStatePresenting received       13441348579070121 us
+  Startup latency statistics (us):        min: 0, median: 0, average: 0, max: 0
+[72433:26486144:1210/092619.070169:INFO:media/starboard/starboard_renderer.cc:1285] StarboardRenderer::OnPlayerStatus() called with kSbPlayerStatePresenting
+[72433:26486144:1210/092619.070219:INFO:media/starboard/starboard_renderer.cc:1310] [ABHIJEET][SEEK] StarboardRenderer::OnPlayerStatus Presenting -> post HAVE_ENOUGH, prev buffering=0 seek_time=0 s mono_us=585835934833
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035619.129590(UTC):INFO:player_get_info.mm(103)] [ABHIJEET][SEEK] SbPlayerGetInfo SLOW total_us=59332 currentTime_us=59272 duration+size_us=3 paused+rate+volume_us=1 frames+date_us=56 mono_us=585835994182 main=0 tid=68355
+[72433:26486144:1210/092619.129636:INFO:media/starboard/sbplayer_bridge.cc:561] [ABHIJEET][SEEK] SbPlayerBridge::SetPlaybackRate -> SbPlayer rate=1 mono_us=585835994252
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035619.129684(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 1 avplayer_rate=1 avplayer_t=0 mono_us=585835994515 main=0 tid=68355
+[72433:26486144:1210/092619.130031:INFO:media/starboard/starboard_renderer.cc:1561] [ABHIJEET][SEEK] StarboardRenderer::OnBufferingStateChange (posted task runs) state=1 current buffering_state_=1 mono_us=585835994653
+[72433:26486159:1210/092619.130100:INFO:media/mojo/clients/mojo_renderer.cc:220] [ABHIJEET][SEEK] MojoRenderer::OnBufferingStateChange (from mojo) state=1 mono_us=585835994721
+[72433:26486159:1210/092619.130139:INFO:media/base/pipeline_impl.cc:940] [ABHIJEET][SEEK] RendererWrapper::OnBufferingStateChange posting to main state=1 mono_us=585835994781
+[72433:26486148:1210/092619.130282:INFO:media/base/pipeline_impl.cc:1667] [ABHIJEET][SEEK] PipelineImpl::OnBufferingStateChange (main) state=1 seek_time_=-inf s mono_us=585835994895
+[72433:26486148:1210/092619.130313:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:2308] [ABHIJEET][SEEK] WMPI::OnBufferingStateChange HANDLED state=1 ready_state=1 should_notify_time_changed=0 media_time=0 s mono_us=585835994932
+[72433:26486096:1210/092619.142650:INFO:CONSOLE:153] "[SeekTicketTest] playing: t=0.00 readyState=3", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092619.142876:INFO:CONSOLE:153] "[SeekTicketTest] visibility: hidden", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092619.143027:INFO:media/starboard/starboard_renderer.cc:509] StarboardRenderer changes playback rate from 1 to 0.
+[72433:26486144:1210/092619.143073:INFO:media/starboard/sbplayer_bridge.cc:561] [ABHIJEET][SEEK] SbPlayerBridge::SetPlaybackRate -> SbPlayer rate=0 mono_us=585836007685
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035619.143104(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 0 avplayer_rate=1 avplayer_t=0 mono_us=585836007724 main=0 tid=68355
+[72433:26486096:1210/092619.143187:INFO:CONSOLE:153] "[SeekTicketTest] pause: t=0.00 readyState=3", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[CrBrowserMain/259:1210/035619.172255(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=timer ct=0 ct_us=22043 date=0 date_us=9 ticket=3 mono_us=585836036877 main=1 tid=259
+[72433:26486144:1210/092619.204616:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=0 s buffering=1 seek_time=0 s mono_us=585836069244
+[72433:26486144:1210/092619.337816:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=0 s buffering=1 seek_time=0 s mono_us=585836202438
+[72433:26486144:1210/092619.470946:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=0 s buffering=1 seek_time=0 s mono_us=585836335621
+[72433:26486144:1210/092619.605304:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=0 s buffering=1 seek_time=0 s mono_us=585836470031
+[72433:26486144:1210/092619.739804:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=0 s buffering=1 seek_time=0 s mono_us=585836604446
+[72433:26486144:1210/092619.874108:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=0 s buffering=1 seek_time=0 s mono_us=585836738752
+[72433:26486096:1210/092619.941339:INFO:CONSOLE:212] "splash animation completed!", source: h5vcc-embedded://splash.html/ (212)
+[72433:26486144:1210/092619.942772:INFO:media/starboard/starboard_renderer.cc:532] StarboardRenderer changes volume from 0 to 0.
+[72433:26486144:1210/092619.942959:INFO:media/starboard/starboard_renderer.cc:509] StarboardRenderer changes playback rate from 0 to 1.
+[72433:26486144:1210/092619.943055:INFO:media/starboard/sbplayer_bridge.cc:561] [ABHIJEET][SEEK] SbPlayerBridge::SetPlaybackRate -> SbPlayer rate=1 mono_us=585836807703
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035619.943142(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 1 avplayer_rate=0 avplayer_t=0 mono_us=585836807863 main=0 tid=68355
+[72433:26486150:1210/092619.950104:INFO:gpu/command_buffer/client/raster_implementation.cc:773] RasterImplementation: CobaltInProcessDirectRaster enabled, reducing initial transfer buffer size to 1024 bytes (was 65536 bytes)
+[72433:26486096:1210/092619.951182:INFO:CONSOLE:153] "[SeekTicketTest] visibility: visible", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092619.952382:INFO:CONSOLE:153] "[SeekTicketTest] playing: t=0.00 readyState=3", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092620.009098:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=0.041281 s buffering=1 seek_time=0 s mono_us=585836873744
+[72433:26486159:1210/092620.009223:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=0.041281 s max_time=0.291281 s mono_us=585836873845
+[72433:26486148:1210/092620.136937:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:1114] [ABHIJEET][SEEK] WMPI::Seek 500 ready_state=3 mono_us=585837001581
+[72433:26486148:1210/092620.137113:INFO:media/filters/pipeline_controller.cc:88] [ABHIJEET][SEEK] PipelineController::Seek 500 s state=2 waiting_for_seek=0 mono_us=585837001740
+[72433:26486148:1210/092620.137187:INFO:media/filters/pipeline_controller.cc:333] [ABHIJEET][SEEK] PipelineController::Dispatch -> pipeline Seek 500 s mono_us=585837001803
+[72433:26486144:1210/092620.137355:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=0.169533 s buffering=1 seek_time=0 s mono_us=585837001984
+[72433:26486144:1210/092620.137429:INFO:media/starboard/starboard_renderer.cc:433] Flushing StarboardRenderer.
+[72433:26486159:1210/092620.137445:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=0.169533 s max_time=0.169533 s mono_us=585837002056
+[72433:26486144:1210/092620.137479:INFO:media/starboard/starboard_renderer.cc:434] [ABHIJEET][SEEK] StarboardRenderer::Flush buffering_state=1 mono_us=585837002093
+[72433:26486144:1210/092620.137526:INFO:media/starboard/sbplayer_bridge.cc:500] [ABHIJEET][SEEK] SbPlayerBridge::PrepareForSeek ticket=4 mono_us=585837002143
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035620.137573(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 0 avplayer_rate=1 avplayer_t=0.169835 mono_us=585837002201 main=0 tid=68355
+[72433:26486144:1210/092620.137954:INFO:media/starboard/starboard_renderer.cc:1561] [ABHIJEET][SEEK] StarboardRenderer::OnBufferingStateChange (posted task runs) state=0 current buffering_state_=0 mono_us=585837002581
+[72433:26486159:1210/092620.138072:INFO:media/mojo/clients/mojo_renderer.cc:357] [ABHIJEET][SEEK] MojoRenderer::OnFlushed (flush ack) mono_us=585837002780
+[72433:26486096:1210/092620.138138:INFO:CONSOLE:153] "[SeekTicketTest] seeking: t=500.00 readyState=1", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486159:1210/092620.138229:INFO:media/mojo/clients/mojo_renderer.cc:220] [ABHIJEET][SEEK] MojoRenderer::OnBufferingStateChange (from mojo) state=0 mono_us=585837002852
+[72433:26486159:1210/092620.138277:INFO:media/base/pipeline_impl.cc:940] [ABHIJEET][SEEK] RendererWrapper::OnBufferingStateChange posting to main state=0 mono_us=585837002915
+[72433:26486159:1210/092620.138443:INFO:media/base/pipeline_impl.cc:1089] [ABHIJEET][SEEK] RendererWrapper::CompleteSeek posted OnSeekDone seek_time=500 s mono_us=585837003090
+[72433:26486144:1210/092620.138447:INFO:media/starboard/starboard_renderer.cc:464] StarboardRenderer::StartPlayingFrom() called with 500 s.
+[72433:26486144:1210/092620.138560:INFO:media/starboard/starboard_renderer.cc:497] [ABHIJEET][SEEK] StarboardRenderer::StartPlayingFrom -> bridge Seek 500 s mono_us=585837003199
+[72433:26486144:1210/092620.138641:INFO:media/starboard/sbplayer_bridge.cc:529] [ABHIJEET][SEEK] SbPlayerBridge::Seek time=500 s ticket=5 mono_us=585837003274
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035620.138742(UTC):INFO:application_player.mm(815)] [ABHIJEET][SEEK] seekTo (caller) target_us=500000000 ticket=5 mono_us=585837003394 main=0 tid=68355
+[72433:26486096:1210/092620.138780:INFO:CONSOLE:153] "[SeekTicketTest] waiting: t=500.00 readyState=1", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092620.138830:INFO:media/starboard/sbplayer_bridge.cc:531] [ABHIJEET][SEEK] SbPlayerBridge::Seek SbPlayerSeek returned mono_us=585837003471
+[72433:26486148:1210/092620.138888:INFO:media/base/pipeline_impl.cc:1667] [ABHIJEET][SEEK] PipelineImpl::OnBufferingStateChange (main) state=0 seek_time_=500 s mono_us=585837003525
+[72433:26486148:1210/092620.138955:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:2305] [ABHIJEET][SEEK] WMPI::OnBufferingStateChange IGNORED (IsPendingSeek) state=0 mono_us=585837003586
+[CrBrowserMain/259:1210/035620.138995(UTC):INFO:application_player.mm(818)] [ABHIJEET][SEEK] seekTo (main queue) target_us=500000000 ticket 3 -> 5 initialized=1 mono_us=585837003630 main=1 tid=259
+[72433:26486148:1210/092620.139021:INFO:media/base/pipeline_impl.cc:1768] [ABHIJEET][SEEK] PipelineImpl::OnSeekDone (main) seek_time_=500 s mono_us=585837003673
+[CrBrowserMain/259:1210/035620.139054(UTC):INFO:application_player.mm(726)] [ABHIJEET][SEEK] setCurrentMediaTime target_us=500000000 ticket=5 avplayer_t=-1 mono_us=585837003689 main=1 tid=259
+[72433:26486148:1210/092620.139106:INFO:media/filters/pipeline_controller.cc:354] [ABHIJEET][SEEK] PipelineController::Dispatch -> seeked_cb (OnPipelineSeeked) mono_us=585837003750
+[CrBrowserMain/259:1210/035620.139108(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] updatePlayerState state=1 ticket=5 avplayer_t=-1 mono_us=585837003762 main=1 tid=259
+[72433:26486148:1210/092620.139181:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:1825] [ABHIJEET][SEEK] WMPI::OnPipelineSeeked target=500 s ready_state=1 mono_us=585837003799
+[CrBrowserMain/259:1210/035620.139203(UTC):INFO:application_player.mm(756)] [ABHIJEET][SEEK] seekToTime returned target_us=500000000 took_us=45 mono_us=585837003819 main=1 tid=259
+[CrBrowserMain/259:1210/035620.197497(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=after_seek_issue ct=500 ct_us=58227 date=0 date_us=30 ticket=5 mono_us=585837062115 main=1 tid=259
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035620.197484(UTC):INFO:player_get_info.mm(103)] [ABHIJEET][SEEK] SbPlayerGetInfo SLOW total_us=58570 currentTime_us=57240 duration+size_us=9 paused+rate+volume_us=3 frames+date_us=1318 mono_us=585837062067 main=0 tid=68355
+[72433:26486144:1210/092620.197992:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500 s buffering=0 seek_time=500 s mono_us=585837062636
+[72433:26486144:1210/092620.198144:INFO:media/starboard/sbplayer_bridge.cc:1244] [ABHIJEET][SEEK] SbPlayerBridge::OnPlayerStatus ACCEPTED state=1 ticket=5 cur=5 seek_pending=0 mono_us=585837062755
+[72433:26486159:1210/092620.198112:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500 s max_time=500 s mono_us=585837062746
+[72433:26486144:1210/092620.198229:INFO:media/starboard/starboard_renderer.cc:1285] StarboardRenderer::OnPlayerStatus() called with kSbPlayerStatePrerolling
+[72433:26486144:1210/092620.198297:INFO:media/starboard/starboard_renderer.cc:1307] [ABHIJEET][SEEK] StarboardRenderer::OnPlayerStatus Prerolling ignored, buffering_state_=0 mono_us=585837062918
+[72433:26486144:1210/092620.198354:INFO:media/starboard/starboard_renderer.cc:509] StarboardRenderer changes playback rate from 0 to 1.
+[72433:26486144:1210/092620.198401:INFO:media/starboard/sbplayer_bridge.cc:561] [ABHIJEET][SEEK] SbPlayerBridge::SetPlaybackRate -> SbPlayer rate=1 mono_us=585837063021
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035620.198452(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 1 avplayer_rate=0 avplayer_t=500 mono_us=585837063234 main=0 tid=68355
+[CrBrowserMain/259:1210/035620.276819(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=timer ct=500 ct_us=30138 date=0 date_us=10 ticket=5 mono_us=585837141431 main=1 tid=259
+[CrBrowserMain/259:1210/035620.278153(UTC):INFO:application_player.mm(740)] [ABHIJEET][SEEK] seekToTime completion finished=1 target_us=500000000 start_ticket=5 cur_ticket=5 avplayer_t=-1 since_issue_us=138990 mono_us=585837142764 main=1 tid=259
+[CrBrowserMain/259:1210/035620.278317(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=completion ct=500 ct_us=120 date=0 date_us=8 ticket=5 mono_us=585837142925 main=1 tid=259
+[CrBrowserMain/259:1210/035620.278347(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] updatePlayerState state=2 ticket=5 avplayer_t=-1 mono_us=585837142960 main=1 tid=259
+[72433:26486144:1210/092620.278400:INFO:media/starboard/sbplayer_bridge.cc:1244] [ABHIJEET][SEEK] SbPlayerBridge::OnPlayerStatus ACCEPTED state=2 ticket=5 cur=5 seek_pending=0 mono_us=585837143013
+[72433:26486144:1210/092620.278451:INFO:media/starboard/starboard_renderer.cc:1285] StarboardRenderer::OnPlayerStatus() called with kSbPlayerStatePresenting
+[72433:26486144:1210/092620.278504:INFO:media/starboard/starboard_renderer.cc:1310] [ABHIJEET][SEEK] StarboardRenderer::OnPlayerStatus Presenting -> post HAVE_ENOUGH, prev buffering=0 seek_time=500 s mono_us=585837143116
+[72433:26486144:1210/092620.278947:INFO:media/starboard/sbplayer_bridge.cc:561] [ABHIJEET][SEEK] SbPlayerBridge::SetPlaybackRate -> SbPlayer rate=1 mono_us=585837143557
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035620.278989(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 1 avplayer_rate=1 avplayer_t=500 mono_us=585837143864 main=0 tid=68355
+[72433:26486144:1210/092620.279294:INFO:media/starboard/starboard_renderer.cc:1561] [ABHIJEET][SEEK] StarboardRenderer::OnBufferingStateChange (posted task runs) state=1 current buffering_state_=1 mono_us=585837143904
+[72433:26486159:1210/092620.279350:INFO:media/mojo/clients/mojo_renderer.cc:220] [ABHIJEET][SEEK] MojoRenderer::OnBufferingStateChange (from mojo) state=1 mono_us=585837143953
+[72433:26486159:1210/092620.279378:INFO:media/base/pipeline_impl.cc:940] [ABHIJEET][SEEK] RendererWrapper::OnBufferingStateChange posting to main state=1 mono_us=585837143984
+[72433:26486148:1210/092620.279420:INFO:media/base/pipeline_impl.cc:1667] [ABHIJEET][SEEK] PipelineImpl::OnBufferingStateChange (main) state=1 seek_time_=-inf s mono_us=585837144035
+[72433:26486148:1210/092620.279461:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:2308] [ABHIJEET][SEEK] WMPI::OnBufferingStateChange HANDLED state=1 ready_state=1 should_notify_time_changed=1 media_time=500 s mono_us=585837144073
+[72433:26486148:1210/092620.279506:INFO:third_party/blink/renderer/core/html/media/html_media_element.cc:2689] [ABHIJEET][SEEK] HTMLMediaElement::FinishSeek -> queue seeked ready_state=3 current_playback_position=500 mono_us=585837144120
+[72433:26486096:1210/092620.279948:INFO:CONSOLE:153] "[SeekTicketTest] seeked: t=500.00 readyState=3", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092620.280253:INFO:CONSOLE:153] "[SeekTicketTest] playing: t=500.00 readyState=3", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092620.326488:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500 s buffering=1 seek_time=500 s mono_us=585837191099
+[72433:26486144:1210/092620.456379:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.117 s buffering=1 seek_time=500 s mono_us=585837321009
+[72433:26486159:1210/092620.456491:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.117 s max_time=500.367 s mono_us=585837321115
+[72433:26486144:1210/092620.589771:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.251 s buffering=1 seek_time=500 s mono_us=585837454436
+[72433:26486159:1210/092620.589966:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.251 s max_time=500.501 s mono_us=585837454584
+[72433:26486144:1210/092620.723270:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.384 s buffering=1 seek_time=500 s mono_us=585837587977
+[72433:26486159:1210/092620.723613:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.384 s max_time=500.634 s mono_us=585837588263
+[CrBrowserMain/259:1210/035620.851452(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=timer ct=500.512 ct_us=66 date=0 date_us=38 ticket=5 mono_us=585837716127 main=1 tid=259
+[72433:26486144:1210/092620.856538:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.517 s buffering=1 seek_time=500 s mono_us=585837721213
+[72433:26486159:1210/092620.856873:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.517 s max_time=500.767 s mono_us=585837721504
+[72433:26486144:1210/092620.990104:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.651 s buffering=1 seek_time=500 s mono_us=585837854887
+[72433:26486159:1210/092620.990600:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.651 s max_time=500.901 s mono_us=585837855292
+[72433:26486144:1210/092621.123593:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.784 s buffering=1 seek_time=500 s mono_us=585837988328
+[72433:26486159:1210/092621.123987:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.784 s max_time=501.034 s mono_us=585837988628
+[72433:26486144:1210/092621.256630:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.917 s buffering=1 seek_time=500 s mono_us=585838121345
+[72433:26486159:1210/092621.256949:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.917 s max_time=501.167 s mono_us=585838121607
+[72433:26486144:1210/092621.390629:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=501.051 s buffering=1 seek_time=500 s mono_us=585838255301
+[72433:26486159:1210/092621.390833:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=501.051 s max_time=501.301 s mono_us=585838255466
+[72433:26486144:1210/092621.523717:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=501.184 s buffering=1 seek_time=500 s mono_us=585838388401
+[72433:26486159:1210/092621.523951:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=501.184 s max_time=501.434 s mono_us=585838388572
+[72433:26486144:1210/092621.652688:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=501.313 s buffering=1 seek_time=500 s mono_us=585838517343
+[72433:26486159:1210/092621.652866:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=501.313 s max_time=501.563 s mono_us=585838517504
+[72433:26486144:1210/092621.786059:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=501.447 s buffering=1 seek_time=500 s mono_us=585838650700
+[72433:26486159:1210/092621.786221:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=501.447 s max_time=501.697 s mono_us=585838650845
+[72433:26486096:1210/092621.786986:INFO:CONSOLE:153] "[SeekTicketTest] Run 1: at t=501.45, seeking to 100", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092621.787719:INFO:CONSOLE:153] "[SeekTicketTest]   TL +0ms JS sets currentTime = 100", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486148:1210/092621.787756:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:1114] [ABHIJEET][SEEK] WMPI::Seek 100 ready_state=3 mono_us=585838652379
+[72433:26486148:1210/092621.787874:INFO:media/filters/pipeline_controller.cc:88] [ABHIJEET][SEEK] PipelineController::Seek 100 s state=2 waiting_for_seek=0 mono_us=585838652498
+[72433:26486148:1210/092621.787955:INFO:media/filters/pipeline_controller.cc:333] [ABHIJEET][SEEK] PipelineController::Dispatch -> pipeline Seek 100 s mono_us=585838652580
+[72433:26486144:1210/092621.788150:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=501.449 s buffering=1 seek_time=500 s mono_us=585838652760
+[72433:26486144:1210/092621.788223:INFO:media/starboard/starboard_renderer.cc:433] Flushing StarboardRenderer.
+[72433:26486159:1210/092621.788231:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=501.449 s max_time=501.449 s mono_us=585838652842
+[72433:26486144:1210/092621.788267:INFO:media/starboard/starboard_renderer.cc:434] [ABHIJEET][SEEK] StarboardRenderer::Flush buffering_state=1 mono_us=585838652879
+[72433:26486144:1210/092621.788316:INFO:media/starboard/sbplayer_bridge.cc:500] [ABHIJEET][SEEK] SbPlayerBridge::PrepareForSeek ticket=6 mono_us=585838652917
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035621.788356(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 0 avplayer_rate=1 avplayer_t=501.449 mono_us=585838652984 main=0 tid=68355
+[72433:26486144:1210/092621.788879:INFO:media/starboard/starboard_renderer.cc:1561] [ABHIJEET][SEEK] StarboardRenderer::OnBufferingStateChange (posted task runs) state=0 current buffering_state_=0 mono_us=585838653495
+[72433:26486159:1210/092621.788940:INFO:media/mojo/clients/mojo_renderer.cc:357] [ABHIJEET][SEEK] MojoRenderer::OnFlushed (flush ack) mono_us=585838653595
+[72433:26486159:1210/092621.789064:INFO:media/mojo/clients/mojo_renderer.cc:220] [ABHIJEET][SEEK] MojoRenderer::OnBufferingStateChange (from mojo) state=0 mono_us=585838653711
+[72433:26486096:1210/092621.789161:INFO:CONSOLE:153] "[SeekTicketTest] seeking: t=100.00 readyState=1", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486159:1210/092621.789220:INFO:media/base/pipeline_impl.cc:940] [ABHIJEET][SEEK] RendererWrapper::OnBufferingStateChange posting to main state=0 mono_us=585838653862
+[72433:26486159:1210/092621.789332:INFO:media/base/pipeline_impl.cc:1089] [ABHIJEET][SEEK] RendererWrapper::CompleteSeek posted OnSeekDone seek_time=100 s mono_us=585838653977
+[72433:26486144:1210/092621.789339:INFO:media/starboard/starboard_renderer.cc:464] StarboardRenderer::StartPlayingFrom() called with 100 s.
+[72433:26486144:1210/092621.789463:INFO:media/starboard/starboard_renderer.cc:497] [ABHIJEET][SEEK] StarboardRenderer::StartPlayingFrom -> bridge Seek 100 s mono_us=585838654150
+[72433:26486096:1210/092621.789491:INFO:CONSOLE:153] "[SeekTicketTest]   TL +2ms event seeking  currentTime=100.00s readyState=1 seeking=true", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092621.789600:INFO:media/starboard/sbplayer_bridge.cc:529] [ABHIJEET][SEEK] SbPlayerBridge::Seek time=100 s ticket=7 mono_us=585838654227
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035621.789682(UTC):INFO:application_player.mm(815)] [ABHIJEET][SEEK] seekTo (caller) target_us=100000000 ticket=7 mono_us=585838654341 main=0 tid=68355
+[72433:26486096:1210/092621.789761:INFO:CONSOLE:153] "[SeekTicketTest] waiting: t=100.00 readyState=1", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092621.789784:INFO:media/starboard/sbplayer_bridge.cc:531] [ABHIJEET][SEEK] SbPlayerBridge::Seek SbPlayerSeek returned mono_us=585838654451
+[CrBrowserMain/259:1210/035621.789867(UTC):INFO:application_player.mm(818)] [ABHIJEET][SEEK] seekTo (main queue) target_us=100000000 ticket 5 -> 7 initialized=1 mono_us=585838654486 main=1 tid=259
+[CrBrowserMain/259:1210/035621.789928(UTC):INFO:application_player.mm(726)] [ABHIJEET][SEEK] setCurrentMediaTime target_us=100000000 ticket=7 avplayer_t=-1 mono_us=585838654545 main=1 tid=259
+[CrBrowserMain/259:1210/035621.789978(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] updatePlayerState state=1 ticket=7 avplayer_t=-1 mono_us=585838654654 main=1 tid=259
+[72433:26486148:1210/092621.789963:INFO:media/base/pipeline_impl.cc:1667] [ABHIJEET][SEEK] PipelineImpl::OnBufferingStateChange (main) state=0 seek_time_=100 s mono_us=585838654642
+[CrBrowserMain/259:1210/035621.790112(UTC):INFO:application_player.mm(756)] [ABHIJEET][SEEK] seekToTime returned target_us=100000000 took_us=66 mono_us=585838654732 main=1 tid=259
+[72433:26486148:1210/092621.790096:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:2305] [ABHIJEET][SEEK] WMPI::OnBufferingStateChange IGNORED (IsPendingSeek) state=0 mono_us=585838654745
+[72433:26486148:1210/092621.790202:INFO:media/base/pipeline_impl.cc:1768] [ABHIJEET][SEEK] PipelineImpl::OnSeekDone (main) seek_time_=100 s mono_us=585838654841
+[72433:26486148:1210/092621.790291:INFO:media/filters/pipeline_controller.cc:354] [ABHIJEET][SEEK] PipelineController::Dispatch -> seeked_cb (OnPipelineSeeked) mono_us=585838654914
+[72433:26486148:1210/092621.790359:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:1825] [ABHIJEET][SEEK] WMPI::OnPipelineSeeked target=100 s ready_state=1 mono_us=585838654992
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035621.841524(UTC):INFO:player_get_info.mm(103)] [ABHIJEET][SEEK] SbPlayerGetInfo SLOW total_us=51621 currentTime_us=33397 duration+size_us=4 paused+rate+volume_us=1 frames+date_us=18219 mono_us=585838706097 main=0 tid=68355
+[CrBrowserMain/259:1210/035621.841537(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=after_seek_issue ct=100 ct_us=50096 date=0 date_us=1275 ticket=7 mono_us=585838706138 main=1 tid=259
+[72433:26486096:1210/092621.841590:INFO:CONSOLE:153] "[SeekTicketTest]   TL +3ms event waiting  currentTime=100.00s readyState=1 seeking=true", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092621.841592:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=501.451 s buffering=0 seek_time=100 s mono_us=585838706226
+[72433:26486144:1210/092621.841723:INFO:media/starboard/sbplayer_bridge.cc:1244] [ABHIJEET][SEEK] SbPlayerBridge::OnPlayerStatus ACCEPTED state=1 ticket=7 cur=7 seek_pending=0 mono_us=585838706342
+[72433:26486159:1210/092621.841700:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100 s max_time=100 s mono_us=585838706352
+[72433:26486144:1210/092621.841795:INFO:media/starboard/starboard_renderer.cc:1285] StarboardRenderer::OnPlayerStatus() called with kSbPlayerStatePrerolling
+[72433:26486144:1210/092621.841869:INFO:media/starboard/starboard_renderer.cc:1307] [ABHIJEET][SEEK] StarboardRenderer::OnPlayerStatus Prerolling ignored, buffering_state_=0 mono_us=585838706491
+[72433:26486144:1210/092621.841932:INFO:media/starboard/starboard_renderer.cc:509] StarboardRenderer changes playback rate from 0 to 1.
+[72433:26486144:1210/092621.842001:INFO:media/starboard/sbplayer_bridge.cc:561] [ABHIJEET][SEEK] SbPlayerBridge::SetPlaybackRate -> SbPlayer rate=1 mono_us=585838706610
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035621.842051(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 1 avplayer_rate=0 avplayer_t=100 mono_us=585838706954 main=0 tid=68355
+[CrBrowserMain/259:1210/035621.871857(UTC):INFO:application_player.mm(740)] [ABHIJEET][SEEK] seekToTime completion finished=1 target_us=100000000 start_ticket=7 cur_ticket=7 avplayer_t=-1 since_issue_us=81801 mono_us=585838736466 main=1 tid=259
+[CrBrowserMain/259:1210/035621.871915(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=completion ct=100 ct_us=5 date=0 date_us=9 ticket=7 mono_us=585838736520 main=1 tid=259
+[CrBrowserMain/259:1210/035621.871955(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] updatePlayerState state=2 ticket=7 avplayer_t=-1 mono_us=585838736556 main=1 tid=259
+[72433:26486144:1210/092621.872004:INFO:media/starboard/sbplayer_bridge.cc:1244] [ABHIJEET][SEEK] SbPlayerBridge::OnPlayerStatus ACCEPTED state=2 ticket=7 cur=7 seek_pending=0 mono_us=585838736614
+[72433:26486144:1210/092621.872063:INFO:media/starboard/starboard_renderer.cc:1285] StarboardRenderer::OnPlayerStatus() called with kSbPlayerStatePresenting
+[72433:26486144:1210/092621.872099:INFO:media/starboard/starboard_renderer.cc:1310] [ABHIJEET][SEEK] StarboardRenderer::OnPlayerStatus Presenting -> post HAVE_ENOUGH, prev buffering=0 seek_time=100 s mono_us=585838736698
+[72433:26486144:1210/092621.872151:INFO:media/starboard/sbplayer_bridge.cc:561] [ABHIJEET][SEEK] SbPlayerBridge::SetPlaybackRate -> SbPlayer rate=1 mono_us=585838736747
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035621.872187(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 1 avplayer_rate=1 avplayer_t=100 mono_us=585838736795 main=0 tid=68355
+[72433:26486144:1210/092621.872230:INFO:media/starboard/starboard_renderer.cc:1561] [ABHIJEET][SEEK] StarboardRenderer::OnBufferingStateChange (posted task runs) state=1 current buffering_state_=1 mono_us=585838736827
+[72433:26486159:1210/092621.872283:INFO:media/mojo/clients/mojo_renderer.cc:220] [ABHIJEET][SEEK] MojoRenderer::OnBufferingStateChange (from mojo) state=1 mono_us=585838736880
+[72433:26486159:1210/092621.872317:INFO:media/base/pipeline_impl.cc:940] [ABHIJEET][SEEK] RendererWrapper::OnBufferingStateChange posting to main state=1 mono_us=585838736916
+[72433:26486148:1210/092621.872364:INFO:media/base/pipeline_impl.cc:1667] [ABHIJEET][SEEK] PipelineImpl::OnBufferingStateChange (main) state=1 seek_time_=-inf s mono_us=585838736965
+[72433:26486148:1210/092621.872401:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:2308] [ABHIJEET][SEEK] WMPI::OnBufferingStateChange HANDLED state=1 ready_state=1 should_notify_time_changed=1 media_time=100 s mono_us=585838736999
+[72433:26486148:1210/092621.872475:INFO:third_party/blink/renderer/core/html/media/html_media_element.cc:2689] [ABHIJEET][SEEK] HTMLMediaElement::FinishSeek -> queue seeked ready_state=3 current_playback_position=100 mono_us=585838737079
+[72433:26486096:1210/092621.872879:INFO:CONSOLE:153] "[SeekTicketTest] seeked: t=100.00 readyState=3", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092621.873224:INFO:CONSOLE:153] "[SeekTicketTest]   TL +86ms event seeked  currentTime=100.00s readyState=3 seeking=false", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092621.873484:INFO:CONSOLE:153] "[SeekTicketTest] playing: t=100.00 readyState=3", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092621.873591:INFO:CONSOLE:153] "[SeekTicketTest]   TL +86ms event playing  currentTime=100.00s readyState=3 seeking=false", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092621.976333:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100 s buffering=1 seek_time=100 s mono_us=585838840930
+[72433:26486144:1210/092622.106352:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.117 s buffering=1 seek_time=100 s mono_us=585838970959
+[72433:26486159:1210/092622.106432:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.117 s max_time=100.367 s mono_us=585838971022
+[72433:26486096:1210/092622.144166:INFO:CONSOLE:153] "[SeekTicketTest]   TL +357ms currentTime moved: 100.00 -> 100.15s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092622.144336:INFO:CONSOLE:153] "[SeekTicketTest]   TL +357ms sample currentTime=100.15s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092622.236026:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.246 s buffering=1 seek_time=100 s mono_us=585839100644
+[72433:26486159:1210/092622.236127:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.246 s max_time=100.496 s mono_us=585839100729
+[72433:26486144:1210/092622.369349:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.38 s buffering=1 seek_time=100 s mono_us=585839233981
+[72433:26486159:1210/092622.369471:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.38 s max_time=100.63 s mono_us=585839234084
+[72433:26486144:1210/092622.502698:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.513 s buffering=1 seek_time=100 s mono_us=585839367340
+[72433:26486159:1210/092622.502861:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.513 s max_time=100.763 s mono_us=585839367485
+[72433:26486144:1210/092622.636065:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.646 s buffering=1 seek_time=100 s mono_us=585839500667
+[72433:26486159:1210/092622.636134:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.646 s max_time=100.896 s mono_us=585839500724
+[72433:26486096:1210/092622.662016:INFO:CONSOLE:153] "[SeekTicketTest]   TL +875ms sample currentTime=100.67s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092622.769548:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.78 s buffering=1 seek_time=100 s mono_us=585839634171
+[72433:26486159:1210/092622.769670:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.78 s max_time=101.03 s mono_us=585839634332
+[CrBrowserMain/259:1210/035622.846621(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=timer ct=100.857 ct_us=25 date=0 date_us=19 ticket=7 mono_us=585839711326 main=1 tid=259
+[72433:26486144:1210/092622.902924:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.913 s buffering=1 seek_time=100 s mono_us=585839767634
+[72433:26486159:1210/092622.903267:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.913 s max_time=101.163 s mono_us=585839767906
+[72433:26486144:1210/092623.036285:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.046 s buffering=1 seek_time=100 s mono_us=585839901063
+[72433:26486159:1210/092623.036808:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.046 s max_time=101.296 s mono_us=585839901501
+[72433:26486144:1210/092623.169510:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.18 s buffering=1 seek_time=100 s mono_us=585840034207
+[72433:26486159:1210/092623.169876:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.18 s max_time=101.43 s mono_us=585840034514
+[72433:26486096:1210/092623.178395:INFO:CONSOLE:153] "[SeekTicketTest]   TL +1390ms sample currentTime=101.19s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092623.302925:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.313 s buffering=1 seek_time=100 s mono_us=585840167621
+[72433:26486159:1210/092623.303178:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.313 s max_time=101.563 s mono_us=585840167827
+[72433:26486144:1210/092623.436017:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.446 s buffering=1 seek_time=100 s mono_us=585840300607
+[72433:26486159:1210/092623.436088:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.446 s max_time=101.696 s mono_us=585840300669
+[72433:26486144:1210/092623.569358:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.58 s buffering=1 seek_time=100 s mono_us=585840433966
+[72433:26486159:1210/092623.569448:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.58 s max_time=101.83 s mono_us=585840434054
+[72433:26486096:1210/092623.691890:INFO:CONSOLE:153] "[SeekTicketTest]   TL +1903ms sample currentTime=101.70s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092623.702883:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.713 s buffering=1 seek_time=100 s mono_us=585840567544
+[72433:26486159:1210/092623.703120:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.713 s max_time=101.963 s mono_us=585840567739
+[72433:26486144:1210/092623.836357:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.847 s buffering=1 seek_time=100 s mono_us=585840701296
+[72433:26486159:1210/092623.837078:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.847 s max_time=102.097 s mono_us=585840701711
+[72433:26486144:1210/092623.969610:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.98 s buffering=1 seek_time=100 s mono_us=585840834374
+[72433:26486159:1210/092623.970039:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.98 s max_time=102.23 s mono_us=585840834672
+[72433:26486144:1210/092624.102872:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.113 s buffering=1 seek_time=100 s mono_us=585840967597
+[72433:26486159:1210/092624.103257:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.113 s max_time=102.363 s mono_us=585840967885
+[72433:26486096:1210/092624.203773:INFO:CONSOLE:153] "[SeekTicketTest]   TL +2416ms sample currentTime=102.21s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092624.236297:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.247 s buffering=1 seek_time=100 s mono_us=585841101076
+[72433:26486159:1210/092624.236764:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.247 s max_time=102.497 s mono_us=585841101437
+[72433:26486144:1210/092624.369603:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.38 s buffering=1 seek_time=100 s mono_us=585841234332
+[72433:26486159:1210/092624.369999:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.38 s max_time=102.63 s mono_us=585841234634
+[72433:26486144:1210/092624.502823:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.513 s buffering=1 seek_time=100 s mono_us=585841367526
+[72433:26486159:1210/092624.503184:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.513 s max_time=102.763 s mono_us=585841367811
+[72433:26486144:1210/092624.636270:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.646 s buffering=1 seek_time=100 s mono_us=585841501018
+[72433:26486159:1210/092624.636771:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.646 s max_time=102.896 s mono_us=585841501420
+[72433:26486096:1210/092624.728210:INFO:CONSOLE:153] "[SeekTicketTest]   TL +2940ms sample currentTime=102.74s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092624.769788:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.78 s buffering=1 seek_time=100 s mono_us=585841634521
+[72433:26486159:1210/092624.770274:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.78 s max_time=103.03 s mono_us=585841634899
+[CrBrowserMain/259:1210/035624.849474(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=timer ct=102.86 ct_us=31 date=0 date_us=29 ticket=7 mono_us=585841714220 main=1 tid=259
+[72433:26486144:1210/092624.903038:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.913 s buffering=1 seek_time=100 s mono_us=585841767774
+[72433:26486159:1210/092624.903379:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.913 s max_time=103.163 s mono_us=585841768001
+[72433:26486144:1210/092625.036357:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=103.047 s buffering=1 seek_time=100 s mono_us=585841901101
+[72433:26486159:1210/092625.036821:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=103.047 s max_time=103.297 s mono_us=585841901613
+[72433:26486144:1210/092625.169518:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=103.18 s buffering=1 seek_time=100 s mono_us=585842034212
+[72433:26486159:1210/092625.169906:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=103.18 s max_time=103.43 s mono_us=585842034535
+[72433:26486096:1210/092625.240041:INFO:CONSOLE:153] "[SeekTicketTest]   TL +3452ms end of sampling, currentTime=103.25s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092625.241309:INFO:CONSOLE:153] "[SeekTicketTest] Run 1: PASS seekMs=84 seekedEvents=1 frozenReadyMs=219 waitingMs=0 max=103.15 last=103.25", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092625.243022:INFO:CONSOLE:153] "[SeekTicketTest] Run 1 story: Asked for 100s. `seeked` came after 84 ms and the video then played from 100s. OK.", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486148:1210/092625.243135:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:1114] [ABHIJEET][SEEK] WMPI::Seek 500 ready_state=3 mono_us=585842107747
+[72433:26486148:1210/092625.243342:INFO:media/filters/pipeline_controller.cc:88] [ABHIJEET][SEEK] PipelineController::Seek 500 s state=2 waiting_for_seek=0 mono_us=585842107998
+[72433:26486148:1210/092625.243477:INFO:media/filters/pipeline_controller.cc:333] [ABHIJEET][SEEK] PipelineController::Dispatch -> pipeline Seek 500 s mono_us=585842108079
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035625.243786(UTC):INFO:url_player_get_extra_info.mm(45)] [ABHIJEET][SEEK] PROBE extrainfo bufferRange_us=3 start_us=79933688 len_us=339999936 calls=50 mono_us=585842108335 main=0 tid=68355
+[72433:26486144:1210/092625.243845:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=103.254 s buffering=1 seek_time=100 s mono_us=585842108438
+[72433:26486144:1210/092625.243928:INFO:media/starboard/starboard_renderer.cc:433] Flushing StarboardRenderer.
+[72433:26486159:1210/092625.243947:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=103.254 s max_time=103.254 s mono_us=585842108563
+[72433:26486144:1210/092625.243993:INFO:media/starboard/starboard_renderer.cc:434] [ABHIJEET][SEEK] StarboardRenderer::Flush buffering_state=1 mono_us=585842108630
+[72433:26486144:1210/092625.244098:INFO:media/starboard/sbplayer_bridge.cc:500] [ABHIJEET][SEEK] SbPlayerBridge::PrepareForSeek ticket=8 mono_us=585842108700
+[72433:26486096:1210/092625.244166:INFO:CONSOLE:153] "[SeekTicketTest] seeking: t=500.00 readyState=1", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035625.244187(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 0 avplayer_rate=1 avplayer_t=103.255 mono_us=585842108814 main=0 tid=68355
+[72433:26486159:1210/092625.244524:INFO:media/mojo/clients/mojo_renderer.cc:357] [ABHIJEET][SEEK] MojoRenderer::OnFlushed (flush ack) mono_us=585842109122
+[72433:26486144:1210/092625.244531:INFO:media/starboard/starboard_renderer.cc:1561] [ABHIJEET][SEEK] StarboardRenderer::OnBufferingStateChange (posted task runs) state=0 current buffering_state_=0 mono_us=585842109125
+[72433:26486159:1210/092625.244610:INFO:media/mojo/clients/mojo_renderer.cc:220] [ABHIJEET][SEEK] MojoRenderer::OnBufferingStateChange (from mojo) state=0 mono_us=585842109218
+[72433:26486096:1210/092625.244673:INFO:CONSOLE:153] "[SeekTicketTest] waiting: t=500.00 readyState=1", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486159:1210/092625.244681:INFO:media/base/pipeline_impl.cc:940] [ABHIJEET][SEEK] RendererWrapper::OnBufferingStateChange posting to main state=0 mono_us=585842109281
+[72433:26486159:1210/092625.244770:INFO:media/base/pipeline_impl.cc:1089] [ABHIJEET][SEEK] RendererWrapper::CompleteSeek posted OnSeekDone seek_time=500 s mono_us=585842109362
+[72433:26486144:1210/092625.244776:INFO:media/starboard/starboard_renderer.cc:464] StarboardRenderer::StartPlayingFrom() called with 500 s.
+[72433:26486144:1210/092625.244828:INFO:media/starboard/starboard_renderer.cc:497] [ABHIJEET][SEEK] StarboardRenderer::StartPlayingFrom -> bridge Seek 500 s mono_us=585842109403
+[72433:26486144:1210/092625.244858:INFO:media/starboard/sbplayer_bridge.cc:529] [ABHIJEET][SEEK] SbPlayerBridge::Seek time=500 s ticket=9 mono_us=585842109449
+[72433:26486148:1210/092625.244892:INFO:media/base/pipeline_impl.cc:1667] [ABHIJEET][SEEK] PipelineImpl::OnBufferingStateChange (main) state=0 seek_time_=500 s mono_us=585842109484
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035625.244910(UTC):INFO:application_player.mm(815)] [ABHIJEET][SEEK] seekTo (caller) target_us=500000000 ticket=9 mono_us=585842109494 main=0 tid=68355
+[72433:26486148:1210/092625.244940:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:2305] [ABHIJEET][SEEK] WMPI::OnBufferingStateChange IGNORED (IsPendingSeek) state=0 mono_us=585842109542
+[CrBrowserMain/259:1210/035625.244960(UTC):INFO:application_player.mm(818)] [ABHIJEET][SEEK] seekTo (main queue) target_us=500000000 ticket 7 -> 9 initialized=1 mono_us=585842109559 main=1 tid=259
+[72433:26486144:1210/092625.244953:INFO:media/starboard/sbplayer_bridge.cc:531] [ABHIJEET][SEEK] SbPlayerBridge::Seek SbPlayerSeek returned mono_us=585842109551
+[CrBrowserMain/259:1210/035625.245013(UTC):INFO:application_player.mm(726)] [ABHIJEET][SEEK] setCurrentMediaTime target_us=500000000 ticket=9 avplayer_t=-1 mono_us=585842109591 main=1 tid=259
+[72433:26486148:1210/092625.245034:INFO:media/base/pipeline_impl.cc:1768] [ABHIJEET][SEEK] PipelineImpl::OnSeekDone (main) seek_time_=500 s mono_us=585842109613
+[CrBrowserMain/259:1210/035625.245045(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] updatePlayerState state=1 ticket=9 avplayer_t=-1 mono_us=585842109625 main=1 tid=259
+[72433:26486148:1210/092625.245070:INFO:media/filters/pipeline_controller.cc:354] [ABHIJEET][SEEK] PipelineController::Dispatch -> seeked_cb (OnPipelineSeeked) mono_us=585842109651
+[CrBrowserMain/259:1210/035625.245091(UTC):INFO:application_player.mm(756)] [ABHIJEET][SEEK] seekToTime returned target_us=500000000 took_us=40 mono_us=585842109671 main=1 tid=259
+[72433:26486148:1210/092625.245112:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:1825] [ABHIJEET][SEEK] WMPI::OnPipelineSeeked target=500 s ready_state=1 mono_us=585842109699
+[CrBrowserMain/259:1210/035625.295750(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=after_seek_issue ct=500 ct_us=49659 date=0 date_us=965 ticket=9 mono_us=585842160363 main=1 tid=259
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035625.295743(UTC):INFO:player_get_info.mm(103)] [ABHIJEET][SEEK] SbPlayerGetInfo SLOW total_us=50725 currentTime_us=31460 duration+size_us=16 paused+rate+volume_us=4 frames+date_us=19245 mono_us=585842160291 main=0 tid=68355
+[72433:26486144:1210/092625.296222:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=103.256 s buffering=0 seek_time=500 s mono_us=585842160798
+[72433:26486144:1210/092625.296275:INFO:media/starboard/sbplayer_bridge.cc:1244] [ABHIJEET][SEEK] SbPlayerBridge::OnPlayerStatus ACCEPTED state=1 ticket=9 cur=9 seek_pending=0 mono_us=585842160850
+[72433:26486159:1210/092625.296279:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500 s max_time=500 s mono_us=585842160856
+[72433:26486144:1210/092625.296312:INFO:media/starboard/starboard_renderer.cc:1285] StarboardRenderer::OnPlayerStatus() called with kSbPlayerStatePrerolling
+[72433:26486144:1210/092625.296340:INFO:media/starboard/starboard_renderer.cc:1307] [ABHIJEET][SEEK] StarboardRenderer::OnPlayerStatus Prerolling ignored, buffering_state_=0 mono_us=585842160918
+[72433:26486144:1210/092625.296380:INFO:media/starboard/starboard_renderer.cc:509] StarboardRenderer changes playback rate from 0 to 1.
+[72433:26486144:1210/092625.296421:INFO:media/starboard/sbplayer_bridge.cc:561] [ABHIJEET][SEEK] SbPlayerBridge::SetPlaybackRate -> SbPlayer rate=1 mono_us=585842161000
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035625.296457(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 1 avplayer_rate=0 avplayer_t=500 mono_us=585842161264 main=0 tid=68355
+[CrBrowserMain/259:1210/035625.372696(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=timer ct=500 ct_us=21368 date=0 date_us=9 ticket=9 mono_us=585842237278 main=1 tid=259
+[CrBrowserMain/259:1210/035625.374137(UTC):INFO:application_player.mm(740)] [ABHIJEET][SEEK] seekToTime completion finished=1 target_us=500000000 start_ticket=9 cur_ticket=9 avplayer_t=-1 since_issue_us=129081 mono_us=585842238713 main=1 tid=259
+[CrBrowserMain/259:1210/035625.374286(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=completion ct=500 ct_us=103 date=0 date_us=8 ticket=9 mono_us=585842238861 main=1 tid=259
+[CrBrowserMain/259:1210/035625.374320(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] updatePlayerState state=2 ticket=9 avplayer_t=-1 mono_us=585842238889 main=1 tid=259
+[72433:26486144:1210/092625.374359:INFO:media/starboard/sbplayer_bridge.cc:1244] [ABHIJEET][SEEK] SbPlayerBridge::OnPlayerStatus ACCEPTED state=2 ticket=9 cur=9 seek_pending=0 mono_us=585842238939
+[72433:26486144:1210/092625.374413:INFO:media/starboard/starboard_renderer.cc:1285] StarboardRenderer::OnPlayerStatus() called with kSbPlayerStatePresenting
+[72433:26486144:1210/092625.374475:INFO:media/starboard/starboard_renderer.cc:1310] [ABHIJEET][SEEK] StarboardRenderer::OnPlayerStatus Presenting -> post HAVE_ENOUGH, prev buffering=0 seek_time=500 s mono_us=585842239063
+[72433:26486144:1210/092625.374560:INFO:media/starboard/sbplayer_bridge.cc:561] [ABHIJEET][SEEK] SbPlayerBridge::SetPlaybackRate -> SbPlayer rate=1 mono_us=585842239135
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035625.374601(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 1 avplayer_rate=1 avplayer_t=500 mono_us=585842239176 main=0 tid=68355
+[72433:26486144:1210/092625.374632:INFO:media/starboard/starboard_renderer.cc:1561] [ABHIJEET][SEEK] StarboardRenderer::OnBufferingStateChange (posted task runs) state=1 current buffering_state_=1 mono_us=585842239197
+[72433:26486159:1210/092625.374675:INFO:media/mojo/clients/mojo_renderer.cc:220] [ABHIJEET][SEEK] MojoRenderer::OnBufferingStateChange (from mojo) state=1 mono_us=585842239245
+[72433:26486159:1210/092625.374708:INFO:media/base/pipeline_impl.cc:940] [ABHIJEET][SEEK] RendererWrapper::OnBufferingStateChange posting to main state=1 mono_us=585842239275
+[72433:26486148:1210/092625.374743:INFO:media/base/pipeline_impl.cc:1667] [ABHIJEET][SEEK] PipelineImpl::OnBufferingStateChange (main) state=1 seek_time_=-inf s mono_us=585842239313
+[72433:26486148:1210/092625.374769:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:2308] [ABHIJEET][SEEK] WMPI::OnBufferingStateChange HANDLED state=1 ready_state=1 should_notify_time_changed=1 media_time=500 s mono_us=585842239336
+[72433:26486148:1210/092625.374806:INFO:third_party/blink/renderer/core/html/media/html_media_element.cc:2689] [ABHIJEET][SEEK] HTMLMediaElement::FinishSeek -> queue seeked ready_state=3 current_playback_position=500 mono_us=585842239375
+[72433:26486096:1210/092625.375316:INFO:CONSOLE:153] "[SeekTicketTest] seeked: t=500.00 readyState=3", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092625.375584:INFO:CONSOLE:153] "[SeekTicketTest] playing: t=500.00 readyState=3", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092625.428823:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500 s buffering=1 seek_time=500 s mono_us=585842293403
+[72433:26486144:1210/092625.557982:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.123 s buffering=1 seek_time=500 s mono_us=585842422571
+[72433:26486159:1210/092625.558073:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.123 s max_time=500.373 s mono_us=585842422662
+[72433:26486144:1210/092625.691023:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.256 s buffering=1 seek_time=500 s mono_us=585842555637
+[72433:26486159:1210/092625.691177:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.256 s max_time=500.506 s mono_us=585842555785
+[72433:26486144:1210/092625.823193:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.388 s buffering=1 seek_time=500 s mono_us=585842687868
+[72433:26486159:1210/092625.823526:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.388 s max_time=500.638 s mono_us=585842688130
+[72433:26486144:1210/092625.956597:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.521 s buffering=1 seek_time=500 s mono_us=585842821327
+[72433:26486159:1210/092625.957026:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.521 s max_time=500.771 s mono_us=585842821671
+[72433:26486144:1210/092626.090027:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.655 s buffering=1 seek_time=500 s mono_us=585842954788
+[72433:26486159:1210/092626.090495:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.655 s max_time=500.905 s mono_us=585842955134
+[72433:26486144:1210/092626.215882:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.781 s buffering=1 seek_time=500 s mono_us=585843080542
+[72433:26486159:1210/092626.216180:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.781 s max_time=501.031 s mono_us=585843080813
+[72433:26486144:1210/092626.344678:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.91 s buffering=1 seek_time=500 s mono_us=585843209388
+[72433:26486159:1210/092626.345115:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.91 s max_time=501.16 s mono_us=585843209771
+[72433:26486144:1210/092626.477947:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=501.043 s buffering=1 seek_time=500 s mono_us=585843342623
+[72433:26486159:1210/092626.478306:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=501.043 s max_time=501.293 s mono_us=585843342914
+[72433:26486144:1210/092626.613257:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=501.178 s buffering=1 seek_time=500 s mono_us=585843477916
+[72433:26486159:1210/092626.613696:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=501.178 s max_time=501.428 s mono_us=585843478288
+[72433:26486144:1210/092626.746143:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=501.311 s buffering=1 seek_time=500 s mono_us=585843610814
+[72433:26486159:1210/092626.746507:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=501.311 s max_time=501.561 s mono_us=585843611100
+[CrBrowserMain/259:1210/035626.851299(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=timer ct=501.416 ct_us=64 date=0 date_us=56 ticket=9 mono_us=585843716015 main=1 tid=259
+[72433:26486096:1210/092626.878560:INFO:CONSOLE:153] "[SeekTicketTest] Run 2: at t=501.44, seeking to 100", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092626.879781:INFO:CONSOLE:153] "[SeekTicketTest]   TL +0ms JS sets currentTime = 100", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486148:1210/092626.880208:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:1114] [ABHIJEET][SEEK] WMPI::Seek 100 ready_state=3 mono_us=585843745399
+[72433:26486144:1210/092626.881005:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=501.446 s buffering=1 seek_time=500 s mono_us=585843746256
+[72433:26486148:1210/092626.881650:INFO:media/filters/pipeline_controller.cc:88] [ABHIJEET][SEEK] PipelineController::Seek 100 s state=2 waiting_for_seek=0 mono_us=585843746598
+[72433:26486159:1210/092626.882023:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=501.446 s max_time=501.696 s mono_us=585843746933
+[72433:26486148:1210/092626.882096:INFO:media/filters/pipeline_controller.cc:333] [ABHIJEET][SEEK] PipelineController::Dispatch -> pipeline Seek 100 s mono_us=585843746991
+[72433:26486144:1210/092626.886454:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=501.451 s buffering=1 seek_time=500 s mono_us=585843751134
+[72433:26486144:1210/092626.886692:INFO:media/starboard/starboard_renderer.cc:433] Flushing StarboardRenderer.
+[72433:26486159:1210/092626.886722:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=501.451 s max_time=501.451 s mono_us=585843751342
+[72433:26486144:1210/092626.886811:INFO:media/starboard/starboard_renderer.cc:434] [ABHIJEET][SEEK] StarboardRenderer::Flush buffering_state=1 mono_us=585843751416
+[72433:26486144:1210/092626.886894:INFO:media/starboard/sbplayer_bridge.cc:500] [ABHIJEET][SEEK] SbPlayerBridge::PrepareForSeek ticket=10 mono_us=585843751490
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035626.887022(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 0 avplayer_rate=1 avplayer_t=501.452 mono_us=585843751652 main=0 tid=68355
+[72433:26486144:1210/092626.887733:INFO:media/starboard/starboard_renderer.cc:1561] [ABHIJEET][SEEK] StarboardRenderer::OnBufferingStateChange (posted task runs) state=0 current buffering_state_=0 mono_us=585843752355
+[72433:26486159:1210/092626.887744:INFO:media/mojo/clients/mojo_renderer.cc:357] [ABHIJEET][SEEK] MojoRenderer::OnFlushed (flush ack) mono_us=585843752384
+[72433:26486159:1210/092626.887939:INFO:media/mojo/clients/mojo_renderer.cc:220] [ABHIJEET][SEEK] MojoRenderer::OnBufferingStateChange (from mojo) state=0 mono_us=585843752563
+[72433:26486159:1210/092626.888053:INFO:media/base/pipeline_impl.cc:940] [ABHIJEET][SEEK] RendererWrapper::OnBufferingStateChange posting to main state=0 mono_us=585843752656
+[72433:26486159:1210/092626.888229:INFO:media/base/pipeline_impl.cc:1089] [ABHIJEET][SEEK] RendererWrapper::CompleteSeek posted OnSeekDone seek_time=100 s mono_us=585843752876
+[72433:26486144:1210/092626.888235:INFO:media/starboard/starboard_renderer.cc:464] StarboardRenderer::StartPlayingFrom() called with 100 s.
+[72433:26486096:1210/092626.888235:INFO:CONSOLE:153] "[SeekTicketTest] seeking: t=100.00 readyState=1", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092626.888394:INFO:media/starboard/starboard_renderer.cc:497] [ABHIJEET][SEEK] StarboardRenderer::StartPlayingFrom -> bridge Seek 100 s mono_us=585843753012
+[72433:26486144:1210/092626.888537:INFO:media/starboard/sbplayer_bridge.cc:529] [ABHIJEET][SEEK] SbPlayerBridge::Seek time=100 s ticket=11 mono_us=585843753161
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035626.888654(UTC):INFO:application_player.mm(815)] [ABHIJEET][SEEK] seekTo (caller) target_us=100000000 ticket=11 mono_us=585843753260 main=0 tid=68355
+[72433:26486096:1210/092626.888716:INFO:CONSOLE:153] "[SeekTicketTest]   TL +9ms event seeking  currentTime=100.00s readyState=1 seeking=true", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092626.888744:INFO:media/starboard/sbplayer_bridge.cc:531] [ABHIJEET][SEEK] SbPlayerBridge::Seek SbPlayerSeek returned mono_us=585843753356
+[CrBrowserMain/259:1210/035626.888832(UTC):INFO:application_player.mm(818)] [ABHIJEET][SEEK] seekTo (main queue) target_us=100000000 ticket 9 -> 11 initialized=1 mono_us=585843753432 main=1 tid=259
+[CrBrowserMain/259:1210/035626.888912(UTC):INFO:application_player.mm(726)] [ABHIJEET][SEEK] setCurrentMediaTime target_us=100000000 ticket=11 avplayer_t=-1 mono_us=585843753541 main=1 tid=259
+[CrBrowserMain/259:1210/035626.889011(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] updatePlayerState state=1 ticket=11 avplayer_t=-1 mono_us=585843753616 main=1 tid=259
+[CrBrowserMain/259:1210/035626.889115(UTC):INFO:application_player.mm(756)] [ABHIJEET][SEEK] seekToTime returned target_us=100000000 took_us=101 mono_us=585843753734 main=1 tid=259
+[72433:26486148:1210/092626.889993:INFO:media/base/pipeline_impl.cc:1667] [ABHIJEET][SEEK] PipelineImpl::OnBufferingStateChange (main) state=0 seek_time_=100 s mono_us=585843754599
+[72433:26486148:1210/092626.890080:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:2305] [ABHIJEET][SEEK] WMPI::OnBufferingStateChange IGNORED (IsPendingSeek) state=0 mono_us=585843754675
+[72433:26486148:1210/092626.890245:INFO:media/base/pipeline_impl.cc:1768] [ABHIJEET][SEEK] PipelineImpl::OnSeekDone (main) seek_time_=100 s mono_us=585843754930
+[72433:26486148:1210/092626.890414:INFO:media/filters/pipeline_controller.cc:354] [ABHIJEET][SEEK] PipelineController::Dispatch -> seeked_cb (OnPipelineSeeked) mono_us=585843755044
+[72433:26486148:1210/092626.890530:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:1825] [ABHIJEET][SEEK] WMPI::OnPipelineSeeked target=100 s ready_state=1 mono_us=585843755126
+[CrBrowserMain/259:1210/035626.937162(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=after_seek_issue ct=100 ct_us=47933 date=0 date_us=16 ticket=11 mono_us=585843801738 main=1 tid=259
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035626.937159(UTC):INFO:player_get_info.mm(103)] [ABHIJEET][SEEK] SbPlayerGetInfo SLOW total_us=48311 currentTime_us=47207 duration+size_us=5 paused+rate+volume_us=2 frames+date_us=1097 mono_us=585843801691 main=0 tid=68355
+[72433:26486096:1210/092626.937311:INFO:CONSOLE:153] "[SeekTicketTest] waiting: t=100.00 readyState=1", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092626.937681:INFO:CONSOLE:153] "[SeekTicketTest]   TL +10ms event waiting  currentTime=100.00s readyState=1 seeking=true", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092626.937767:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100 s buffering=0 seek_time=100 s mono_us=585843802343
+[72433:26486159:1210/092626.937849:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100 s max_time=100 s mono_us=585843802416
+[72433:26486144:1210/092626.937874:INFO:media/starboard/sbplayer_bridge.cc:1244] [ABHIJEET][SEEK] SbPlayerBridge::OnPlayerStatus ACCEPTED state=1 ticket=11 cur=11 seek_pending=0 mono_us=585843802439
+[72433:26486144:1210/092626.937910:INFO:media/starboard/starboard_renderer.cc:1285] StarboardRenderer::OnPlayerStatus() called with kSbPlayerStatePrerolling
+[72433:26486144:1210/092626.937958:INFO:media/starboard/starboard_renderer.cc:1307] [ABHIJEET][SEEK] StarboardRenderer::OnPlayerStatus Prerolling ignored, buffering_state_=0 mono_us=585843802525
+[72433:26486144:1210/092626.938002:INFO:media/starboard/starboard_renderer.cc:509] StarboardRenderer changes playback rate from 0 to 1.
+[72433:26486144:1210/092626.938043:INFO:media/starboard/sbplayer_bridge.cc:561] [ABHIJEET][SEEK] SbPlayerBridge::SetPlaybackRate -> SbPlayer rate=1 mono_us=585843802616
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035626.938093(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 1 avplayer_rate=0 avplayer_t=100 mono_us=585843803094 main=0 tid=68355
+[CrBrowserMain/259:1210/035626.967461(UTC):INFO:application_player.mm(740)] [ABHIJEET][SEEK] seekToTime completion finished=1 target_us=100000000 start_ticket=11 cur_ticket=11 avplayer_t=-1 since_issue_us=78404 mono_us=585843832037 main=1 tid=259
+[CrBrowserMain/259:1210/035626.967523(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=completion ct=100 ct_us=5 date=0 date_us=8 ticket=11 mono_us=585843832091 main=1 tid=259
+[CrBrowserMain/259:1210/035626.967559(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] updatePlayerState state=2 ticket=11 avplayer_t=-1 mono_us=585843832125 main=1 tid=259
+[72433:26486144:1210/092626.967604:INFO:media/starboard/sbplayer_bridge.cc:1244] [ABHIJEET][SEEK] SbPlayerBridge::OnPlayerStatus ACCEPTED state=2 ticket=11 cur=11 seek_pending=0 mono_us=585843832167
+[72433:26486144:1210/092626.967646:INFO:media/starboard/starboard_renderer.cc:1285] StarboardRenderer::OnPlayerStatus() called with kSbPlayerStatePresenting
+[72433:26486144:1210/092626.967683:INFO:media/starboard/starboard_renderer.cc:1310] [ABHIJEET][SEEK] StarboardRenderer::OnPlayerStatus Presenting -> post HAVE_ENOUGH, prev buffering=0 seek_time=100 s mono_us=585843832252
+[72433:26486144:1210/092626.967737:INFO:media/starboard/sbplayer_bridge.cc:561] [ABHIJEET][SEEK] SbPlayerBridge::SetPlaybackRate -> SbPlayer rate=1 mono_us=585843832302
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035626.967774(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 1 avplayer_rate=1 avplayer_t=100 mono_us=585843832343 main=0 tid=68355
+[72433:26486144:1210/092626.967810:INFO:media/starboard/starboard_renderer.cc:1561] [ABHIJEET][SEEK] StarboardRenderer::OnBufferingStateChange (posted task runs) state=1 current buffering_state_=1 mono_us=585843832374
+[72433:26486159:1210/092626.967867:INFO:media/mojo/clients/mojo_renderer.cc:220] [ABHIJEET][SEEK] MojoRenderer::OnBufferingStateChange (from mojo) state=1 mono_us=585843832429
+[72433:26486159:1210/092626.967901:INFO:media/base/pipeline_impl.cc:940] [ABHIJEET][SEEK] RendererWrapper::OnBufferingStateChange posting to main state=1 mono_us=585843832462
+[72433:26486148:1210/092626.967947:INFO:media/base/pipeline_impl.cc:1667] [ABHIJEET][SEEK] PipelineImpl::OnBufferingStateChange (main) state=1 seek_time_=-inf s mono_us=585843832518
+[72433:26486148:1210/092626.967992:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:2308] [ABHIJEET][SEEK] WMPI::OnBufferingStateChange HANDLED state=1 ready_state=1 should_notify_time_changed=1 media_time=100 s mono_us=585843832555
+[72433:26486148:1210/092626.968034:INFO:third_party/blink/renderer/core/html/media/html_media_element.cc:2689] [ABHIJEET][SEEK] HTMLMediaElement::FinishSeek -> queue seeked ready_state=3 current_playback_position=100 mono_us=585843832595
+[72433:26486096:1210/092626.968473:INFO:CONSOLE:153] "[SeekTicketTest] seeked: t=100.00 readyState=3", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092626.968652:INFO:CONSOLE:153] "[SeekTicketTest]   TL +90ms event seeked  currentTime=100.00s readyState=3 seeking=false", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092626.968821:INFO:CONSOLE:153] "[SeekTicketTest] playing: t=100.00 readyState=3", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092626.968918:INFO:CONSOLE:153] "[SeekTicketTest]   TL +90ms event playing  currentTime=100.00s readyState=3 seeking=false", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092627.069641:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100 s buffering=1 seek_time=100 s mono_us=585843934206
+[72433:26486144:1210/092627.202728:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.119 s buffering=1 seek_time=100 s mono_us=585844067296
+[72433:26486159:1210/092627.202800:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.119 s max_time=100.369 s mono_us=585844067366
+[72433:26486096:1210/092627.236606:INFO:CONSOLE:153] "[SeekTicketTest]   TL +357ms currentTime moved: 100.00 -> 100.15s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092627.236801:INFO:CONSOLE:153] "[SeekTicketTest]   TL +358ms sample currentTime=100.15s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092627.336143:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.252 s buffering=1 seek_time=100 s mono_us=585844200726
+[72433:26486159:1210/092627.336249:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.252 s max_time=100.502 s mono_us=585844200823
+[72433:26486144:1210/092627.469387:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.385 s buffering=1 seek_time=100 s mono_us=585844333988
+[72433:26486159:1210/092627.469532:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.385 s max_time=100.635 s mono_us=585844334107
+[72433:26486144:1210/092627.602764:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.519 s buffering=1 seek_time=100 s mono_us=585844467377
+[72433:26486159:1210/092627.602943:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.519 s max_time=100.769 s mono_us=585844467537
+[72433:26486144:1210/092627.737047:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.653 s buffering=1 seek_time=100 s mono_us=585844601817
+[72433:26486159:1210/092627.737528:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.653 s max_time=100.903 s mono_us=585844602152
+[72433:26486096:1210/092627.744743:INFO:CONSOLE:153] "[SeekTicketTest]   TL +864ms sample currentTime=100.66s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092627.869522:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.785 s buffering=1 seek_time=100 s mono_us=585844734204
+[72433:26486159:1210/092627.869829:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.785 s max_time=101.035 s mono_us=585844734429
+[72433:26486144:1210/092628.003237:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.919 s buffering=1 seek_time=100 s mono_us=585844867984
+[72433:26486159:1210/092628.003701:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.919 s max_time=101.169 s mono_us=585844868355
+[72433:26486144:1210/092628.136327:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.052 s buffering=1 seek_time=100 s mono_us=585845001062
+[72433:26486159:1210/092628.136733:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.052 s max_time=101.302 s mono_us=585845001374
+[72433:26486144:1210/092628.269581:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.185 s buffering=1 seek_time=100 s mono_us=585845134558
+[72433:26486159:1210/092628.270304:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.185 s max_time=101.435 s mono_us=585845135084
+[72433:26486096:1210/092628.271691:INFO:CONSOLE:153] "[SeekTicketTest]   TL +1391ms sample currentTime=101.19s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092628.402815:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.319 s buffering=1 seek_time=100 s mono_us=585845267462
+[72433:26486159:1210/092628.403088:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.319 s max_time=101.569 s mono_us=585845267687
+[72433:26486144:1210/092628.536287:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.452 s buffering=1 seek_time=100 s mono_us=585845401163
+[72433:26486159:1210/092628.536885:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.452 s max_time=101.702 s mono_us=585845401513
+[72433:26486144:1210/092628.669570:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.585 s buffering=1 seek_time=100 s mono_us=585845534249
+[72433:26486159:1210/092628.669950:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.585 s max_time=101.835 s mono_us=585845534560
+[72433:26486096:1210/092628.787827:INFO:CONSOLE:153] "[SeekTicketTest]   TL +1907ms sample currentTime=101.70s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092628.802862:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.719 s buffering=1 seek_time=100 s mono_us=585845667483
+[72433:26486159:1210/092628.803447:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.719 s max_time=101.969 s mono_us=585845668043
+[CrBrowserMain/259:1210/035628.847656(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=timer ct=101.764 ct_us=39 date=0 date_us=39 ticket=11 mono_us=585845712319 main=1 tid=259
+[72433:26486144:1210/092628.936511:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.852 s buffering=1 seek_time=100 s mono_us=585845801420
+[72433:26486159:1210/092628.937110:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.852 s max_time=102.102 s mono_us=585845801724
+[72433:26486144:1210/092629.069603:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.985 s buffering=1 seek_time=100 s mono_us=585845934259
+[72433:26486159:1210/092629.070032:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.985 s max_time=102.235 s mono_us=585845934643
+[72433:26486144:1210/092629.202880:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.119 s buffering=1 seek_time=100 s mono_us=585846067521
+[72433:26486159:1210/092629.203192:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.119 s max_time=102.369 s mono_us=585846067775
+[72433:26486096:1210/092629.291708:INFO:CONSOLE:153] "[SeekTicketTest]   TL +2412ms sample currentTime=102.21s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092629.334959:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.251 s buffering=1 seek_time=100 s mono_us=585846199675
+[72433:26486159:1210/092629.335366:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.251 s max_time=102.501 s mono_us=585846200033
+[72433:26486144:1210/092629.469551:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.385 s buffering=1 seek_time=100 s mono_us=585846334221
+[72433:26486159:1210/092629.469936:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.385 s max_time=102.635 s mono_us=585846334534
+[72433:26486144:1210/092629.602916:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.519 s buffering=1 seek_time=100 s mono_us=585846467576
+[72433:26486159:1210/092629.603370:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.519 s max_time=102.769 s mono_us=585846467966
+[72433:26486144:1210/092629.736373:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.652 s buffering=1 seek_time=100 s mono_us=585846601049
+[72433:26486159:1210/092629.736811:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.652 s max_time=102.902 s mono_us=585846601406
+[72433:26486096:1210/092629.811300:INFO:CONSOLE:153] "[SeekTicketTest]   TL +2931ms sample currentTime=102.73s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092629.869723:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.786 s buffering=1 seek_time=100 s mono_us=585846734554
+[72433:26486159:1210/092629.870271:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.786 s max_time=103.036 s mono_us=585846734864
+[72433:26486144:1210/092630.002953:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.919 s buffering=1 seek_time=100 s mono_us=585846867672
+[72433:26486159:1210/092630.003381:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.919 s max_time=103.169 s mono_us=585846868003
+[72433:26486144:1210/092630.136818:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=103.053 s buffering=1 seek_time=100 s mono_us=585847001771
+[72433:26486159:1210/092630.137447:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=103.053 s max_time=103.303 s mono_us=585847002021
+[72433:26486144:1210/092630.269649:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=103.185 s buffering=1 seek_time=100 s mono_us=585847134326
+[72433:26486159:1210/092630.270103:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=103.185 s max_time=103.435 s mono_us=585847134723
+[72433:26486096:1210/092630.337961:INFO:CONSOLE:153] "[SeekTicketTest]   TL +3457ms end of sampling, currentTime=103.25s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092630.340129:INFO:CONSOLE:153] "[SeekTicketTest] Run 2: PASS seekMs=80 seekedEvents=1 frozenReadyMs=217 waitingMs=0 max=103.14 last=103.25", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092630.341131:INFO:CONSOLE:153] "[SeekTicketTest] Run 2 story: Asked for 100s. `seeked` came after 80 ms and the video then played from 100s. OK.", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486148:1210/092630.341272:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:1114] [ABHIJEET][SEEK] WMPI::Seek 500 ready_state=3 mono_us=585847205893
+[72433:26486148:1210/092630.341576:INFO:media/filters/pipeline_controller.cc:88] [ABHIJEET][SEEK] PipelineController::Seek 500 s state=2 waiting_for_seek=0 mono_us=585847206140
+[72433:26486148:1210/092630.341643:INFO:media/filters/pipeline_controller.cc:333] [ABHIJEET][SEEK] PipelineController::Dispatch -> pipeline Seek 500 s mono_us=585847206197
+[72433:26486144:1210/092630.341911:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=103.258 s buffering=1 seek_time=100 s mono_us=585847206471
+[72433:26486144:1210/092630.341987:INFO:media/starboard/starboard_renderer.cc:433] Flushing StarboardRenderer.
+[72433:26486159:1210/092630.342009:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=103.258 s max_time=103.258 s mono_us=585847206590
+[72433:26486144:1210/092630.342060:INFO:media/starboard/starboard_renderer.cc:434] [ABHIJEET][SEEK] StarboardRenderer::Flush buffering_state=1 mono_us=585847206671
+[72433:26486144:1210/092630.342166:INFO:media/starboard/sbplayer_bridge.cc:500] [ABHIJEET][SEEK] SbPlayerBridge::PrepareForSeek ticket=12 mono_us=585847206710
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035630.342209(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 0 avplayer_rate=1 avplayer_t=103.258 mono_us=585847206771 main=0 tid=68355
+[72433:26486144:1210/092630.343219:INFO:media/starboard/starboard_renderer.cc:1561] [ABHIJEET][SEEK] StarboardRenderer::OnBufferingStateChange (posted task runs) state=0 current buffering_state_=0 mono_us=585847207840
+[72433:26486159:1210/092630.343255:INFO:media/mojo/clients/mojo_renderer.cc:357] [ABHIJEET][SEEK] MojoRenderer::OnFlushed (flush ack) mono_us=585847207894
+[72433:26486159:1210/092630.343428:INFO:media/mojo/clients/mojo_renderer.cc:220] [ABHIJEET][SEEK] MojoRenderer::OnBufferingStateChange (from mojo) state=0 mono_us=585847207974
+[72433:26486159:1210/092630.343477:INFO:media/base/pipeline_impl.cc:940] [ABHIJEET][SEEK] RendererWrapper::OnBufferingStateChange posting to main state=0 mono_us=585847208023
+[72433:26486159:1210/092630.343550:INFO:media/base/pipeline_impl.cc:1089] [ABHIJEET][SEEK] RendererWrapper::CompleteSeek posted OnSeekDone seek_time=500 s mono_us=585847208102
+[72433:26486144:1210/092630.343551:INFO:media/starboard/starboard_renderer.cc:464] StarboardRenderer::StartPlayingFrom() called with 500 s.
+[72433:26486144:1210/092630.344641:INFO:media/starboard/starboard_renderer.cc:497] [ABHIJEET][SEEK] StarboardRenderer::StartPlayingFrom -> bridge Seek 500 s mono_us=585847209268
+[72433:26486144:1210/092630.344788:INFO:media/starboard/sbplayer_bridge.cc:529] [ABHIJEET][SEEK] SbPlayerBridge::Seek time=500 s ticket=13 mono_us=585847209423
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035630.344985(UTC):INFO:application_player.mm(815)] [ABHIJEET][SEEK] seekTo (caller) target_us=500000000 ticket=13 mono_us=585847209646 main=0 tid=68355
+[CrBrowserMain/259:1210/035630.345168(UTC):INFO:application_player.mm(818)] [ABHIJEET][SEEK] seekTo (main queue) target_us=500000000 ticket 11 -> 13 initialized=1 mono_us=585847209796 main=1 tid=259
+[72433:26486144:1210/092630.345221:INFO:media/starboard/sbplayer_bridge.cc:531] [ABHIJEET][SEEK] SbPlayerBridge::Seek SbPlayerSeek returned mono_us=585847209825
+[CrBrowserMain/259:1210/035630.345297(UTC):INFO:application_player.mm(726)] [ABHIJEET][SEEK] setCurrentMediaTime target_us=500000000 ticket=13 avplayer_t=-1 mono_us=585847209901 main=1 tid=259
+[CrBrowserMain/259:1210/035630.345404(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] updatePlayerState state=1 ticket=13 avplayer_t=-1 mono_us=585847209997 main=1 tid=259
+[CrBrowserMain/259:1210/035630.345522(UTC):INFO:application_player.mm(756)] [ABHIJEET][SEEK] seekToTime returned target_us=500000000 took_us=127 mono_us=585847210142 main=1 tid=259
+[72433:26486148:1210/092630.346583:INFO:media/base/pipeline_impl.cc:1667] [ABHIJEET][SEEK] PipelineImpl::OnBufferingStateChange (main) state=0 seek_time_=500 s mono_us=585847211159
+[72433:26486148:1210/092630.346680:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:2305] [ABHIJEET][SEEK] WMPI::OnBufferingStateChange IGNORED (IsPendingSeek) state=0 mono_us=585847211248
+[72433:26486148:1210/092630.346774:INFO:media/base/pipeline_impl.cc:1768] [ABHIJEET][SEEK] PipelineImpl::OnSeekDone (main) seek_time_=500 s mono_us=585847211339
+[72433:26486148:1210/092630.346840:INFO:media/filters/pipeline_controller.cc:354] [ABHIJEET][SEEK] PipelineController::Dispatch -> seeked_cb (OnPipelineSeeked) mono_us=585847211400
+[72433:26486148:1210/092630.346900:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:1825] [ABHIJEET][SEEK] WMPI::OnPipelineSeeked target=500 s ready_state=1 mono_us=585847211466
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035630.416144(UTC):INFO:player_get_info.mm(103)] [ABHIJEET][SEEK] SbPlayerGetInfo SLOW total_us=70803 currentTime_us=36828 duration+size_us=11 paused+rate+volume_us=5 frames+date_us=33959 mono_us=585847280655 main=0 tid=68355
+[CrBrowserMain/259:1210/035630.417548(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=after_seek_issue ct=500 ct_us=70492 date=0 date_us=1418 ticket=13 mono_us=585847282099 main=1 tid=259
+[72433:26486144:1210/092630.417574:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=103.26 s buffering=0 seek_time=500 s mono_us=585847282184
+[72433:26486096:1210/092630.417654:INFO:CONSOLE:153] "[SeekTicketTest] seeking: t=500.00 readyState=1", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092630.417812:INFO:media/starboard/sbplayer_bridge.cc:1244] [ABHIJEET][SEEK] SbPlayerBridge::OnPlayerStatus ACCEPTED state=1 ticket=13 cur=13 seek_pending=0 mono_us=585847282390
+[72433:26486159:1210/092630.417819:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500 s max_time=500 s mono_us=585847282405
+[72433:26486144:1210/092630.417904:INFO:media/starboard/starboard_renderer.cc:1285] StarboardRenderer::OnPlayerStatus() called with kSbPlayerStatePrerolling
+[72433:26486144:1210/092630.417972:INFO:media/starboard/starboard_renderer.cc:1307] [ABHIJEET][SEEK] StarboardRenderer::OnPlayerStatus Prerolling ignored, buffering_state_=0 mono_us=585847282519
+[72433:26486144:1210/092630.418093:INFO:media/starboard/starboard_renderer.cc:509] StarboardRenderer changes playback rate from 0 to 1.
+[72433:26486144:1210/092630.418164:INFO:media/starboard/sbplayer_bridge.cc:561] [ABHIJEET][SEEK] SbPlayerBridge::SetPlaybackRate -> SbPlayer rate=1 mono_us=585847282720
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035630.418223(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 1 avplayer_rate=0 avplayer_t=500 mono_us=585847282805 main=0 tid=68355
+[72433:26486096:1210/092630.419021:INFO:CONSOLE:153] "[SeekTicketTest] waiting: t=500.00 readyState=1", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[CrBrowserMain/259:1210/035630.481080(UTC):INFO:application_player.mm(740)] [ABHIJEET][SEEK] seekToTime completion finished=1 target_us=500000000 start_ticket=13 cur_ticket=13 avplayer_t=-1 since_issue_us=135612 mono_us=585847345627 main=1 tid=259
+[CrBrowserMain/259:1210/035630.481224(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=completion ct=500 ct_us=85 date=0 date_us=10 ticket=13 mono_us=585847345769 main=1 tid=259
+[CrBrowserMain/259:1210/035630.481261(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] updatePlayerState state=2 ticket=13 avplayer_t=-1 mono_us=585847345809 main=1 tid=259
+[72433:26486144:1210/092630.481320:INFO:media/starboard/sbplayer_bridge.cc:1244] [ABHIJEET][SEEK] SbPlayerBridge::OnPlayerStatus ACCEPTED state=2 ticket=13 cur=13 seek_pending=0 mono_us=585847345875
+[72433:26486144:1210/092630.481384:INFO:media/starboard/starboard_renderer.cc:1285] StarboardRenderer::OnPlayerStatus() called with kSbPlayerStatePresenting
+[72433:26486144:1210/092630.481423:INFO:media/starboard/starboard_renderer.cc:1310] [ABHIJEET][SEEK] StarboardRenderer::OnPlayerStatus Presenting -> post HAVE_ENOUGH, prev buffering=0 seek_time=500 s mono_us=585847345962
+[72433:26486144:1210/092630.484809:INFO:media/starboard/sbplayer_bridge.cc:561] [ABHIJEET][SEEK] SbPlayerBridge::SetPlaybackRate -> SbPlayer rate=1 mono_us=585847349350
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035630.484847(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 1 avplayer_rate=1 avplayer_t=500 mono_us=585847349392 main=0 tid=68355
+[72433:26486144:1210/092630.484884:INFO:media/starboard/starboard_renderer.cc:1561] [ABHIJEET][SEEK] StarboardRenderer::OnBufferingStateChange (posted task runs) state=1 current buffering_state_=1 mono_us=585847349422
+[72433:26486159:1210/092630.484941:INFO:media/mojo/clients/mojo_renderer.cc:220] [ABHIJEET][SEEK] MojoRenderer::OnBufferingStateChange (from mojo) state=1 mono_us=585847349483
+[72433:26486159:1210/092630.484977:INFO:media/base/pipeline_impl.cc:940] [ABHIJEET][SEEK] RendererWrapper::OnBufferingStateChange posting to main state=1 mono_us=585847349516
+[72433:26486148:1210/092630.485038:INFO:media/base/pipeline_impl.cc:1667] [ABHIJEET][SEEK] PipelineImpl::OnBufferingStateChange (main) state=1 seek_time_=-inf s mono_us=585847349578
+[72433:26486148:1210/092630.485075:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:2308] [ABHIJEET][SEEK] WMPI::OnBufferingStateChange HANDLED state=1 ready_state=1 should_notify_time_changed=1 media_time=500 s mono_us=585847349617
+[72433:26486148:1210/092630.485122:INFO:third_party/blink/renderer/core/html/media/html_media_element.cc:2689] [ABHIJEET][SEEK] HTMLMediaElement::FinishSeek -> queue seeked ready_state=3 current_playback_position=500 mono_us=585847349660
+[72433:26486096:1210/092630.485739:INFO:CONSOLE:153] "[SeekTicketTest] seeked: t=500.00 readyState=3", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092630.485963:INFO:CONSOLE:153] "[SeekTicketTest] playing: t=500.00 readyState=3", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092630.552677:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500 s buffering=1 seek_time=500 s mono_us=585847417223
+[72433:26486144:1210/092630.686167:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.129 s buffering=1 seek_time=500 s mono_us=585847550732
+[72433:26486159:1210/092630.686276:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.129 s max_time=500.379 s mono_us=585847550827
+[72433:26486144:1210/092630.820987:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.264 s buffering=1 seek_time=500 s mono_us=585847685560
+[72433:26486159:1210/092630.821116:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.264 s max_time=500.514 s mono_us=585847685670
+[CrBrowserMain/259:1210/035630.847789(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=timer ct=500.291 ct_us=9 date=0 date_us=13 ticket=13 mono_us=585847712361 main=1 tid=259
+[72433:26486144:1210/092630.952806:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.396 s buffering=1 seek_time=500 s mono_us=585847817428
+[72433:26486159:1210/092630.953113:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.396 s max_time=500.646 s mono_us=585847817712
+[72433:26486144:1210/092631.086132:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.529 s buffering=1 seek_time=500 s mono_us=585847950723
+[72433:26486159:1210/092631.086347:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.529 s max_time=500.779 s mono_us=585847950901
+[72433:26486144:1210/092631.219474:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.662 s buffering=1 seek_time=500 s mono_us=585848084067
+[72433:26486159:1210/092631.219700:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.662 s max_time=500.912 s mono_us=585848084262
+[72433:26486144:1210/092631.352750:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.796 s buffering=1 seek_time=500 s mono_us=585848217352
+[72433:26486159:1210/092631.352974:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.796 s max_time=501.046 s mono_us=585848217536
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035631.486222(UTC):INFO:url_player_get_extra_info.mm(45)] [ABHIJEET][SEEK] PROBE extrainfo bufferRange_us=3 start_us=489883328 len_us=134222032 calls=100 mono_us=585848350722 main=0 tid=68355
+[72433:26486144:1210/092631.486442:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=500.929 s buffering=1 seek_time=500 s mono_us=585848351038
+[72433:26486159:1210/092631.486645:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=500.929 s max_time=501.179 s mono_us=585848351208
+[72433:26486144:1210/092631.619850:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=501.062 s buffering=1 seek_time=500 s mono_us=585848484536
+[72433:26486159:1210/092631.620306:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=501.062 s max_time=501.312 s mono_us=585848484896
+[72433:26486144:1210/092631.752873:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=501.196 s buffering=1 seek_time=500 s mono_us=585848617521
+[72433:26486159:1210/092631.753212:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=501.196 s max_time=501.446 s mono_us=585848617779
+[72433:26486144:1210/092631.886220:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=501.329 s buffering=1 seek_time=500 s mono_us=585848750841
+[72433:26486159:1210/092631.886573:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=501.329 s max_time=501.579 s mono_us=585848751136
+[72433:26486096:1210/092631.992714:INFO:CONSOLE:153] "[SeekTicketTest] Run 3: at t=501.43, seeking to 100", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092631.993829:INFO:CONSOLE:153] "[SeekTicketTest]   TL +0ms JS sets currentTime = 100", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486148:1210/092631.993922:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:1114] [ABHIJEET][SEEK] WMPI::Seek 100 ready_state=3 mono_us=585848858561
+[72433:26486148:1210/092631.994197:INFO:media/filters/pipeline_controller.cc:88] [ABHIJEET][SEEK] PipelineController::Seek 100 s state=2 waiting_for_seek=0 mono_us=585848858761
+[72433:26486148:1210/092631.994283:INFO:media/filters/pipeline_controller.cc:333] [ABHIJEET][SEEK] PipelineController::Dispatch -> pipeline Seek 100 s mono_us=585848858856
+[72433:26486144:1210/092631.994610:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=501.437 s buffering=1 seek_time=500 s mono_us=585848859176
+[72433:26486144:1210/092631.994706:INFO:media/starboard/starboard_renderer.cc:433] Flushing StarboardRenderer.
+[72433:26486159:1210/092631.994739:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=501.437 s max_time=501.437 s mono_us=585848859308
+[72433:26486144:1210/092631.994817:INFO:media/starboard/starboard_renderer.cc:434] [ABHIJEET][SEEK] StarboardRenderer::Flush buffering_state=1 mono_us=585848859371
+[72433:26486144:1210/092631.994888:INFO:media/starboard/sbplayer_bridge.cc:500] [ABHIJEET][SEEK] SbPlayerBridge::PrepareForSeek ticket=14 mono_us=585848859432
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035631.994952(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 0 avplayer_rate=1 avplayer_t=501.438 mono_us=585848859506 main=0 tid=68355
+[72433:26486096:1210/092631.995069:INFO:CONSOLE:153] "[SeekTicketTest] seeking: t=100.00 readyState=1", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092631.995572:INFO:CONSOLE:153] "[SeekTicketTest]   TL +2ms event seeking  currentTime=100.00s readyState=1 seeking=true", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486159:1210/092631.995696:INFO:media/mojo/clients/mojo_renderer.cc:357] [ABHIJEET][SEEK] MojoRenderer::OnFlushed (flush ack) mono_us=585848860274
+[72433:26486144:1210/092631.995772:INFO:media/starboard/starboard_renderer.cc:1561] [ABHIJEET][SEEK] StarboardRenderer::OnBufferingStateChange (posted task runs) state=0 current buffering_state_=0 mono_us=585848860407
+[72433:26486159:1210/092631.995921:INFO:media/base/pipeline_impl.cc:1089] [ABHIJEET][SEEK] RendererWrapper::CompleteSeek posted OnSeekDone seek_time=100 s mono_us=585848860529
+[72433:26486144:1210/092631.995971:INFO:media/starboard/starboard_renderer.cc:464] StarboardRenderer::StartPlayingFrom() called with 100 s.
+[72433:26486144:1210/092631.996081:INFO:media/starboard/starboard_renderer.cc:497] [ABHIJEET][SEEK] StarboardRenderer::StartPlayingFrom -> bridge Seek 100 s mono_us=585848860685
+[72433:26486159:1210/092631.996084:INFO:media/mojo/clients/mojo_renderer.cc:220] [ABHIJEET][SEEK] MojoRenderer::OnBufferingStateChange (from mojo) state=0 mono_us=585848860718
+[72433:26486144:1210/092631.996195:INFO:media/starboard/sbplayer_bridge.cc:529] [ABHIJEET][SEEK] SbPlayerBridge::Seek time=100 s ticket=15 mono_us=585848860747
+[72433:26486159:1210/092631.996242:INFO:media/base/pipeline_impl.cc:940] [ABHIJEET][SEEK] RendererWrapper::OnBufferingStateChange posting to main state=0 mono_us=585848860823
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035631.996265(UTC):INFO:application_player.mm(815)] [ABHIJEET][SEEK] seekTo (caller) target_us=100000000 ticket=15 mono_us=585848860846 main=0 tid=68355
+[CrBrowserMain/259:1210/035631.996565(UTC):INFO:application_player.mm(818)] [ABHIJEET][SEEK] seekTo (main queue) target_us=100000000 ticket 13 -> 15 initialized=1 mono_us=585848861157 main=1 tid=259
+[72433:26486144:1210/092631.996580:INFO:media/starboard/sbplayer_bridge.cc:531] [ABHIJEET][SEEK] SbPlayerBridge::Seek SbPlayerSeek returned mono_us=585848861182
+[CrBrowserMain/259:1210/035631.996671(UTC):INFO:application_player.mm(726)] [ABHIJEET][SEEK] setCurrentMediaTime target_us=100000000 ticket=15 avplayer_t=-1 mono_us=585848861248 main=1 tid=259
+[CrBrowserMain/259:1210/035631.996755(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] updatePlayerState state=1 ticket=15 avplayer_t=-1 mono_us=585848861338 main=1 tid=259
+[CrBrowserMain/259:1210/035631.996881(UTC):INFO:application_player.mm(756)] [ABHIJEET][SEEK] seekToTime returned target_us=100000000 took_us=110 mono_us=585848861472 main=1 tid=259
+[72433:26486148:1210/092631.996888:INFO:media/base/pipeline_impl.cc:1768] [ABHIJEET][SEEK] PipelineImpl::OnSeekDone (main) seek_time_=100 s mono_us=585848861497
+[72433:26486148:1210/092631.997016:INFO:media/filters/pipeline_controller.cc:354] [ABHIJEET][SEEK] PipelineController::Dispatch -> seeked_cb (OnPipelineSeeked) mono_us=585848861583
+[72433:26486148:1210/092631.997111:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:1825] [ABHIJEET][SEEK] WMPI::OnPipelineSeeked target=100 s ready_state=1 mono_us=585848861687
+[72433:26486148:1210/092631.997225:INFO:media/base/pipeline_impl.cc:1667] [ABHIJEET][SEEK] PipelineImpl::OnBufferingStateChange (main) state=0 seek_time_=-inf s mono_us=585848861780
+[72433:26486148:1210/092631.997296:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:2308] [ABHIJEET][SEEK] WMPI::OnBufferingStateChange HANDLED state=0 ready_state=1 should_notify_time_changed=1 media_time=100 s mono_us=585848861857
+[72433:26486148:1210/092631.997394:INFO:third_party/blink/renderer/core/html/media/html_media_element.cc:2689] [ABHIJEET][SEEK] HTMLMediaElement::FinishSeek -> queue seeked ready_state=2 current_playback_position=100 mono_us=585848861945
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035632.060261(UTC):INFO:player_get_info.mm(103)] [ABHIJEET][SEEK] SbPlayerGetInfo SLOW total_us=63534 currentTime_us=33777 duration+size_us=5 paused+rate+volume_us=4 frames+date_us=29748 mono_us=585848924762 main=0 tid=68355
+[CrBrowserMain/259:1210/035632.060271(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=after_seek_issue ct=100 ct_us=62100 date=0 date_us=1186 ticket=15 mono_us=585848924839 main=1 tid=259
+[72433:26486096:1210/092632.060409:INFO:CONSOLE:153] "[SeekTicketTest] waiting: t=100.00 readyState=1", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092632.060506:INFO:CONSOLE:153] "[SeekTicketTest]   TL +4ms event waiting  currentTime=100.00s readyState=1 seeking=true", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092632.060829:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=501.44 s buffering=0 seek_time=100 s mono_us=585848925371
+[72433:26486159:1210/092632.060917:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100 s max_time=100 s mono_us=585848925460
+[72433:26486144:1210/092632.060935:INFO:media/starboard/sbplayer_bridge.cc:1244] [ABHIJEET][SEEK] SbPlayerBridge::OnPlayerStatus ACCEPTED state=1 ticket=15 cur=15 seek_pending=0 mono_us=585848925469
+[72433:26486144:1210/092632.060982:INFO:media/starboard/starboard_renderer.cc:1285] StarboardRenderer::OnPlayerStatus() called with kSbPlayerStatePrerolling
+[72433:26486144:1210/092632.061039:INFO:media/starboard/starboard_renderer.cc:1307] [ABHIJEET][SEEK] StarboardRenderer::OnPlayerStatus Prerolling ignored, buffering_state_=0 mono_us=585848925574
+[72433:26486096:1210/092632.061072:INFO:CONSOLE:153] "[SeekTicketTest] waiting: t=100.00 readyState=2", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092632.061088:INFO:media/starboard/starboard_renderer.cc:509] StarboardRenderer changes playback rate from 0 to 1.
+[72433:26486144:1210/092632.061122:INFO:media/starboard/sbplayer_bridge.cc:561] [ABHIJEET][SEEK] SbPlayerBridge::SetPlaybackRate -> SbPlayer rate=1 mono_us=585848925648
+[72433:26486096:1210/092632.061143:INFO:CONSOLE:153] "[SeekTicketTest]   TL +5ms event waiting  currentTime=100.00s readyState=2 seeking=false", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035632.061156(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 1 avplayer_rate=0 avplayer_t=100 mono_us=585848925694 main=0 tid=68355
+[72433:26486096:1210/092632.061196:INFO:CONSOLE:153] "[SeekTicketTest] seeked: t=100.00 readyState=2", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092632.061239:INFO:CONSOLE:153] "[SeekTicketTest]   TL +5ms event seeked  currentTime=100.00s readyState=2 seeking=false", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[CrBrowserMain/259:1210/035632.092388(UTC):INFO:application_player.mm(740)] [ABHIJEET][SEEK] seekToTime completion finished=1 target_us=100000000 start_ticket=15 cur_ticket=15 avplayer_t=-1 since_issue_us=95571 mono_us=585848956933 main=1 tid=259
+[CrBrowserMain/259:1210/035632.092458(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=completion ct=100 ct_us=6 date=0 date_us=9 ticket=15 mono_us=585848956988 main=1 tid=259
+[CrBrowserMain/259:1210/035632.092491(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] updatePlayerState state=2 ticket=15 avplayer_t=-1 mono_us=585848957021 main=1 tid=259
+[72433:26486144:1210/092632.092535:INFO:media/starboard/sbplayer_bridge.cc:1244] [ABHIJEET][SEEK] SbPlayerBridge::OnPlayerStatus ACCEPTED state=2 ticket=15 cur=15 seek_pending=0 mono_us=585848957066
+[72433:26486144:1210/092632.092580:INFO:media/starboard/starboard_renderer.cc:1285] StarboardRenderer::OnPlayerStatus() called with kSbPlayerStatePresenting
+[72433:26486144:1210/092632.092631:INFO:media/starboard/starboard_renderer.cc:1310] [ABHIJEET][SEEK] StarboardRenderer::OnPlayerStatus Presenting -> post HAVE_ENOUGH, prev buffering=0 seek_time=100 s mono_us=585848957165
+[72433:26486144:1210/092632.092691:INFO:media/starboard/sbplayer_bridge.cc:561] [ABHIJEET][SEEK] SbPlayerBridge::SetPlaybackRate -> SbPlayer rate=1 mono_us=585848957221
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035632.092726(UTC):INFO:application_player.mm(658)] [ABHIJEET][SEEK] setPlaybackRate 1 avplayer_rate=1 avplayer_t=100 mono_us=585848957256 main=0 tid=68355
+[72433:26486144:1210/092632.092758:INFO:media/starboard/starboard_renderer.cc:1561] [ABHIJEET][SEEK] StarboardRenderer::OnBufferingStateChange (posted task runs) state=1 current buffering_state_=1 mono_us=585848957285
+[72433:26486159:1210/092632.092811:INFO:media/mojo/clients/mojo_renderer.cc:220] [ABHIJEET][SEEK] MojoRenderer::OnBufferingStateChange (from mojo) state=1 mono_us=585848957334
+[72433:26486159:1210/092632.092842:INFO:media/base/pipeline_impl.cc:940] [ABHIJEET][SEEK] RendererWrapper::OnBufferingStateChange posting to main state=1 mono_us=585848957366
+[72433:26486148:1210/092632.092880:INFO:media/base/pipeline_impl.cc:1667] [ABHIJEET][SEEK] PipelineImpl::OnBufferingStateChange (main) state=1 seek_time_=-inf s mono_us=585848957408
+[72433:26486148:1210/092632.092911:INFO:third_party/blink/renderer/platform/media/web_media_player_impl.cc:2308] [ABHIJEET][SEEK] WMPI::OnBufferingStateChange HANDLED state=1 ready_state=2 should_notify_time_changed=1 media_time=100 s mono_us=585848957438
+[72433:26486096:1210/092632.093370:INFO:CONSOLE:153] "[SeekTicketTest] playing: t=100.00 readyState=3", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092632.093665:INFO:CONSOLE:153] "[SeekTicketTest]   TL +100ms event playing  currentTime=100.00s readyState=3 seeking=false", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092632.194885:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100 s buffering=1 seek_time=100 s mono_us=585849059413
+[72433:26486144:1210/092632.326627:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.12 s buffering=1 seek_time=100 s mono_us=585849191218
+[72433:26486159:1210/092632.326781:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.12 s max_time=100.37 s mono_us=585849191337
+[72433:26486096:1210/092632.386356:INFO:CONSOLE:153] "[SeekTicketTest]   TL +393ms currentTime moved: 100.00 -> 100.18s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092632.386622:INFO:CONSOLE:153] "[SeekTicketTest]   TL +393ms sample currentTime=100.18s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092632.460222:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.254 s buffering=1 seek_time=100 s mono_us=585849324758
+[72433:26486159:1210/092632.460314:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.254 s max_time=100.504 s mono_us=585849324845
+[72433:26486144:1210/092632.591412:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.385 s buffering=1 seek_time=100 s mono_us=585849456028
+[72433:26486159:1210/092632.591684:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.385 s max_time=100.635 s mono_us=585849456250
+[72433:26486144:1210/092632.723147:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.517 s buffering=1 seek_time=100 s mono_us=585849587688
+[72433:26486159:1210/092632.723232:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.517 s max_time=100.767 s mono_us=585849587750
+[CrBrowserMain/259:1210/035632.848820(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=timer ct=100.642 ct_us=14 date=0 date_us=13 ticket=15 mono_us=585849713363 main=1 tid=259
+[72433:26486144:1210/092632.852727:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.646 s buffering=1 seek_time=100 s mono_us=585849717258
+[72433:26486159:1210/092632.852809:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.646 s max_time=100.896 s mono_us=585849717337
+[72433:26486096:1210/092632.896098:INFO:CONSOLE:153] "[SeekTicketTest]   TL +903ms sample currentTime=100.69s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092632.986414:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.78 s buffering=1 seek_time=100 s mono_us=585849851113
+[72433:26486159:1210/092632.987014:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.78 s max_time=101.03 s mono_us=585849851643
+[72433:26486144:1210/092633.119578:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=100.913 s buffering=1 seek_time=100 s mono_us=585849984212
+[72433:26486159:1210/092633.119948:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=100.913 s max_time=101.163 s mono_us=585849984518
+[72433:26486144:1210/092633.252837:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.046 s buffering=1 seek_time=100 s mono_us=585850117497
+[72433:26486159:1210/092633.253204:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.046 s max_time=101.296 s mono_us=585850117774
+[72433:26486144:1210/092633.386282:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.18 s buffering=1 seek_time=100 s mono_us=585850250997
+[72433:26486159:1210/092633.386744:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.18 s max_time=101.43 s mono_us=585850251341
+[72433:26486096:1210/092633.408014:INFO:CONSOLE:153] "[SeekTicketTest]   TL +1414ms sample currentTime=101.20s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092633.519362:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.313 s buffering=1 seek_time=100 s mono_us=585850383905
+[72433:26486159:1210/092633.519445:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.313 s max_time=101.563 s mono_us=585850383961
+[72433:26486144:1210/092633.652721:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.446 s buffering=1 seek_time=100 s mono_us=585850517261
+[72433:26486159:1210/092633.652816:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.446 s max_time=101.696 s mono_us=585850517341
+[72433:26486144:1210/092633.786380:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.58 s buffering=1 seek_time=100 s mono_us=585850651062
+[72433:26486159:1210/092633.786871:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.58 s max_time=101.83 s mono_us=585850651431
+[72433:26486144:1210/092633.919602:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.713 s buffering=1 seek_time=100 s mono_us=585850784245
+[72433:26486159:1210/092633.919967:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.713 s max_time=101.963 s mono_us=585850784531
+[72433:26486096:1210/092633.928197:INFO:CONSOLE:153] "[SeekTicketTest]   TL +1934ms sample currentTime=101.72s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092634.052936:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.846 s buffering=1 seek_time=100 s mono_us=585850917668
+[72433:26486159:1210/092634.053464:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.846 s max_time=102.096 s mono_us=585850918070
+[72433:26486144:1210/092634.186299:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=101.98 s buffering=1 seek_time=100 s mono_us=585851050984
+[72433:26486159:1210/092634.186779:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=101.98 s max_time=102.23 s mono_us=585851051378
+[72433:26486144:1210/092634.319651:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.113 s buffering=1 seek_time=100 s mono_us=585851184281
+[72433:26486159:1210/092634.320021:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.113 s max_time=102.363 s mono_us=585851184596
+[72433:26486096:1210/092634.441892:INFO:CONSOLE:153] "[SeekTicketTest]   TL +2448ms sample currentTime=102.23s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092634.453005:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.246 s buffering=1 seek_time=100 s mono_us=585851317611
+[72433:26486159:1210/092634.453286:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.246 s max_time=102.496 s mono_us=585851317842
+[72433:26486144:1210/092634.586411:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.38 s buffering=1 seek_time=100 s mono_us=585851451189
+[72433:26486159:1210/092634.587011:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.38 s max_time=102.63 s mono_us=585851451679
+[72433:26486144:1210/092634.719634:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.513 s buffering=1 seek_time=100 s mono_us=585851584327
+[72433:26486159:1210/092634.720089:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.513 s max_time=102.763 s mono_us=585851584657
+[CrBrowserMain/259:1210/035634.848974(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=timer ct=102.642 ct_us=37 date=0 date_us=34 ticket=15 mono_us=585851713582 main=1 tid=259
+[72433:26486144:1210/092634.852908:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.646 s buffering=1 seek_time=100 s mono_us=585851717516
+[72433:26486159:1210/092634.853227:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.646 s max_time=102.896 s mono_us=585851717783
+[72433:26486096:1210/092634.954227:INFO:CONSOLE:153] "[SeekTicketTest]   TL +2960ms sample currentTime=102.75s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092634.986491:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.78 s buffering=1 seek_time=100 s mono_us=585851851163
+[72433:26486159:1210/092634.986932:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.78 s max_time=103.03 s mono_us=585851851543
+[72433:26486144:1210/092635.119618:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=102.913 s buffering=1 seek_time=100 s mono_us=585851984247
+[72433:26486159:1210/092635.119988:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=102.913 s max_time=103.163 s mono_us=585851984535
+[72433:26486144:1210/092635.252914:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=103.046 s buffering=1 seek_time=100 s mono_us=585852117561
+[72433:26486159:1210/092635.253300:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=103.046 s max_time=103.296 s mono_us=585852117864
+[72433:26486144:1210/092635.386343:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=103.18 s buffering=1 seek_time=100 s mono_us=585852251025
+[72433:26486159:1210/092635.386802:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=103.18 s max_time=103.43 s mono_us=585852251398
+[72433:26486096:1210/092635.473962:INFO:CONSOLE:153] "[SeekTicketTest]   TL +3480ms end of sampling, currentTime=103.27s", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092635.474873:INFO:CONSOLE:153] "[SeekTicketTest] Run 3: PASS seekMs=3 seekedEvents=1 frozenReadyMs=270 waitingMs=58 max=103.16 last=103.27", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092635.475455:INFO:CONSOLE:153] "[SeekTicketTest] Run 3 story: Asked for 100s. `seeked` came after 3 ms and the video then played from 100s. OK.", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486096:1210/092635.476424:INFO:CONSOLE:153] "[SeekTicketTest] Summary: PASS 3 / FAIL 0 / INCONCLUSIVE 0", source: http://127.0.0.1:8080/hls-seek-ticket-test.html?src=http://127.0.0.1:8080/streams/x36xhzz/x36xhzz.m3u8&case=single&runs=3 (153)
+[72433:26486144:1210/092635.519894:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=103.313 s buffering=1 seek_time=100 s mono_us=585852384583
+[72433:26486159:1210/092635.520350:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=103.313 s max_time=103.563 s mono_us=585852384909
+[72433:26486144:1210/092635.652914:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=103.446 s buffering=1 seek_time=100 s mono_us=585852517518
+[72433:26486159:1210/092635.653199:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=103.446 s max_time=103.696 s mono_us=585852517754
+[72433:26486144:1210/092635.786141:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=103.58 s buffering=1 seek_time=100 s mono_us=585852650660
+[72433:26486159:1210/092635.786265:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=103.58 s max_time=103.83 s mono_us=585852650775
+[72433:26486144:1210/092635.919864:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=103.713 s buffering=1 seek_time=100 s mono_us=585852784537
+[72433:26486159:1210/092635.920217:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=103.713 s max_time=103.963 s mono_us=585852784763
+[72433:26486144:1210/092636.052791:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=103.846 s buffering=1 seek_time=100 s mono_us=585852917332
+[72433:26486159:1210/092636.052937:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=103.846 s max_time=104.096 s mono_us=585852917464
+[72433:26486144:1210/092636.186616:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=103.98 s buffering=1 seek_time=100 s mono_us=585853051532
+[72433:26486159:1210/092636.187359:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=103.98 s max_time=104.23 s mono_us=585853052086
+[72433:26486144:1210/092636.319527:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=104.113 s buffering=1 seek_time=100 s mono_us=585853184072
+[72433:26486159:1210/092636.319676:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=104.113 s max_time=104.363 s mono_us=585853184203
+[72433:26486144:1210/092636.452846:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=104.246 s buffering=1 seek_time=100 s mono_us=585853317452
+[72433:26486159:1210/092636.453193:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=104.246 s max_time=104.496 s mono_us=585853317730
+[72433:26486144:1210/092636.586332:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=104.38 s buffering=1 seek_time=100 s mono_us=585853451033
+[72433:26486159:1210/092636.586830:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=104.38 s max_time=104.63 s mono_us=585853451408
+[72433:26486144:1210/092636.719590:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=104.513 s buffering=1 seek_time=100 s mono_us=585853584206
+[72433:26486159:1210/092636.720112:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=104.513 s max_time=104.763 s mono_us=585853584650
+[CrBrowserMain/259:1210/035636.851549(UTC):INFO:application_player.mm(774)] [ABHIJEET][SEEK] PROBE main read where=timer ct=104.645 ct_us=57 date=0 date_us=36 ticket=15 mono_us=585853716159 main=1 tid=259
+[72433:26486144:1210/092636.852929:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=104.646 s buffering=1 seek_time=100 s mono_us=585853717478
+[72433:26486159:1210/092636.853179:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=104.646 s max_time=104.896 s mono_us=585853717708
+[72433:26486144:1210/092636.986371:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=104.78 s buffering=1 seek_time=100 s mono_us=585853851020
+[72433:26486159:1210/092636.986810:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=104.78 s max_time=105.03 s mono_us=585853851371
+[72433:26486144:1210/092637.119771:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=104.913 s buffering=1 seek_time=100 s mono_us=585853984432
+[72433:26486159:1210/092637.120223:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=104.913 s max_time=105.163 s mono_us=585853984800
+[72433:26486144:1210/092637.253031:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=105.046 s buffering=1 seek_time=100 s mono_us=585854117757
+[72433:26486159:1210/092637.253474:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=105.046 s max_time=105.296 s mono_us=585854118033
+[72433:26486144:1210/092637.386439:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=105.18 s buffering=1 seek_time=100 s mono_us=585854251068
+[72433:26486159:1210/092637.386817:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=105.18 s max_time=105.43 s mono_us=585854251348
+[72433:26486144:1210/092637.519819:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=105.313 s buffering=1 seek_time=100 s mono_us=585854384535
+[72433:26486159:1210/092637.520593:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=105.313 s max_time=105.563 s mono_us=585854385159
+[72433:26486144:1210/092637.652971:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=105.446 s buffering=1 seek_time=100 s mono_us=585854517635
+[72433:26486159:1210/092637.653430:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=105.446 s max_time=105.696 s mono_us=585854518013
+[72433:26486144:1210/092637.786709:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=105.58 s buffering=1 seek_time=100 s mono_us=585854651506
+[72433:26486159:1210/092637.787531:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=105.58 s max_time=105.83 s mono_us=585854652136
+[72433:26486144:1210/092637.919713:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=105.713 s buffering=1 seek_time=100 s mono_us=585854784327
+[72433:26486159:1210/092637.920129:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=105.713 s max_time=105.963 s mono_us=585854784673
+[ThreadPoolSingleThreadSharedForeground0/68355:1210/035638.052918(UTC):INFO:url_player_get_extra_info.mm(45)] [ABHIJEET][SEEK] PROBE extrainfo bufferRange_us=6 start_us=79833688 len_us=339999936 calls=150 mono_us=585854917367 main=0 tid=68355
+[72433:26486144:1210/092638.053131:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=105.846 s buffering=1 seek_time=100 s mono_us=585854917710
+[72433:26486159:1210/092638.053459:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=105.846 s max_time=106.096 s mono_us=585854917989
+[72433:26486144:1210/092638.186277:INFO:media/starboard/starboard_renderer.cc:597] [ABHIJEET][SEEK] StarboardRenderer::GetMediaTime sb=105.98 s buffering=1 seek_time=100 s mono_us=585855050876
+[72433:26486159:1210/092638.186604:INFO:media/mojo/clients/mojo_renderer.cc:211] [ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=105.98 s max_time=106.23 s mono_us=585855051245
+dev.cobalt.tvos: 72433

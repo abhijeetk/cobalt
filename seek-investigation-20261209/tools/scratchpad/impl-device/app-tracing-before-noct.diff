@@ -1,0 +1,474 @@
+diff --git a/starboard/tvos/shared/media/application_player.mm b/starboard/tvos/shared/media/application_player.mm
+index c6e9d54545214..de83f1b1e6361 100644
+--- a/starboard/tvos/shared/media/application_player.mm
++++ b/starboard/tvos/shared/media/application_player.mm
+@@ -18,8 +18,25 @@
+ 
+ #include <algorithm>
+ #include <limits>
++#include <pthread.h>
++#include <time.h>
++
++// [ABHIJEET][SEEK] investigation helpers.
++#define ABH_US() (clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 1000)
++#define ABH_THR() \
++  " mono_us=" << ABH_US() << " main=" << (NSThread.isMainThread ? 1 : 0) \
++              << " tid=" << pthread_mach_thread_np(pthread_self())
++#define ABH_CT(p) (NSThread.isMainThread ? -1.0 : CMTimeGetSeconds((p).currentTime))
+ 
+ #include "starboard/common/log.h"
++#include "starboard/common/time.h"  // [ABHIJEET] PROBE (include check)
++
++// [ABHIJEET] PROBE: probes are enabled per run with SIMCTL_CHILD_ABH_PROBE,
++// a comma separated list of: tb, obs, obsreads, main.
++static bool AbhProbeEnabled(const char* name) {  // [ABHIJEET] PROBE
++  const char* v = getenv("ABH_PROBE");
++  return v && strstr(v, name);
++}
+ #include "starboard/media.h"
+ #import "starboard/tvos/shared/defines.h"
+ #import "starboard/tvos/shared/media/application_drm_system.h"
+@@ -237,6 +254,13 @@ @implementation SBDApplicationPlayer {
+    *      @synchronized(self).
+    */
+   bool _seekPending;
++
++  // [ABHIJEET] PROBE: log-only periodic observer and main-thread read timer.
++  id _abhObsToken;
++  dispatch_queue_t _abhObsQueue;
++  dispatch_source_t _abhMainTimer;
++  // [ABHIJEET] PROBE (verify): background poller of currentTime / timebase.
++  dispatch_source_t _abhPollTimer;
+ }
+ 
+ @synthesize totalDroppedFrames = _totalDroppedFrames;
+@@ -401,15 +425,140 @@ - (void)assetTracksLoadedForAsset:(AVURLAsset*)URLAsset {
+ 
+   _playerView.player = _player;
+ 
++  // [ABHIJEET] PROBE: default actionAtItemEnd and enabled probes.
++  SB_LOG(INFO) << "[ABHIJEET][SEEK] PROBE actionAtItemEnd="
++               << (int)_player.actionAtItemEnd << " probes="
++               << (getenv("ABH_PROBE") ? getenv("ABH_PROBE") : "none")
++               << ABH_THR();
++  // [ABHIJEET] PROBE: log-only periodic time observer on a private queue.
++  if (AbhProbeEnabled("obs")) {
++    _abhObsQueue =
++        dispatch_queue_create("abhProbeObserverQueue", DISPATCH_QUEUE_SERIAL);
++    __weak AVPlayer* abhWeakPlayer = _player;
++    __weak SBDApplicationPlayer* abhWeakSelf = self;
++    const bool abhReads = AbhProbeEnabled("obsreads");
++    const bool abhDateFirst = AbhProbeEnabled("datefirst");
++    __block uint64_t abhLast = 0;
++    _abhObsToken = [_player
++        addPeriodicTimeObserverForInterval:CMTimeMake(200000, 1000000)
++                                     queue:_abhObsQueue
++                                usingBlock:^(CMTime time) {
++          const uint64_t abhNow = ABH_US();
++          AVPlayer* p = abhWeakPlayer;
++          SBDApplicationPlayer* me = abhWeakSelf;
++          const int tcs = p ? (int)p.timeControlStatus : -1;
++          const float rate = p ? p.rate : -1;
++          const uint64_t r0 = ABH_US();
++          double ct = -2, cd = -2;
++          uint64_t r1 = r0, r2 = r0;
++          if (abhReads && p && abhDateFirst) {
++            // [ABHIJEET] PROBE: date read first; ct_us is then the date read.
++            NSDate* d = p.currentItem.currentDate;
++            cd = d ? d.timeIntervalSince1970 : 0;
++            r1 = ABH_US();
++            ct = CMTimeGetSeconds(p.currentTime);
++            r2 = ABH_US();
++          } else if (abhReads && p) {
++            ct = CMTimeGetSeconds(p.currentTime);
++            r1 = ABH_US();
++            NSDate* d = p.currentItem.currentDate;
++            cd = d ? d.timeIntervalSince1970 : 0;
++            r2 = ABH_US();
++          }
++          SB_LOG(INFO) << "[ABHIJEET][SEEK] PROBE observer t="
++                       << CMTimeGetSeconds(time) << " tcs=" << tcs
++                       << " rate=" << rate << " ticket="
++                       << (me ? me->_ticket : -1) << " since_prev_us="
++                       << (abhLast ? abhNow - abhLast : 0)
++                       << " status_rate_us=" << (r0 - abhNow)
++                       << " ct=" << ct << " ct_us=" << (r1 - r0)
++                       << " date=" << std::fixed << cd << std::defaultfloat
++                       << " date_first=" << (int)abhDateFirst
++                       << " date_us=" << (r2 - r1)
++                       << " sb_mono_us=" << starboard::CurrentMonotonicTime()
++                       << ABH_THR();
++          abhLast = abhNow;
++        }];
++  }
++  // [ABHIJEET] PROBE: main-thread currentTime/currentDate reads every 100 ms.
++  if (AbhProbeEnabled("main")) {
++    __weak SBDApplicationPlayer* abhWeakSelf2 = self;
++    __block int abhN = 0;
++    _abhMainTimer =
++        dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0,
++                               dispatch_get_main_queue());
++    dispatch_source_set_timer(_abhMainTimer, DISPATCH_TIME_NOW,
++                              100 * NSEC_PER_MSEC, 5 * NSEC_PER_MSEC);
++    dispatch_source_set_event_handler(_abhMainTimer, ^{
++      SBDApplicationPlayer* me = abhWeakSelf2;
++      if (!me || !me->_player) {
++        return;
++      }
++      [me abhProbeMainRead:"timer" force:(++abhN % 20) == 0];
++    });
++    dispatch_resume(_abhMainTimer);
++  }
++
++  // [ABHIJEET] PROBE (verify): "ctpoll" reads currentTime and the timebase
++  // every 10 ms on a private queue; "tbpoll" reads only the timebase every
++  // 5 ms. Logs blocks over 2 ms and every timebase rate change.
++  if (AbhProbeEnabled("ctpoll") || AbhProbeEnabled("tbpoll")) {
++    const bool abhReadCt = AbhProbeEnabled("ctpoll");
++    __weak AVPlayer* abhPollPlayer = _player;
++    __block double abhLastRate = -2;
++    __block uint64_t abhLastLog = 0;
++    _abhPollTimer = dispatch_source_create(
++        DISPATCH_SOURCE_TYPE_TIMER, 0, 0,
++        dispatch_queue_create("abhProbePollQueue", DISPATCH_QUEUE_SERIAL));
++    const uint64_t abhPeriod = (abhReadCt ? 10 : 5) * NSEC_PER_MSEC;
++    dispatch_source_set_timer(_abhPollTimer, DISPATCH_TIME_NOW, abhPeriod,
++                              NSEC_PER_MSEC);
++    dispatch_source_set_event_handler(_abhPollTimer, ^{
++      AVPlayer* pp = abhPollPlayer;
++      if (!pp) {
++        return;
++      }
++      const uint64_t q0 = ABH_US();
++      CMTimebaseRef tb = pp.currentItem.timebase;
++      CMTime tbt = kCMTimeInvalid;
++      Float64 tbr = -1;
++      if (tb) {
++        CMTimebaseGetTimeAndRate(tb, &tbt, &tbr);
++      }
++      const uint64_t q1 = ABH_US();
++      double ct = -2;
++      if (abhReadCt) {
++        ct = CMTimeGetSeconds(pp.currentTime);
++      }
++      const uint64_t q2 = ABH_US();
++      const bool rateChanged = tbr != abhLastRate;
++      if (rateChanged || q2 - q1 > 2000 || q0 - abhLastLog > 1000000) {
++        SB_LOG(INFO) << "[ABHIJEET][SEEK] PROBE poll tb_t="
++                     << (CMTIME_IS_NUMERIC(tbt) ? CMTimeGetSeconds(tbt) : -1.0)
++                     << " tb_rate=" << tbr << " prev_tb_rate=" << abhLastRate
++                     << " tb_us=" << (q1 - q0) << " ct=" << ct
++                     << " ct_us=" << (q2 - q1) << " start_us=" << q1
++                     << ABH_THR();
++        abhLastLog = q0;
++      }
++      abhLastRate = tbr;
++    });
++    dispatch_resume(_abhPollTimer);
++  }
++
+   // The player may have become ready before its observer was added.
+   [self reportInitializedIfPrepared];
+ }
+ 
+ - (void)playbackStalled:(NSNotification*)notification {
++  SB_LOG(INFO) << "[ABHIJEET][SEEK] playbackStalled -> Prerolling ticket="
++               << _ticket << ABH_THR();
+   [self updatePlayerState:kSbPlayerStatePrerolling];
+ }
+ 
+ - (void)playerItemDidReachEnd:(NSNotification*)notification {
++  SB_LOG(INFO) << "[ABHIJEET][SEEK] playerItemDidReachEnd ticket=" << _ticket
++               << ABH_THR();
+   [self updatePlayerState:kSbPlayerStateEndOfStream];
+ }
+ 
+@@ -571,6 +720,7 @@ - (BOOL)paused {
+ }
+ 
+ - (void)setPaused:(BOOL)paused {
++  SB_LOG(INFO) << "[ABHIJEET][SEEK] setPaused " << (int)paused << ABH_THR();
+   if (paused) {
+     [_player pause];
+     return;
+@@ -583,10 +733,30 @@ - (double)playbackRate {
+ }
+ 
+ - (void)setPlaybackRate:(double)playbackRate {
++  SB_LOG(INFO) << "[ABHIJEET][SEEK] setPlaybackRate " << playbackRate
++               << " avplayer_rate=" << _player.rate
++               << " avplayer_t=" << ABH_CT(_player) << ABH_THR();
+   if (_player.rate == playbackRate) {
+     return;
+   }
+   _player.rate = playbackRate;
++  // [ABHIJEET] PROBE (verify): timebase right after the rate setter returns,
++  // on the same thread, before anything else can block.
++  if (AbhProbeEnabled("ratelag")) {
++    const uint64_t r0 = ABH_US();
++    CMTimebaseRef tb = _player.currentItem.timebase;
++    CMTime tbt = kCMTimeInvalid;
++    Float64 tbr = -1;
++    if (tb) {
++      CMTimebaseGetTimeAndRate(tb, &tbt, &tbr);
++    }
++    const uint64_t r1 = ABH_US();
++    SB_LOG(INFO) << "[ABHIJEET][SEEK] PROBE ratelag after_set rate="
++                 << playbackRate << " tb_t="
++                 << (CMTIME_IS_NUMERIC(tbt) ? CMTimeGetSeconds(tbt) : -1.0)
++                 << " tb_rate=" << tbr << " read_us=" << (r1 - r0)
++                 << ABH_THR();
++  }
+ }
+ 
+ - (NSInteger)totalDroppedFrames {
+@@ -598,6 +768,7 @@ - (double)volume {
+ }
+ 
+ - (void)setVolume:(double)volume {
++  SB_LOG(INFO) << "[ABHIJEET][SEEK] setVolume " << volume << ABH_THR();
+   _player.volume = volume;
+ }
+ 
+@@ -663,17 +834,35 @@ - (void)setCurrentMediaTime:(NSInteger)currentMediaTime {
+     }
+     return;
+   }
++  SB_LOG(INFO) << "[ABHIJEET][SEEK] setCurrentMediaTime target_us="
++               << currentMediaTime << " ticket=" << _ticket
++
++               << " avplayer_t=" << ABH_CT(_player) << ABH_THR();
+   [self updatePlayerState:kSbPlayerStatePrerolling];
+   const int seekTicket = _ticket;
+   __weak SBDApplicationPlayer* weakSelf = self;
++  const int abhStartTicket = _ticket;
++  const NSInteger abhTarget = currentMediaTime;
++  const uint64_t abhT0 = ABH_US();
+   [_player seekToTime:CMTimeMake(currentMediaTime, 1000000)
+         toleranceBefore:kCMTimeZero
+          toleranceAfter:kCMTimeZero
+       completionHandler:^(BOOL finished) {
+         SBDApplicationPlayer* strongSelf = weakSelf;
++        SB_LOG(INFO) << "[ABHIJEET][SEEK] seekToTime completion finished="
++                     << (int)finished << " target_us=" << abhTarget
++                     << " start_ticket=" << abhStartTicket << " cur_ticket="
++                     << (strongSelf ? strongSelf->_ticket : -999)
++                     << " avplayer_t="
++                     << (strongSelf ? ABH_CT(strongSelf->_player) : -1.0)
++                     << " since_issue_us=" << (ABH_US() - abhT0) << ABH_THR();
+         if (!strongSelf) {
+           return;
+         }
++        // [ABHIJEET] PROBE: main-thread read in the seek completion.
++        if (AbhProbeEnabled("main")) {
++          [strongSelf abhProbeMainRead:"completion" force:true];
++        }
+         @synchronized(strongSelf) {
+           // Left set if a later seek is pending.
+           if (strongSelf->_seekTicket == seekTicket) {
+@@ -682,6 +871,144 @@ - (void)setCurrentMediaTime:(NSInteger)currentMediaTime {
+         }
+         [strongSelf updatePlayerState:kSbPlayerStatePresenting];
+       }];
++  SB_LOG(INFO) << "[ABHIJEET][SEEK] seekToTime returned target_us="
++               << currentMediaTime << " took_us=" << (ABH_US() - abhT0)
++               << ABH_THR();
++  // [ABHIJEET] PROBE: main-thread read right after the seek is issued.
++  if (AbhProbeEnabled("main")) {
++    [self abhProbeMainRead:"after_seek_issue" force:true];
++  }
++}
++
++// [ABHIJEET] PROBE: timed currentTime/currentDate reads on main.
++- (void)abhProbeMainRead:(const char*)where force:(bool)force {
++  AVPlayer* p = _player;
++  // [ABHIJEET] PROBE: with "maindatefirst", currentDate is read before
++  // currentTime, so its own cost is not hidden by a prior currentTime block.
++  static const bool dateFirst = AbhProbeEnabled("maindatefirst");
++  double ct = 0;
++  NSDate* d = nil;
++  uint64_t ct_us = 0, date_us = 0;
++  const uint64_t t0 = ABH_US();
++  if (dateFirst) {
++    d = p.currentItem.currentDate;
++    const uint64_t t1 = ABH_US();
++    ct = CMTimeGetSeconds(p.currentTime);
++    const uint64_t t2 = ABH_US();
++    date_us = t1 - t0;
++    ct_us = t2 - t1;
++  } else {
++    ct = CMTimeGetSeconds(p.currentTime);
++    const uint64_t t1 = ABH_US();
++    d = p.currentItem.currentDate;
++    const uint64_t t2 = ABH_US();
++    ct_us = t1 - t0;
++    date_us = t2 - t1;
++  }
++  if (force || ct_us + date_us > 1000) {
++    SB_LOG(INFO) << "[ABHIJEET][SEEK] PROBE main read where=" << where
++                 << " date_first=" << (int)dateFirst << " ct=" << ct
++                 << " ct_us=" << ct_us << " date=" << std::fixed
++                 << (d ? d.timeIntervalSince1970 : 0) << std::defaultfloat
++                 << " date_us=" << date_us << " ticket=" << _ticket
++                 << ABH_THR();
++  }
++}
++
++// [ABHIJEET] PROBE: timebase vs currentTime, called from SbPlayerGetInfo().
++- (void)abhProbeGetInfo {
++  AVPlayer* p = _player;
++  if (!p) {
++    return;
++  }
++  // [ABHIJEET] PROBE (verify): the getters GetInfo keeps after the fix, timed
++  // as the first AVFoundation reads of the call, then currentTime.
++  static const bool first0 = AbhProbeEnabled("first0");
++  if (first0) {
++    const uint64_t g0 = ABH_US();
++    const AVPlayerStatus ps = p.status;
++    const uint64_t g1 = ABH_US();
++    AVPlayerItem* gi = p.currentItem;
++    const AVPlayerItemStatus is = gi.status;
++    const uint64_t g2 = ABH_US();
++    const CMTime gd = gi.duration;
++    const uint64_t g3 = ABH_US();
++    const AVPlayerTimeControlStatus gtcs = p.timeControlStatus;
++    const uint64_t g4 = ABH_US();
++    const float gr = p.rate;
++    const uint64_t g5 = ABH_US();
++    const float gv = p.volume;
++    const uint64_t g6 = ABH_US();
++    const CMTime gct = p.currentTime;
++    const uint64_t g7 = ABH_US();
++    SB_LOG(INFO) << "[ABHIJEET][SEEK] PROBE first0 status_us=" << (g1 - g0)
++                 << " item_status_us=" << (g2 - g1)
++                 << " duration_us=" << (g3 - g2) << " tcs_us=" << (g4 - g3)
++                 << " rate_us=" << (g5 - g4) << " volume_us=" << (g6 - g5)
++                 << " then_ct_us=" << (g7 - g6) << " status=" << (int)ps
++                 << " item_status=" << (int)is << " dur="
++                 << (CMTIME_IS_NUMERIC(gd) ? CMTimeGetSeconds(gd) : -1.0)
++                 << " tcs=" << (int)gtcs << " rate=" << gr << " vol=" << gv
++                 << " ct=" << (CMTIME_IS_NUMERIC(gct) ? CMTimeGetSeconds(gct) : -1.0)
++                 << " ticket=" << _ticket << ABH_THR();
++  }
++  // [ABHIJEET] PROBE: time one getter first in the GetInfo call, before any
++  // other AVPlayer read can absorb the block.
++  static const bool xrFirst = AbhProbeEnabled("xrfirst");
++  static const bool dateFirst = AbhProbeEnabled("gidatefirst");
++  if (xrFirst || dateFirst) {
++    const uint64_t f0 = ABH_US();
++    double v = 0;
++    if (xrFirst) {
++      v = self.bufferRange.length;
++    } else {
++      NSDate* d = p.currentItem.currentDate;
++      v = d ? d.timeIntervalSince1970 : 0;
++    }
++    const uint64_t f1 = ABH_US();
++    const CMTime ct = p.currentTime;
++    const uint64_t f2 = ABH_US();
++    SB_LOG(INFO) << "[ABHIJEET][SEEK] PROBE getinfo-first what="
++                 << (xrFirst ? "bufferRange" : "currentDate")
++                 << " first_us=" << (f1 - f0) << " value=" << std::fixed << v
++                 << std::defaultfloat << " then_ct_us=" << (f2 - f1)
++                 << " ct=" << CMTimeGetSeconds(ct) << " ticket=" << _ticket
++                 << ABH_THR();
++  }
++  static const bool enabled = AbhProbeEnabled("tb");
++  if (!enabled) {
++    return;
++  }
++  const uint64_t t0 = ABH_US();
++  AVPlayerItem* item = p.currentItem;
++  const uint64_t t1 = ABH_US();
++  CMTimebaseRef tb = item.timebase;
++  const uint64_t t2 = ABH_US();
++  // [ABHIJEET] PROBE (verify): CMTimebaseGetTime alone, then
++  // CMTimebaseGetRate alone, before CMTimebaseGetTimeAndRate.
++  CMTime tbOnly = tb ? CMTimebaseGetTime(tb) : kCMTimeInvalid;
++  const uint64_t t2a = ABH_US();
++  const Float64 tbRateOnly = tb ? CMTimebaseGetRate(tb) : -1;
++  const uint64_t t2b = ABH_US();
++  CMTime tbTime = kCMTimeInvalid;
++  Float64 tbRate = -1;
++  if (tb) {
++    CMTimebaseGetTimeAndRate(tb, &tbTime, &tbRate);
++  }
++  const uint64_t t3 = ABH_US();
++  SB_LOG(INFO) << "[ABHIJEET][SEEK] PROBE tbonly gettime_us=" << (t2a - t2)
++               << " getrate_us=" << (t2b - t2a) << " t="
++               << (CMTIME_IS_NUMERIC(tbOnly) ? CMTimeGetSeconds(tbOnly) : -1.0)
++               << " rate=" << tbRateOnly << ABH_THR();
++  const CMTime ct = p.currentTime;
++  const uint64_t t4 = ABH_US();
++  SB_LOG(INFO) << "[ABHIJEET][SEEK] PROBE getinfo tb_t="
++               << (CMTIME_IS_NUMERIC(tbTime) ? CMTimeGetSeconds(tbTime) : -1.0)
++               << " tb_rate=" << tbRate << " ct="
++               << (CMTIME_IS_NUMERIC(ct) ? CMTimeGetSeconds(ct) : -1.0)
++               << " item_us=" << (t1 - t0) << " timebase_us=" << (t2 - t1)
++               << " tbget_us=" << (t3 - t2b) << " ct_us=" << (t4 - t3)
++               << " ticket=" << _ticket << ABH_THR();
+ }
+ 
+ - (void)seekTo:(NSInteger)time ticket:(int)ticket {
+@@ -692,7 +1019,13 @@ - (void)seekTo:(NSInteger)time ticket:(int)ticket {
+     _seekTicket = ticket;
+     _seekPending = true;
+   }
++  SB_LOG(INFO) << "[ABHIJEET][SEEK] seekTo (caller) target_us=" << time
++               << " ticket=" << ticket << ABH_THR();
+   dispatch_async(dispatch_get_main_queue(), ^{
++    SB_LOG(INFO) << "[ABHIJEET][SEEK] seekTo (main queue) target_us=" << time
++                 << " ticket " << self->_ticket << " -> " << ticket
++                 << " initialized=" << (int)self->_initializedReported
++                 << ABH_THR();
+     // Return before assigning _ticket, so that the Initialized still to come
+     // carries SB_PLAYER_INITIAL_TICKET.
+     if (!self->_initializedReported) {
+@@ -740,6 +1073,7 @@ - (void)disableCallbacks {
+ }
+ 
+ - (void)destroy {
++  SB_LOG(INFO) << "[ABHIJEET][SEEK] destroy" << ABH_THR();
+   _destroyCalled = YES;
+   [self stopAccessLogTimer];
+   [self removePlayerNotifications];
+@@ -761,6 +1095,9 @@ - (void)updatePlayerState:(SbPlayerState)state {
+   if (_destroyCalled) {
+     return;
+   }
++  SB_LOG(INFO) << "[ABHIJEET][SEEK] updatePlayerState state=" << state
++               << " ticket=" << _ticket << " avplayer_t=" << ABH_CT(_player)
++               << ABH_THR();
+   _playerState = state;
+   _errorOccurred = false;
+   if (state == kSbPlayerStateInitialized || state == kSbPlayerStatePresenting) {
+@@ -854,12 +1191,28 @@ - (void)setDrmSystem:(SBDApplicationDrmSystem*)drmSystem {
+ 
+ - (void)shutdownPlayer {
+   _player.rate = 0;
++  SB_LOG(INFO) << "[ABHIJEET][SEEK] shutdownPlayer replacing item with nil"
++               << ABH_THR();
+   [_player replaceCurrentItemWithPlayerItem:nil];
++  SB_LOG(INFO) << "[ABHIJEET][SEEK] shutdownPlayer item replaced" << ABH_THR();
+   _player = nil;
+   [_playerView removeFromSuperview];
+ }
+ 
+ - (void)removePlayerNotifications {
++  // [ABHIJEET] PROBE: remove the log-only observer and timer.
++  if (_abhObsToken) {
++    [_player removeTimeObserver:_abhObsToken];
++    _abhObsToken = nil;
++  }
++  if (_abhMainTimer) {
++    dispatch_source_cancel(_abhMainTimer);
++    _abhMainTimer = nil;
++  }
++  if (_abhPollTimer) {  // [ABHIJEET] PROBE (verify)
++    dispatch_source_cancel(_abhPollTimer);
++    _abhPollTimer = nil;
++  }
+   [_player removeObserver:self forKeyPath:@"status"];
+   [_player removeObserver:self forKeyPath:@"rate"];
+   [_player removeObserver:self

@@ -1,0 +1,227 @@
+--- a/starboard/tvos/shared/media/application_player.mm
++++ b/starboard/tvos/shared/media/application_player.mm
+@@ -19,6 +19,7 @@
+ #include <limits>
+ 
+ #include "starboard/common/log.h"
++#include "starboard/common/time.h"
+ #include "starboard/media.h"
+ #import "starboard/tvos/shared/defines.h"
+ #import "starboard/tvos/shared/media/application_drm_system.h"
+@@ -67,6 +68,12 @@
+ static NSTimeInterval kAccessLogTimerInterval = 1;
+ 
+ /**
++ *  @brief The interval at which the cached playback position is refreshed.
++ *      Matches the media time update interval of the non-URL player.
++ */
++static const int64_t kMediaTimeUpdateIntervalUsec = 200'000;
++
++/**
+  *  @brief A @c UIView used to display an @c AVPlayer.
+  *      See
+  * https://developer.apple.com/documentation/avfoundation/avplayerlayer?language=objc
+@@ -218,6 +225,33 @@
+    *  @brief Indicates that the output doesn't have hdcp protection.
+    */
+   bool _insufficientExternalProtection;
++
++  /**
++   *  @brief Token of the periodic time observer that refreshes the cached
++   *      playback position. Only accessed on the main thread.
++   */
++  id _timeObserver;
++
++  /**
++   *  @brief Serial queue on which the periodic time observer runs.
++   */
++  dispatch_queue_t _timeObserverQueue;
++
++  /**
++   *  @brief Cached playback position read by SbPlayerGetInfo(), so that it
++   *      never calls a blocking AVPlayer getter. All fields below are
++   *      protected by @synchronized(self).
++   */
++  int64_t _mediaTime;           // microseconds
++  int64_t _mediaTimeUpdatedAt;  // CurrentMonotonicTime(), microseconds
++  double _mediaTimeRate;
++  bool _isProgressing;
++  // Seconds since 1970 at media time 0, or 0 if not mapped to a date.
++  NSTimeInterval _startDate;
++  // Ticket of the last seek. While |_seekPending|, |_mediaTime| holds the
++  // seek target and observer updates are ignored.
++  int _seekTicket;
++  bool _seekPending;
+ }
+ 
+ @synthesize totalDroppedFrames = _totalDroppedFrames;
+@@ -242,6 +276,10 @@
+     _errorOccurred = false;
+     _playerShouldPause = false;
+     _insufficientExternalProtection = false;
++    _mediaTimeUpdatedAt = starboard::CurrentMonotonicTime();
++    _seekTicket = SB_PLAYER_INITIAL_TICKET;
++    _timeObserverQueue =
++        dispatch_queue_create("timeObserverQueue", DISPATCH_QUEUE_SERIAL);
+ 
+     CGRect frame = [UIScreen mainScreen].bounds;
+     _playerView = [[SBDPlayerView alloc] initWithFrame:frame];
+@@ -381,6 +419,30 @@
+               &kPlayerOutputObscuredDueToInsufficientExternalProtectionContext];
+ 
+   _playerView.player = _player;
++
++  // Refresh the cached playback position off the calling thread of
++  // SbPlayerGetInfo(). The block also runs when time jumps and when playback
++  // starts or stops. Reading |currentDate| may block, but only this queue.
++  __weak SBDApplicationPlayer* weakSelf = self;
++  __weak AVPlayer* weakPlayer = _player;
++  _timeObserver = [_player
++      addPeriodicTimeObserverForInterval:CMTimeMake(
++                                             kMediaTimeUpdateIntervalUsec,
++                                             1000000)
++                                   queue:_timeObserverQueue
++                              usingBlock:^(CMTime time) {
++                                AVPlayer* player = weakPlayer;
++                                if (!CMTIME_IS_NUMERIC(time) || !player) {
++                                  return;
++                                }
++                                NSDate* date = player.currentItem.currentDate;
++                                [weakSelf
++                                    updateMediaTime:time
++                                               rate:player.rate
++                                        progressing:player.timeControlStatus ==
++                                                    AVPlayerTimeControlStatusPlaying
++                                               date:date];
++                              }];
+ 
+   // The player may have become ready before its observer was added.
+   [self reportInitializedIfPrepared];
+@@ -564,6 +626,12 @@
+ }
+ 
+ - (void)setPlaybackRate:(double)playbackRate {
++  @synchronized(self) {
++    // Re-anchor so that the time already elapsed keeps the previous rate.
++    _mediaTime = [self extrapolatedMediaTimeLocked];
++    _mediaTimeUpdatedAt = starboard::CurrentMonotonicTime();
++    _mediaTimeRate = playbackRate;
++  }
+   if (_player.rate == playbackRate) {
+     return;
+   }
+@@ -583,15 +651,40 @@
+ }
+ 
+ - (NSInteger)currentMediaTime {
+-  if (!_player) {
+-    return 0;
++  // Called from SbPlayerGetInfo() on the StarboardRenderer thread. Must not
++  // call AVPlayer.currentTime, which blocks for tens to hundreds of ms after a
++  // seek or a rate change.
++  @synchronized(self) {
++    return [self extrapolatedMediaTimeLocked];
+   }
+-  CMTime currentTime = _player.currentTime;
+-  if (!currentTime.timescale) {
+-    return -1;
++}
++
++// Same extrapolation as SbPlayerPrivateImpl::GetInfo().
++- (int64_t)extrapolatedMediaTimeLocked {
++  if (_seekPending || !_isProgressing) {
++    return _mediaTime;
+   }
+-  float time = (float)currentTime.value / currentTime.timescale;
+-  return time * 1000000;
++  int64_t elapsed = starboard::CurrentMonotonicTime() - _mediaTimeUpdatedAt;
++  return _mediaTime + static_cast<int64_t>(elapsed * _mediaTimeRate);
++}
++
++// Runs on |_timeObserverQueue|.
++- (void)updateMediaTime:(CMTime)time
++                   rate:(double)rate
++            progressing:(bool)progressing
++                   date:(nullable NSDate*)date {
++  int64_t mediaTime =
++      CMTimeConvertScale(time, 1000000, kCMTimeRoundingMethod_Default).value;
++  @synchronized(self) {
++    if (_seekPending) {
++      return;
++    }
++    _mediaTime = mediaTime;
++    _mediaTimeUpdatedAt = starboard::CurrentMonotonicTime();
++    _mediaTimeRate = rate;
++    _isProgressing = progressing;
++    _startDate = date ? date.timeIntervalSince1970 - mediaTime / 1000000.0 : 0;
++  }
+ }
+ 
+ - (NSRange)bufferRange {
+@@ -630,6 +723,7 @@
+   }
+   [self updatePlayerState:kSbPlayerStatePrerolling];
+   __weak SBDApplicationPlayer* weakSelf = self;
++  const int ticket = _ticket;
+   [_player seekToTime:CMTimeMake(currentMediaTime, 1000000)
+         toleranceBefore:kCMTimeZero
+          toleranceAfter:kCMTimeZero
+@@ -638,11 +732,31 @@
+         if (!strongSelf) {
+           return;
+         }
++        if (finished) {
++          // Hop to the observer queue, so that observer blocks queued before
++          // the seek completed are still ignored.
++          dispatch_async(strongSelf->_timeObserverQueue, ^{
++            @synchronized(strongSelf) {
++              if (strongSelf->_seekTicket == ticket) {
++                strongSelf->_seekPending = false;
++              }
++            }
++          });
++        }
+         [strongSelf updatePlayerState:kSbPlayerStatePresenting];
+       }];
+ }
+ 
+ - (void)seekTo:(NSInteger)time ticket:(int)ticket {
++  // Report the seek target until the seek completes, like
++  // SbPlayerPrivateImpl::Seek().
++  @synchronized(self) {
++    _mediaTime = time;
++    _mediaTimeUpdatedAt = starboard::CurrentMonotonicTime();
++    _isProgressing = false;
++    _seekTicket = ticket;
++    _seekPending = true;
++  }
+   dispatch_async(dispatch_get_main_queue(), ^{
+     // Return before assigning _ticket, so that the Initialized still to come
+     // carries SB_PLAYER_INITIAL_TICKET.
+@@ -657,7 +771,13 @@
+ }
+ 
+ - (NSTimeInterval)currentDate {
+-  return _player.currentItem.currentDate.timeIntervalSince1970;
++  // Same reason as |currentMediaTime|: AVPlayerItem.currentDate blocks.
++  @synchronized(self) {
++    if (!_startDate) {
++      return 0;
++    }
++    return _startDate + [self extrapolatedMediaTimeLocked] / 1000000.0;
++  }
+ }
+ 
+ - (NSInteger)duration {
+@@ -802,6 +922,11 @@
+ }
+ 
+ - (void)removePlayerNotifications {
++  if (_timeObserver) {
++    // A block already running may still finish; it only holds weak references.
++    [_player removeTimeObserver:_timeObserver];
++    _timeObserver = nil;
++  }
+   [_player removeObserver:self forKeyPath:@"status"];
+   [_player removeObserver:self forKeyPath:@"rate"];
+   [_player removeObserver:self

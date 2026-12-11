@@ -1,0 +1,102 @@
+--- a/starboard/tvos/shared/media/application_player.mm
++++ b/starboard/tvos/shared/media/application_player.mm
+@@ -16,6 +16,7 @@
+ 
+ #import <MediaPlayer/MediaPlayer.h>
+ 
++#include <algorithm>
+ #include <limits>
+ 
+ #include "starboard/common/log.h"
+@@ -218,6 +219,24 @@
+    *  @brief Indicates that the output doesn't have hdcp protection.
+    */
+   bool _insufficientExternalProtection;
++
++  /**
++   *  @brief The target of the last seek, in microseconds. Reported as the
++   *      current media time while @c _seekPending. Protected by
++   *      @synchronized(self).
++   */
++  NSInteger _seekTime;
++
++  /**
++   *  @brief The ticket of the last seek. Protected by @synchronized(self).
++   */
++  int _seekTicket;
++
++  /**
++   *  @brief Indicates that the last seek has not completed yet. Protected by
++   *      @synchronized(self).
++   */
++  bool _seekPending;
+ }
+ 
+ @synthesize totalDroppedFrames = _totalDroppedFrames;
+@@ -583,15 +602,25 @@
+ }
+ 
+ - (NSInteger)currentMediaTime {
+-  if (!_player) {
++  // Called from SbPlayerGetInfo(), which must not block. AVPlayer.currentTime
++  // can block for tens of ms after a seek or a rate change, but the item's
++  // timebase does not. The timebase keeps the old time until the seek
++  // completes, so the seek target is reported until then.
++  @synchronized(self) {
++    if (_seekPending) {
++      return _seekTime;
++    }
++  }
++  // The item owns the timebase, so hold the item while the timebase is read.
++  AVPlayerItem* item = _player.currentItem;
++  CMTimebaseRef timebase = item.timebase;
++  if (!timebase) {
+     return 0;
+   }
+-  CMTime currentTime = _player.currentTime;
+-  if (!currentTime.timescale) {
+-    return -1;
+-  }
+-  float time = (float)currentTime.value / currentTime.timescale;
+-  return time * 1000000;
++  int64_t mediaTime = CMTimeConvertScale(CMTimebaseGetTime(timebase), 1000000,
++                                         kCMTimeRoundingMethod_QuickTime)
++                          .value;
++  return std::max(mediaTime, 0ll);
+ }
+ 
+ - (NSRange)bufferRange {
+@@ -629,6 +658,7 @@
+     return;
+   }
+   [self updatePlayerState:kSbPlayerStatePrerolling];
++  const int seekTicket = _ticket;
+   __weak SBDApplicationPlayer* weakSelf = self;
+   [_player seekToTime:CMTimeMake(currentMediaTime, 1000000)
+         toleranceBefore:kCMTimeZero
+@@ -637,12 +667,25 @@
+         SBDApplicationPlayer* strongSelf = weakSelf;
+         if (!strongSelf) {
+           return;
++        }
++        @synchronized(strongSelf) {
++          // Left set if a later seek is pending.
++          if (strongSelf->_seekTicket == seekTicket) {
++            strongSelf->_seekPending = false;
++          }
+         }
+         [strongSelf updatePlayerState:kSbPlayerStatePresenting];
+       }];
+ }
+ 
+ - (void)seekTo:(NSInteger)time ticket:(int)ticket {
++  // Set before returning, so that SbPlayerGetInfo() reports the target as soon
++  // as SbPlayerSeek() returns.
++  @synchronized(self) {
++    _seekTime = time;
++    _seekTicket = ticket;
++    _seekPending = true;
++  }
+   dispatch_async(dispatch_get_main_queue(), ^{
+     // Return before assigning _ticket, so that the Initialized still to come
+     // carries SB_PLAYER_INITIAL_TICKET.

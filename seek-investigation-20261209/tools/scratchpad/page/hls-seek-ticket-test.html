@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>URL Player Seek Ticket Test</title>
+    <link rel="stylesheet" href="hls-test-common.css">
+    <style>
+        #cases button { margin: 2px; }
+        #cases button.active { background: #0a0; color: #fff; }
+        #expect { font-size: 15px; margin: 8px 0; padding: 6px; border: 1px solid #888; }
+        #summary { font-size: 20px; margin: 6px 0; }
+        #runs td, #runs th { padding: 2px 8px; border-bottom: 1px solid #555; }
+        .ok { color: #0a0; }
+        .error { color: #d00; }
+        .warn { color: #c80; }
+        /* Drawn seekbar: Cobalt never shows native media controls, even with
+           the controls attribute (HTMLMediaElement::ShouldShowControls). */
+        #seekbar { position: relative; height: 34px; margin: 10px 0 4px 0;
+                   background: #333; border: 1px solid #888; }
+        #seekbar .mark { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; }
+        #seekbar .label { position: absolute; top: 36px; font-size: 13px; white-space: nowrap;
+                          transform: translateX(-50%); }
+        #mark-now { background: #3af; width: 8px !important; margin-left: -4px !important; }
+        #mark-target { background: #0c0; }
+        #mark-start { background: #999; }
+        #seekbar-labels { position: relative; height: 22px; }
+        /* Legend and the moving label above the blue marker. TV has no hover. */
+        #legend { font-size: 15px; margin-top: 8px; }
+        #legend span { margin-right: 18px; white-space: nowrap; }
+        #legend i { display: inline-block; width: 12px; height: 12px; margin-right: 5px;
+                    vertical-align: -1px; }
+        #seekbar-top { position: relative; height: 20px; }
+        #label-now { color: #3af; font-weight: bold; }
+        #label-target { color: #0c0; }
+        #label-start { color: #bbb; }
+        #status { font-size: 22px; font-family: monospace; margin: 4px 0 8px 0; }
+        #story { font-size: 17px; margin: 6px 0; }
+        #story .run { margin: 6px 0; padding: 6px; border: 1px solid #555; }
+        #story .tl { font-family: monospace; font-size: 14px; white-space: pre; color: #ccc; }
+    </style>
+</head>
+<body>
+    <h3 style="display:inline">URL Player: back-to-back seeks</h3>
+
+    <!--
+      Checks: "tvos: Report each URL player seek with its ticket".
+
+      Without the fix, when seek B starts before seek A finishes, AVPlayer
+      ends A with finished == NO, and the platform reports Presenting for B
+      too early, while AVPlayer is still seeking to B. The page then gets
+      `seeked` (and can play) while the video is not at B yet, so currentTime
+      stays frozen for a while after `seeked`.
+
+      Each run: play from START, then seek to A and, GAP ms later, to B.
+      1. Wait for `seeked` of the last seek (SEEKED_TIMEOUT_MS).
+      2. Measure how long currentTime stays frozen after `seeked` while the
+         page can play (readyState >= HAVE_FUTURE_DATA, not paused).
+      3. Sample currentTime for SAMPLE_MS.
+
+      PASS:  frozen-while-ready <= FREEZE_LIMIT_MS, no sample far above the
+             target, and currentTime moves.
+      FAIL:  currentTime frozen too long while ready, or too high.
+      INCONCLUSIVE: the tab was hidden, the video was paused, or it was
+             waiting for data (readyState < HAVE_FUTURE_DATA) too long. These
+             say nothing about seek correctness.
+    -->
+
+    <div id="cases">
+        <button data-case="double" tabindex="1">Two seeks, 30ms apart</button>
+        <button data-case="double0" tabindex="2">Two seeks, same task</button>
+        <button data-case="triple" tabindex="3">Three seeks, 30ms apart</button>
+        <button data-case="single" tabindex="4">Control: one seek</button>
+    </div>
+
+    <div id="expect">--</div>
+
+    <video id="video" muted tabindex="-1"></video>
+
+    <!-- Blue = video.currentTime, green = last seek target, grey = start. -->
+    <div id="legend">
+        <span><i style="background:#3af"></i>Blue (wide) = what the page sees now (video.currentTime)</span>
+        <span><i style="background:#0c0"></i>Green = where the page asked to go (last seek target)</span>
+        <span><i style="background:#999"></i>Grey = where it was before the seeks (start)</span>
+    </div>
+    <div id="seekbar-top"><span class="label" id="label-now" style="top:0"></span></div>
+    <div id="seekbar" style="margin-top:0">
+        <div class="mark" id="mark-start"></div>
+        <div class="mark" id="mark-target"></div>
+        <div class="mark" id="mark-now"></div>
+    </div>
+    <div id="seekbar-labels">
+        <span class="label" style="left:0%;transform:none">0s</span>
+        <span class="label" id="label-start"></span>
+        <span class="label" id="label-target"></span>
+        <span class="label" id="label-end" style="right:0;left:auto;transform:none">--</span>
+    </div>
+    <div id="status">--</div>
+    <div id="story"></div>
+
+    <div id="controls">
+        <button id="btn-run" tabindex="5">Run 5 times</button>
+        <button id="btn-run1" tabindex="6">Run once</button>
+    </div>
+
+    <div id="summary">--</div>
+
+    <table id="runs">
+        <tr><th>#</th><th>Seeks</th><th>seeking&rarr;seeked</th><th>seeked events</th>
+            <th>Frozen while ready</th><th>Max currentTime</th><th>Moved</th>
+            <th>Result</th><th>Why</th></tr>
+    </table>
+
+    <div id="log" tabindex="-1"></div>
+
+    <script>
+    (function() {
+        // Clear HLS stream, about 596s long (same stream as hls-urlplayer-test.html).
+        // ?src=URL plays another stream, e.g. a local copy served next to
+        // this page (streams/x36xhzz/x36xhzz.m3u8).
+        var STREAM_URL = getParam('src') ||
+            'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8';
+        // Position before the seeks (?start=N).
+        var START = parseInt(getParam('start'), 10) || 500;
+        // ?watch=S: go to START once, then only play for S seconds (no test
+        // seeks). A control for whether the picture moves in a time range.
+        var WATCH_S = parseInt(getParam('watch'), 10) || 0;
+        var SEEKED_TIMEOUT_MS = 10000; // Max wait for `seeked` of the last seek.
+        var FREEZE_TIMEOUT_MS = 8000;  // Max wait for currentTime to move.
+        var FREEZE_LIMIT_MS = 800;     // Max frozen time while ready to play.
+        var SAMPLE_MS = 3000;          // How long to sample currentTime after it moves.
+        var POLL_MS = 50;
+        var TOLERANCE = 2;             // Seconds above target + elapsed still OK.
+        var HAVE_FUTURE_DATA = 3;
+
+        var CASES = {
+            double: { name: 'Two seeks, 30ms apart', targets: [300, 100], gap: 30 },
+            double0: { name: 'Two seeks, same task', targets: [300, 100], gap: 0 },
+            triple: { name: 'Three seeks, 30ms apart', targets: [400, 250, 100], gap: 30 },
+            single: { name: 'Control: one seek', targets: [100], gap: 0 }
+        };
+
+        var video = document.getElementById('video');
+        var logEl = document.getElementById('log');
+        var runsEl = document.getElementById('runs');
+
+        function log(msg, cls) {
+            var line = document.createElement('div');
+            line.textContent = '[' + (performance.now() / 1000).toFixed(3) + 's] ' + msg;
+            if (cls) line.className = cls;
+            logEl.appendChild(line);
+            logEl.scrollTop = logEl.scrollHeight;
+            // Also goes to the console / device log, prefixed so it is easy to grep.
+            console.log('[SeekTicketTest] ' + msg);
+            // Cobalt 25 does not print console.log to the device log, so also
+            // send the line to the test server, which logs each request.
+            try {
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', '/__log?m=' + encodeURIComponent('[SeekTicketTest] ' + msg));
+                xhr.send();
+            } catch (e) {}
+        }
+
+        // Cobalt 25 has no URLSearchParams, so parse the query by hand.
+        function getParam(name) {
+            var query = window.location.search.replace(/^\?/, '').split('&');
+            for (var i = 0; i < query.length; i++) {
+                var kv = query[i].split('=');
+                if (decodeURIComponent(kv[0]) === name) {
+                    return kv.length > 1 ? decodeURIComponent(kv[1]) : '';
+                }
+            }
+            return null;
+        }
+
+        var caseName = getParam('case') || 'double';
+        var testCase = CASES[caseName] || CASES.double;
+
+        Array.prototype.forEach.call(
+            document.querySelectorAll('#cases button'), function(btn) {
+                if (btn.dataset.case === caseName) btn.classList.add('active');
+                btn.onclick = function() {
+                    window.location.href = '?case=' + btn.dataset.case;
+                };
+            });
+
+        var finalTarget = testCase.targets[testCase.targets.length - 1];
+        document.getElementById('expect').textContent =
+            testCase.name + ': play from ' + START + 's, then seek to ' +
+            testCase.targets.join(' then ') + 's (' + testCase.gap + 'ms apart). ' +
+            'After `seeked`, currentTime must start moving within ' +
+            FREEZE_LIMIT_MS + 'ms while the video can play. Frozen longer = BUG. ' +
+            'Keep this tab in front: a hidden tab gives INCONCLUSIVE.';
+
+        // ?slow=1: pause before and after each run, so the seekbar can be watched.
+        var SLOW = getParam('slow') === '1';
+        var RS_NAMES = ['HAVE_NOTHING', 'HAVE_METADATA', 'HAVE_CURRENT_DATA',
+                        'HAVE_FUTURE_DATA', 'HAVE_ENOUGH_DATA'];
+
+        // Per-run timeline: events in ms since the first seek of the run.
+        var runT0 = 0;
+        var timeline = null;
+        function mark(text) {
+            if (!timeline) return;
+            var ms = Math.round(performance.now() - runT0);
+            timeline.push((ms >= 0 ? '+' : '') + ms + ' ms  ' + text);
+            log('  TL +' + ms + 'ms ' + text);
+        }
+
+        // Drawn seekbar and status line, refreshed every 50 ms.
+        var markNow = document.getElementById('mark-now');
+        var markTarget = document.getElementById('mark-target');
+        var markStart = document.getElementById('mark-start');
+        var statusEl = document.getElementById('status');
+        var shownTarget = null;
+        function pct(t) {
+            var d = video.duration;
+            if (!d || !isFinite(d)) d = 600;
+            return Math.max(0, Math.min(100, t / d * 100)) + '%';
+        }
+        function drawBar() {
+            markNow.style.left = pct(video.currentTime);
+            var labelNow = document.getElementById('label-now');
+            labelNow.style.left = pct(video.currentTime);
+            labelNow.textContent = 'now ' + video.currentTime.toFixed(1) + 's';
+            markStart.style.left = pct(START);
+            document.getElementById('label-start').style.left = pct(START);
+            document.getElementById('label-start').textContent = 'start ' + START + 's';
+            if (shownTarget !== null) {
+                markTarget.style.left = pct(shownTarget);
+                document.getElementById('label-target').style.left = pct(shownTarget);
+                document.getElementById('label-target').textContent = 'target ' + shownTarget + 's';
+            }
+            if (video.duration && isFinite(video.duration)) {
+                document.getElementById('label-end').textContent =
+                    video.duration.toFixed(0) + 's';
+            }
+            statusEl.textContent = 'currentTime ' + video.currentTime.toFixed(2) + 's' +
+                (shownTarget !== null ? ' | target ' + shownTarget + 's' : '') +
+                ' | readyState ' + video.readyState + ' (' +
+                (RS_NAMES[video.readyState] || '?') + ')' +
+                ' | seeking=' + (video.seeking ? 'YES' : 'no') +
+                ' | ' + (video.paused ? 'paused' : 'playing');
+        }
+        setInterval(drawBar, 50);
+
+        // Event log, and per-run counters.
+        var seekedCount = 0;
+        var hiddenSeen = false;
+        ['seeking', 'seeked', 'playing', 'waiting', 'pause', 'error'].forEach(function(ev) {
+            video.addEventListener(ev, function() {
+                if (ev === 'seeked') seekedCount++;
+                log(ev + ': t=' + video.currentTime.toFixed(2) +
+                    ' readyState=' + video.readyState,
+                    ev === 'error' ? 'error' : '');
+                mark('event ' + ev + '  currentTime=' + video.currentTime.toFixed(2) +
+                     's readyState=' + video.readyState + ' seeking=' + video.seeking);
+            });
+        });
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) hiddenSeen = true;
+            log('visibility: ' + (document.hidden ? 'hidden' : 'visible'), 'warn');
+        });
+
+        function wait(ms) {
+            return new Promise(function(r) { setTimeout(r, ms); });
+        }
+
+        // Resolves true if `ev` fires before the timeout, false otherwise.
+        function waitFor(ev, timeoutMs) {
+            return new Promise(function(resolve) {
+                var done = false;
+                function finish(v) {
+                    if (!done) {
+                        done = true;
+                        video.removeEventListener(ev, onEv);
+                        resolve(v);
+                    }
+                }
+                function onEv() { finish(true); }
+                video.addEventListener(ev, onEv);
+                setTimeout(function() { finish(false); }, timeoutMs);
+            });
+        }
+
+        function seekAll(targets, gap) {
+            if (gap === 0) {
+                targets.forEach(function(t) {
+                    mark('JS sets currentTime = ' + t);
+                    video.currentTime = t;
+                });
+                return Promise.resolve();
+            }
+            var p = Promise.resolve();
+            targets.forEach(function(t, i) {
+                p = p.then(function() {
+                    mark('JS sets currentTime = ' + t);
+                    video.currentTime = t;
+                    return i < targets.length - 1 ? wait(gap) : null;
+                });
+            });
+            return p;
+        }
+
+        // Cobalt 25's play() returns undefined, not a Promise.
+        function safePlay() {
+            var p = video.play();
+            if (p && p.catch) {
+                p.catch(function(e) { log('play() rejected: ' + e, 'error'); });
+            }
+        }
+
+        var results = [];
+
+        function addRow(cells, cls) {
+            var row = document.createElement('tr');
+            cells.forEach(function(v) {
+                var cell = document.createElement('td');
+                cell.textContent = v;
+                row.appendChild(cell);
+            });
+            row.className = cls;
+            runsEl.appendChild(row);
+        }
+
+        async function runOnce(index) {
+            // 1. Go to START and let it play, so the platform player is at START.
+            video.currentTime = START;
+            await waitFor('seeked', SEEKED_TIMEOUT_MS);
+            if (video.paused) {
+                safePlay();
+            }
+            await wait(SLOW ? 4000 : 1500);
+            hiddenSeen = document.hidden;
+            seekedCount = 0;
+            shownTarget = finalTarget;
+            var fromTime = video.currentTime;
+            log('Run ' + index + ': at t=' + video.currentTime.toFixed(2) +
+                ', seeking to ' + testCase.targets.join(', '), 'ok');
+            runT0 = performance.now();
+            timeline = [];
+
+            // 2. The seeks under test. Time the last one: seeking -> seeked.
+            var lastSeekingAt = 0;
+            var onSeeking = function() { lastSeekingAt = performance.now(); };
+            video.addEventListener('seeking', onSeeking);
+            var seekedPromise = new Promise(function(resolve) {
+                var timer = setTimeout(function() { resolve(false); }, SEEKED_TIMEOUT_MS);
+                var onSeeked = function() {
+                    // Only the `seeked` that comes after the last `seeking`.
+                    if (Math.abs(video.currentTime - finalTarget) < 1 ||
+                        seekedCount >= testCase.targets.length) {
+                        clearTimeout(timer);
+                        video.removeEventListener('seeked', onSeeked);
+                        resolve(true);
+                    }
+                };
+                video.addEventListener('seeked', onSeeked);
+            });
+            await seekAll(testCase.targets, testCase.gap);
+            var gotSeeked = await seekedPromise;
+            video.removeEventListener('seeking', onSeeking);
+            var seekMs = gotSeeked ? Math.round(performance.now() - lastSeekingAt) : -1;
+
+            // 3. After `seeked`: how long is currentTime frozen while the
+            //    page can play? Time spent waiting for data does not count.
+            var base = video.currentTime;
+            var t0 = performance.now();
+            var frozenReadyMs = 0;
+            var waitingMs = 0;
+            var paused = false;
+            var moved = false;
+            var prev = performance.now();
+            while (performance.now() - t0 < FREEZE_TIMEOUT_MS) {
+                await wait(POLL_MS);
+                var now = performance.now();
+                var dt = now - prev;
+                prev = now;
+                if (document.hidden) hiddenSeen = true;
+                if (video.paused) { paused = true; break; }
+                if (video.currentTime > base + 0.05) { moved = true; break; }
+                if (video.readyState >= HAVE_FUTURE_DATA) {
+                    frozenReadyMs += dt;
+                } else {
+                    waitingMs += dt;
+                }
+            }
+            frozenReadyMs = Math.round(frozenReadyMs);
+
+            // 4. Sample currentTime: never far above the target, and moving.
+            var samples = [];
+            var tooHigh = 0;
+            var s0 = performance.now();
+            var startTime = video.currentTime;
+            if (moved) {
+                mark('currentTime moved: ' + base.toFixed(2) + ' -> ' +
+                     video.currentTime.toFixed(2) + 's');
+            }
+            var sampleN = 0;
+            while (moved && performance.now() - s0 < SAMPLE_MS) {
+                var elapsed = (performance.now() - t0) / 1000;
+                var s = video.currentTime;
+                samples.push(s);
+                if (s > finalTarget + elapsed + TOLERANCE) tooHigh++;
+                // Every 500 ms, record the sample in the timeline.
+                if (sampleN++ % 5 === 0) {
+                    mark('sample currentTime=' + s.toFixed(2) + 's' +
+                         (s > finalTarget + elapsed + TOLERANCE ?
+                             '  <-- far above target ' + finalTarget + 's' : ''));
+                }
+                await wait(100);
+                if (document.hidden) hiddenSeen = true;
+            }
+            var maxSeen = samples.length ? Math.max.apply(null, samples) : video.currentTime;
+            var last = video.currentTime;
+            var keptMoving = moved && last - startTime >= 1;
+            mark('end of sampling, currentTime=' + last.toFixed(2) + 's');
+            var runTimeline = timeline;
+            timeline = null;
+
+            // 5. Verdict.
+            var result, why;
+            if (hiddenSeen) {
+                result = 'INCONCLUSIVE'; why = 'tab was hidden';
+            } else if (paused) {
+                result = 'INCONCLUSIVE'; why = 'video paused';
+            } else if (!gotSeeked) {
+                result = 'INCONCLUSIVE'; why = 'no seeked in ' + SEEKED_TIMEOUT_MS + 'ms';
+            } else if (frozenReadyMs > FREEZE_LIMIT_MS) {
+                result = 'FAIL'; why = 'frozen ' + frozenReadyMs + 'ms after seeked while ready';
+            } else if (!moved) {
+                result = 'INCONCLUSIVE'; why = 'waiting for data ' + Math.round(waitingMs) + 'ms';
+            } else if (tooHigh > 0) {
+                result = 'FAIL'; why = tooHigh + ' samples too high';
+            } else if (!keptMoving) {
+                result = 'INCONCLUSIVE'; why = 'stopped moving (stall?)';
+            } else {
+                result = 'PASS'; why = '';
+            }
+
+            addRow([index, testCase.targets.join(' > '),
+                    seekMs >= 0 ? seekMs + 'ms' : 'none',
+                    seekedCount, frozenReadyMs + 'ms', maxSeen.toFixed(2),
+                    moved ? 'yes (' + last.toFixed(2) + ')' : 'NO (' + last.toFixed(2) + ')',
+                    result, why],
+                   result === 'PASS' ? 'ok' : (result === 'FAIL' ? 'error' : 'warn'));
+            log('Run ' + index + ': ' + result + (why ? ' (' + why + ')' : '') +
+                ' seekMs=' + seekMs + ' seekedEvents=' + seekedCount +
+                ' frozenReadyMs=' + frozenReadyMs +
+                ' waitingMs=' + Math.round(waitingMs) +
+                ' max=' + maxSeen.toFixed(2) + ' last=' + last.toFixed(2),
+                result === 'PASS' ? 'ok' : (result === 'FAIL' ? 'error' : 'warn'));
+            results.push(result);
+
+            // Plain-English story for this run, plus its timeline.
+            var story;
+            if (result === 'PASS') {
+                story = 'Asked for ' + finalTarget + 's. `seeked` came after ' + seekMs +
+                    ' ms and the video then played from ' + finalTarget + 's. OK.';
+            } else if (why.indexOf('too high') >= 0) {
+                story = 'Asked for ' + finalTarget + 's. `seeked` came after only ' + seekMs +
+                    ' ms, but the video then reported ' + maxSeen.toFixed(1) +
+                    's (it was at ' + fromTime.toFixed(1) + 's before the seeks). ' +
+                    '`seeked` fired before the seek to ' + finalTarget + 's had finished.';
+            } else if (why.indexOf('frozen') >= 0) {
+                story = 'Asked for ' + finalTarget + 's. After `seeked` (at ' + seekMs +
+                    ' ms) the time stayed at ' + base.toFixed(1) + 's for ' + frozenReadyMs +
+                    ' ms while the video said it could play.';
+            } else {
+                story = 'Could not judge: ' + why + '.';
+            }
+            var box = document.createElement('div');
+            box.className = 'run ' + (result === 'PASS' ? 'ok' : (result === 'FAIL' ? 'error' : 'warn'));
+            var head = document.createElement('div');
+            head.textContent = 'Run ' + index + ': ' + result + ' - ' + story;
+            var tl = document.createElement('div');
+            tl.className = 'tl';
+            tl.textContent = runTimeline.join('\n');
+            box.appendChild(head);
+            box.appendChild(tl);
+            var storyEl = document.getElementById('story');
+            storyEl.insertBefore(box, storyEl.firstChild);
+            log('Run ' + index + ' story: ' + story);
+            if (SLOW) await wait(3000);
+        }
+
+        var running = false;
+        async function run(count) {
+            if (running) return;
+            running = true;
+            for (var i = 0; i < count; i++) {
+                await runOnce(results.length + 1);
+            }
+            var pass = results.filter(function(r) { return r === 'PASS'; }).length;
+            var fail = results.filter(function(r) { return r === 'FAIL'; }).length;
+            var inc = results.length - pass - fail;
+            var text = 'PASS ' + pass + ' / FAIL ' + fail + ' / INCONCLUSIVE ' + inc;
+            var summary = document.getElementById('summary');
+            summary.textContent = text;
+            summary.className = fail ? 'error' : (inc ? 'warn' : 'ok');
+            log('Summary: ' + text, fail ? 'error' : (inc ? 'warn' : 'ok'));
+            running = false;
+        }
+
+        document.getElementById('btn-run').onclick = function() { run(5); };
+        document.getElementById('btn-run1').onclick = function() { run(1); };
+
+        // Muted so autoplay is never blocked; this test is about time only.
+        video.muted = true;
+        log('Setting video.src to: ' + STREAM_URL, 'ok');
+        video.src = STREAM_URL;
+        safePlay();
+
+        // Start the runs once playback has started (?runs=N, default 5).
+        // ?auto=0 turns this off.
+        var AUTO_RUNS = parseInt(getParam('runs'), 10) || 5;
+        if (WATCH_S > 0) {
+            var onWatchPlaying = function() {
+                video.removeEventListener('playing', onWatchPlaying);
+                setTimeout(async function() {
+                    video.currentTime = START;
+                    await waitFor('seeked', SEEKED_TIMEOUT_MS);
+                    if (video.paused) safePlay();
+                    log('Watch: at t=' + video.currentTime.toFixed(2) +
+                        ', playing ' + WATCH_S + 's with no seeks', 'ok');
+                    var end = performance.now() + WATCH_S * 1000;
+                    while (performance.now() < end) {
+                        log('  watch currentTime=' + video.currentTime.toFixed(2) + 's');
+                        await wait(500);
+                    }
+                    log('Watch done at t=' + video.currentTime.toFixed(2), 'ok');
+                }, 1000);
+            };
+            video.addEventListener('playing', onWatchPlaying);
+        } else if (getParam('auto') !== '0') {
+            var onFirstPlaying = function() {
+                video.removeEventListener('playing', onFirstPlaying);
+                setTimeout(function() { run(AUTO_RUNS); }, 1000);
+            };
+            video.addEventListener('playing', onFirstPlaying);
+        }
+
+        document.getElementById('btn-run').focus();
+    })();
+    </script>
+</body>
+</html>

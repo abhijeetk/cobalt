@@ -1,0 +1,28 @@
+--- a/starboard/tvos/shared/media/application_player.mm
++++ b/starboard/tvos/shared/media/application_player.mm
+@@ -655,6 +655,12 @@
+       _player.currentItem.status != AVPlayerItemStatusReadyToPlay) {
+     SB_LOG(ERROR) << "[UrlPlayer] Seek to " << currentMediaTime
+                   << " ignored: the player is not ready to play.";
++    @synchronized(self) {
++      // Left set if a later seek is pending.
++      if (_seekTicket == _ticket) {
++        _seekPending = false;
++      }
++    }
+     return;
+   }
+   [self updatePlayerState:kSbPlayerStatePrerolling];
+@@ -692,6 +698,12 @@
+     if (!self->_initializedReported) {
+       SB_LOG(WARNING) << "[UrlPlayer] Seek to " << time
+                       << " ignored: the player is not initialized yet.";
++      @synchronized(self) {
++        // Left set if a later seek is pending.
++        if (self->_seekTicket == ticket) {
++          self->_seekPending = false;
++        }
++      }
+       return;
+     }
+     self->_ticket = ticket;

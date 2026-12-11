@@ -1,0 +1,1863 @@
+filter=SbUrlPlayer*:SbPlayerUrlTest*:SbPlayer*Seek*:SbPlayerGetMediaTimeTest.* args=
+[0;33mNote: Google Test filter = SbUrlPlayer*:SbPlayerUrlTest*:SbPlayer*Seek*:SbPlayerGetMediaTimeTest.*
+[m[0;32m[==========] [mRunning 851 tests from 5 test suites.
+[0;32m[----------] [mGlobal test environment set-up.
+[tvos_audio_out/23859:1210/140221.976546(UTC):INFO:thread.cc(141)] Thread started: name=tvos_audio_out, priority=5
+[0;32m[----------] [m3 tests from SbPlayerUrlTest
+[0;32m[ RUN      ] [mSbPlayerUrlTest.SunnyDay
+[0;32m[       OK ] [mSbPlayerUrlTest.SunnyDay (16 ms)
+[0;32m[ RUN      ] [mSbPlayerUrlTest.NullCallbacks
+[0;32m[       OK ] [mSbPlayerUrlTest.NullCallbacks (0 ms)
+[0;32m[ RUN      ] [mSbPlayerUrlTest.MultiPlayer
+[0;32m[       OK ] [mSbPlayerUrlTest.MultiPlayer (0 ms)
+[0;32m[----------] [m3 tests from SbPlayerUrlTest (16 ms total)
+
+[0;32m[----------] [m8 tests from SbUrlPlayerPrepareTest
+[0;32m[ RUN      ] [mSbUrlPlayerPrepareTest.MetadataIsValidAtInitialized
+[/259:1210/140221.995205(UTC):INFO:application_player.mm(1084)] [ABHIJEET][SEEK] destroy mono_us=618495725440 main=1 tid=259
+[/259:1210/140221.995261(UTC):INFO:application_player.mm(1202)] [ABHIJEET][SEEK] shutdownPlayer replacing item with nil mono_us=618495725474 main=1 tid=259
+[/259:1210/140221.995279(UTC):INFO:application_player.mm(1205)] [ABHIJEET][SEEK] shutdownPlayer item replaced mono_us=618495725488 main=1 tid=259
+[/259:1210/140222.049396(UTC):INFO:application_player.mm(429)] [ABHIJEET][SEEK] PROBE actionAtItemEnd=1 probes=none mono_us=618495779615 main=1 tid=259
+[/259:1210/140222.281750(UTC):INFO:application_player.mm(618)] [UrlPlayer] AVPlayer and its item are ready to play.
+[/259:1210/140222.281794(UTC):INFO:application_player.mm(1106)] [ABHIJEET][SEEK] updatePlayerState state=0 ticket=0 avplayer_t=-1 mono_us=618496012011 main=1 tid=259
+[/259:1210/140222.281823(UTC):INFO:url_player_create_test.cc(331)] URL player state 0 ticket 0
+[0;32m[       OK ] [mSbUrlPlayerPrepareTest.MetadataIsValidAtInitialized (1289 ms)
+[0;32m[ RUN      ] [mSbUrlPlayerPrepareTest.PrepareFailureIsReportedWithoutInitialized
+[/259:1210/140223.283915(UTC):INFO:application_player.mm(1084)] [ABHIJEET][SEEK] destroy mono_us=618497014142 main=1 tid=259
+[/259:1210/140223.284062(UTC):INFO:application_player.mm(1202)] [ABHIJEET][SEEK] shutdownPlayer replacing item with nil mono_us=618497014278 main=1 tid=259
+[/259:1210/140223.284639(UTC):INFO:application_player.mm(1205)] [ABHIJEET][SEEK] shutdownPlayer item replaced mono_us=618497014851 main=1 tid=259
+[/259:1210/140223.284959(UTC):ERROR:application_player.mm(375)] [UrlPlayer] Failed to load the asset tracks: Error Domain=AVFoundationErrorDomain Code=-11800 "The operation could not be completed" UserInfo={NSUnderlyingError=0x12800a6dce0 {Error Domain=NSOSStatusErrorDomain Code=-17913 "(null)"}, NSLocalizedFailureReason=An unknown error occurred (-17913), AVErrorFailedDependenciesKey=(
+    "assetProperty_Tracks"
+), NSURL=file:///Users/abhijeet/Library/Developer/CoreSimulator/Devices/011B3A91-D628-43E8-969E-671832900A4B/data/Containers/Bundle/Application/15D3A991-4270-42CB-9E20-74E7BF81CE8C/nplb.app/content/test/starboard/nplb/url_player/does-not-exist.mp4, NSLocalizedDescription=The operation could not be completed}
+[/259:1210/140223.285026(UTC):INFO:url_player_create_test.cc(344)] URL player error 3: AV key value is not loaded.
+[0;32m[       OK ] [mSbUrlPlayerPrepareTest.PrepareFailureIsReportedWithoutInitialized (2 ms)
+[0;32m[ RUN      ] [mSbUrlPlayerPrepareTest.SeekAfterInitializedReachesPresenting
+[/259:1210/140223.286335(UTC):INFO:application_player.mm(1084)] [ABHIJEET][SEEK] destroy mono_us=618497016554 main=1 tid=259
+[/259:1210/140223.286373(UTC):INFO:application_player.mm(1202)] [ABHIJEET][SEEK] shutdownPlayer replacing item with nil mono_us=618497016582 main=1 tid=259
+[/259:1210/140223.286394(UTC):INFO:application_player.mm(1205)] [ABHIJEET][SEEK] shutdownPlayer item replaced mono_us=618497016614 main=1 tid=259
+[/259:1210/140223.288909(UTC):INFO:application_player.mm(429)] [ABHIJEET][SEEK] PROBE actionAtItemEnd=1 probes=none mono_us=618497019129 main=1 tid=259
+[/259:1210/140223.302569(UTC):INFO:application_player.mm(618)] [UrlPlayer] AVPlayer and its item are ready to play.
+[/259:1210/140223.302601(UTC):INFO:application_player.mm(1106)] [ABHIJEET][SEEK] updatePlayerState state=0 ticket=0 avplayer_t=-1 mono_us=618497032811 main=1 tid=259
+[/259:1210/140223.302626(UTC):INFO:url_player_create_test.cc(331)] URL player state 0 ticket 0
+[/259:1210/140223.302656(UTC):INFO:application_player.mm(1030)] [ABHIJEET][SEEK] seekTo (caller) target_us=0 ticket=1 mono_us=618497032861 main=1 tid=259
+[/259:1210/140223.302680(UTC):INFO:application_player.mm(1033)] [ABHIJEET][SEEK] seekTo (main queue) target_us=0 ticket 0 -> 1 initialized=1 mono_us=618497032897 main=1 tid=259
+[/259:1210/140223.302709(UTC):INFO:application_player.mm(837)] [ABHIJEET][SEEK] setCurrentMediaTime target_us=0 ticket=1 avplayer_t=-1 mono_us=618497032911 main=1 tid=259
+[/259:1210/140223.302722(UTC):INFO:application_player.mm(1106)] [ABHIJEET][SEEK] updatePlayerState state=1 ticket=1 avplayer_t=-1 mono_us=618497032924 main=1 tid=259
+[/259:1210/140223.302736(UTC):INFO:url_player_create_test.cc(331)] URL player state 1 ticket 1
+[/259:1210/140223.302757(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] seekToTime returned target_us=0 took_us=19 mono_us=618497032959 main=1 tid=259
+[/259:1210/140223.314061(UTC):INFO:application_player.mm(855)] [ABHIJEET][SEEK] seekToTime completion finished=1 target_us=0 start_ticket=1 cur_ticket=1 avplayer_t=-1 since_issue_us=11347 mono_us=618497044288 main=1 tid=259
+[/259:1210/140223.314105(UTC):INFO:application_player.mm(1106)] [ABHIJEET][SEEK] updatePlayerState state=2 ticket=1 avplayer_t=-1 mono_us=618497044318 main=1 tid=259
+[/259:1210/140223.314131(UTC):INFO:url_player_create_test.cc(331)] URL player state 2 ticket 1
+[0;32m[       OK ] [mSbUrlPlayerPrepareTest.SeekAfterInitializedReachesPresenting (28 ms)
+[0;32m[ RUN      ] [mSbUrlPlayerPrepareTest.SeekBeforeInitializedIsIgnored
+[/259:1210/140223.314912(UTC):INFO:application_player.mm(1030)] [ABHIJEET][SEEK] seekTo (caller) target_us=0 ticket=1 mono_us=618497045134 main=1 tid=259
+[/259:1210/140223.314984(UTC):INFO:application_player.mm(1084)] [ABHIJEET][SEEK] destroy mono_us=618497045204 main=1 tid=259
+[/259:1210/140223.315135(UTC):INFO:application_player.mm(1202)] [ABHIJEET][SEEK] shutdownPlayer replacing item with nil mono_us=618497045353 main=1 tid=259
+[/259:1210/140223.315640(UTC):INFO:application_player.mm(1205)] [ABHIJEET][SEEK] shutdownPlayer item replaced mono_us=618497045857 main=1 tid=259
+[/259:1210/140223.315705(UTC):INFO:application_player.mm(1033)] [ABHIJEET][SEEK] seekTo (main queue) target_us=0 ticket 0 -> 1 initialized=0 mono_us=618497045918 main=1 tid=259
+[/259:1210/140223.315733(UTC):WARNING:application_player.mm(1040)] [UrlPlayer] Seek to 0 ignored: the player is not initialized yet.
+[/259:1210/140223.316747(UTC):INFO:application_player.mm(429)] [ABHIJEET][SEEK] PROBE actionAtItemEnd=1 probes=none mono_us=618497046964 main=1 tid=259
+[/259:1210/140223.331830(UTC):INFO:application_player.mm(618)] [UrlPlayer] AVPlayer and its item are ready to play.
+[/259:1210/140223.331886(UTC):INFO:application_player.mm(1106)] [ABHIJEET][SEEK] updatePlayerState state=0 ticket=0 avplayer_t=-1 mono_us=618497062097 main=1 tid=259
+[/259:1210/140223.331912(UTC):INFO:url_player_create_test.cc(331)] URL player state 0 ticket 0
+[/259:1210/140224.332995(UTC):INFO:application_player.mm(1030)] [ABHIJEET][SEEK] seekTo (caller) target_us=0 ticket=2 mono_us=618498063225 main=1 tid=259
+[/259:1210/140224.333068(UTC):INFO:application_player.mm(1033)] [ABHIJEET][SEEK] seekTo (main queue) target_us=0 ticket 0 -> 2 initialized=1 mono_us=618498063278 main=1 tid=259
+[/259:1210/140224.333100(UTC):INFO:application_player.mm(837)] [ABHIJEET][SEEK] setCurrentMediaTime target_us=0 ticket=2 avplayer_t=-1 mono_us=618498063314 main=1 tid=259
+[/259:1210/140224.333134(UTC):INFO:application_player.mm(1106)] [ABHIJEET][SEEK] updatePlayerState state=1 ticket=2 avplayer_t=-1 mono_us=618498063343 main=1 tid=259
+[/259:1210/140224.333161(UTC):INFO:url_player_create_test.cc(331)] URL player state 1 ticket 2
+[/259:1210/140224.333201(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] seekToTime returned target_us=0 took_us=41 mono_us=618498063410 main=1 tid=259
+[/259:1210/140224.340056(UTC):INFO:application_player.mm(855)] [ABHIJEET][SEEK] seekToTime completion finished=1 target_us=0 start_ticket=2 cur_ticket=2 avplayer_t=-1 since_issue_us=6895 mono_us=618498070264 main=1 tid=259
+[/259:1210/140224.340086(UTC):INFO:application_player.mm(1106)] [ABHIJEET][SEEK] updatePlayerState state=2 ticket=2 avplayer_t=-1 mono_us=618498070294 main=1 tid=259
+[/259:1210/140224.340112(UTC):INFO:url_player_create_test.cc(331)] URL player state 2 ticket 2
+[0;32m[       OK ] [mSbUrlPlayerPrepareTest.SeekBeforeInitializedIsIgnored (1025 ms)
+[0;32m[ RUN      ] [mSbUrlPlayerPrepareTest.BackToBackSeeksReportPresentingOnce
+[/259:1210/140224.340826(UTC):INFO:application_player.mm(1084)] [ABHIJEET][SEEK] destroy mono_us=618498071031 main=1 tid=259
+[/259:1210/140224.340935(UTC):INFO:application_player.mm(1202)] [ABHIJEET][SEEK] shutdownPlayer replacing item with nil mono_us=618498071144 main=1 tid=259
+[/259:1210/140224.341496(UTC):INFO:application_player.mm(1205)] [ABHIJEET][SEEK] shutdownPlayer item replaced mono_us=618498071704 main=1 tid=259
+[/259:1210/140224.342428(UTC):INFO:application_player.mm(429)] [ABHIJEET][SEEK] PROBE actionAtItemEnd=1 probes=none mono_us=618498072636 main=1 tid=259
+[/259:1210/140224.358024(UTC):INFO:application_player.mm(618)] [UrlPlayer] AVPlayer and its item are ready to play.
+[/259:1210/140224.358058(UTC):INFO:application_player.mm(1106)] [ABHIJEET][SEEK] updatePlayerState state=0 ticket=0 avplayer_t=-1 mono_us=618498088270 main=1 tid=259
+[/259:1210/140224.358090(UTC):INFO:url_player_create_test.cc(331)] URL player state 0 ticket 0
+[/259:1210/140224.358146(UTC):INFO:application_player.mm(1030)] [ABHIJEET][SEEK] seekTo (caller) target_us=0 ticket=1 mono_us=618498088349 main=1 tid=259
+[/259:1210/140224.358179(UTC):INFO:application_player.mm(1033)] [ABHIJEET][SEEK] seekTo (main queue) target_us=0 ticket 0 -> 1 initialized=1 mono_us=618498088386 main=1 tid=259
+[/259:1210/140224.358209(UTC):INFO:application_player.mm(837)] [ABHIJEET][SEEK] setCurrentMediaTime target_us=0 ticket=1 avplayer_t=-1 mono_us=618498088418 main=1 tid=259
+[/259:1210/140224.358235(UTC):INFO:application_player.mm(1106)] [ABHIJEET][SEEK] updatePlayerState state=1 ticket=1 avplayer_t=-1 mono_us=618498088436 main=1 tid=259
+[/259:1210/140224.358254(UTC):INFO:url_player_create_test.cc(331)] URL player state 1 ticket 1
+[/259:1210/140224.358283(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] seekToTime returned target_us=0 took_us=29 mono_us=618498088486 main=1 tid=259
+[/259:1210/140224.369626(UTC):INFO:application_player.mm(855)] [ABHIJEET][SEEK] seekToTime completion finished=1 target_us=0 start_ticket=1 cur_ticket=1 avplayer_t=-1 since_issue_us=11378 mono_us=618498099836 main=1 tid=259
+[/259:1210/140224.369657(UTC):INFO:application_player.mm(1106)] [ABHIJEET][SEEK] updatePlayerState state=2 ticket=1 avplayer_t=-1 mono_us=618498099863 main=1 tid=259
+[/259:1210/140224.369681(UTC):INFO:url_player_create_test.cc(331)] URL player state 2 ticket 1
+[/259:1210/140224.369714(UTC):INFO:application_player.mm(1030)] [ABHIJEET][SEEK] seekTo (caller) target_us=2500000 ticket=2 mono_us=618498099917 main=1 tid=259
+[/259:1210/140224.369737(UTC):INFO:application_player.mm(1030)] [ABHIJEET][SEEK] seekTo (caller) target_us=1250000 ticket=3 mono_us=618498099941 main=1 tid=259
+[/259:1210/140224.369767(UTC):INFO:application_player.mm(1033)] [ABHIJEET][SEEK] seekTo (main queue) target_us=2500000 ticket 1 -> 2 initialized=1 mono_us=618498099977 main=1 tid=259
+[/259:1210/140224.369796(UTC):INFO:application_player.mm(837)] [ABHIJEET][SEEK] setCurrentMediaTime target_us=2500000 ticket=2 avplayer_t=-1 mono_us=618498100017 main=1 tid=259
+[/259:1210/140224.369840(UTC):INFO:application_player.mm(1106)] [ABHIJEET][SEEK] updatePlayerState state=1 ticket=2 avplayer_t=-1 mono_us=618498100042 main=1 tid=259
+[/259:1210/140224.369862(UTC):INFO:url_player_create_test.cc(331)] URL player state 1 ticket 2
+[/259:1210/140224.369890(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] seekToTime returned target_us=2500000 took_us=35 mono_us=618498100101 main=1 tid=259
+[/259:1210/140224.369924(UTC):INFO:application_player.mm(1033)] [ABHIJEET][SEEK] seekTo (main queue) target_us=1250000 ticket 2 -> 3 initialized=1 mono_us=618498100125 main=1 tid=259
+[/259:1210/140224.369944(UTC):INFO:application_player.mm(837)] [ABHIJEET][SEEK] setCurrentMediaTime target_us=1250000 ticket=3 avplayer_t=-1 mono_us=618498100148 main=1 tid=259
+[/259:1210/140224.369965(UTC):INFO:application_player.mm(1106)] [ABHIJEET][SEEK] updatePlayerState state=1 ticket=3 avplayer_t=-1 mono_us=618498100164 main=1 tid=259
+[/259:1210/140224.369982(UTC):INFO:url_player_create_test.cc(331)] URL player state 1 ticket 3
+[/259:1210/140224.370008(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] seekToTime returned target_us=1250000 took_us=33 mono_us=618498100218 main=1 tid=259
+[/259:1210/140224.370062(UTC):INFO:application_player.mm(855)] [ABHIJEET][SEEK] seekToTime completion finished=0 target_us=2500000 start_ticket=2 cur_ticket=3 avplayer_t=-1 since_issue_us=211 mono_us=618498100277 main=1 tid=259
+[/259:1210/140224.411754(UTC):INFO:application_player.mm(855)] [ABHIJEET][SEEK] seekToTime completion finished=1 target_us=1250000 start_ticket=3 cur_ticket=3 avplayer_t=-1 since_issue_us=41787 mono_us=618498141972 main=1 tid=259
+[/259:1210/140224.411800(UTC):INFO:application_player.mm(1106)] [ABHIJEET][SEEK] updatePlayerState state=2 ticket=3 avplayer_t=-1 mono_us=618498142007 main=1 tid=259
+[/259:1210/140224.411830(UTC):INFO:url_player_create_test.cc(331)] URL player state 2 ticket 3
+[0;32m[       OK ] [mSbUrlPlayerPrepareTest.BackToBackSeeksReportPresentingOnce (1072 ms)
+[0;32m[ RUN      ] [mSbUrlPlayerPrepareTest.GetInfoReportsSeekTargetOnceSeekIsIssued
+[/259:1210/140225.413698(UTC):INFO:application_player.mm(1084)] [ABHIJEET][SEEK] destroy mono_us=618499143931 main=1 tid=259
+[/259:1210/140225.413859(UTC):INFO:application_player.mm(1202)] [ABHIJEET][SEEK] shutdownPlayer replacing item with nil mono_us=618499144076 main=1 tid=259
+[/259:1210/140225.414528(UTC):INFO:application_player.mm(1205)] [ABHIJEET][SEEK] shutdownPlayer item replaced mono_us=618499144732 main=1 tid=259
+[/259:1210/140225.415485(UTC):INFO:application_player.mm(429)] [ABHIJEET][SEEK] PROBE actionAtItemEnd=1 probes=none mono_us=618499145692 main=1 tid=259
+[/259:1210/140225.431188(UTC):INFO:application_player.mm(618)] [UrlPlayer] AVPlayer and its item are ready to play.
+[/259:1210/140225.431223(UTC):INFO:application_player.mm(1106)] [ABHIJEET][SEEK] updatePlayerState state=0 ticket=0 avplayer_t=-1 mono_us=618499161428 main=1 tid=259
+[/259:1210/140225.431253(UTC):INFO:url_player_create_test.cc(331)] URL player state 0 ticket 0
+[/259:1210/140225.431311(UTC):INFO:application_player.mm(1030)] [ABHIJEET][SEEK] seekTo (caller) target_us=1250000 ticket=1 mono_us=618499161518 main=1 tid=259
+[/259:1210/140225.431361(UTC):INFO:application_player.mm(1033)] [ABHIJEET][SEEK] seekTo (main queue) target_us=1250000 ticket 0 -> 1 initialized=1 mono_us=618499161558 main=1 tid=259
+[/259:1210/140225.431382(UTC):INFO:application_player.mm(837)] [ABHIJEET][SEEK] setCurrentMediaTime target_us=1250000 ticket=1 avplayer_t=-1 mono_us=618499161577 main=1 tid=259
+[/259:1210/140225.431401(UTC):INFO:application_player.mm(1106)] [ABHIJEET][SEEK] updatePlayerState state=1 ticket=1 avplayer_t=-1 mono_us=618499161596 main=1 tid=259
+[/259:1210/140225.431419(UTC):INFO:url_player_create_test.cc(331)] URL player state 1 ticket 1
+[/259:1210/140225.431446(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] seekToTime returned target_us=1250000 took_us=29 mono_us=618499161648 main=1 tid=259
+[/259:1210/140225.477199(UTC):INFO:application_player.mm(855)] [ABHIJEET][SEEK] seekToTime completion finished=1 target_us=1250000 start_ticket=1 cur_ticket=1 avplayer_t=-1 since_issue_us=45786 mono_us=618499207405 main=1 tid=259
+[/259:1210/140225.477244(UTC):INFO:application_player.mm(1106)] [ABHIJEET][SEEK] updatePlayerState state=2 ticket=1 avplayer_t=-1 mono_us=618499207448 main=1 tid=259
+[/259:1210/140225.477275(UTC):INFO:url_player_create_test.cc(331)] URL player state 2 ticket 1
+[0;32m[       OK ] [mSbUrlPlayerPrepareTest.GetInfoReportsSeekTargetOnceSeekIsIssued (64 ms)
+[0;32m[ RUN      ] [mSbUrlPlayerPrepareTest.GetInfoIgnoresSeekBeforeInitialized
+[/259:1210/140225.477911(UTC):INFO:application_player.mm(1030)] [ABHIJEET][SEEK] seekTo (caller) target_us=1250000 ticket=1 mono_us=618499208111 main=1 tid=259
+[/259:1210/140225.477957(UTC):INFO:application_player.mm(1084)] [ABHIJEET][SEEK] destroy mono_us=618499208175 main=1 tid=259
+[/259:1210/140225.478160(UTC):INFO:application_player.mm(1202)] [ABHIJEET][SEEK] shutdownPlayer replacing item with nil mono_us=618499208361 main=1 tid=259
+[/259:1210/140225.478767(UTC):INFO:application_player.mm(1205)] [ABHIJEET][SEEK] shutdownPlayer item replaced mono_us=618499208970 main=1 tid=259
+[/259:1210/140225.478822(UTC):INFO:application_player.mm(1033)] [ABHIJEET][SEEK] seekTo (main queue) target_us=1250000 ticket 0 -> 1 initialized=0 mono_us=618499209025 main=1 tid=259
+[/259:1210/140225.478856(UTC):WARNING:application_player.mm(1040)] [UrlPlayer] Seek to 1250000 ignored: the player is not initialized yet.
+[/259:1210/140225.479802(UTC):INFO:application_player.mm(429)] [ABHIJEET][SEEK] PROBE actionAtItemEnd=1 probes=none mono_us=618499210007 main=1 tid=259
+[/259:1210/140225.495279(UTC):INFO:application_player.mm(618)] [UrlPlayer] AVPlayer and its item are ready to play.
+[/259:1210/140225.495313(UTC):INFO:application_player.mm(1106)] [ABHIJEET][SEEK] updatePlayerState state=0 ticket=0 avplayer_t=-1 mono_us=618499225518 main=1 tid=259
+[/259:1210/140225.495344(UTC):INFO:url_player_create_test.cc(331)] URL player state 0 ticket 0
+[0;32m[       OK ] [mSbUrlPlayerPrepareTest.GetInfoIgnoresSeekBeforeInitialized (18 ms)
+[0;32m[ RUN      ] [mSbUrlPlayerPrepareTest.GetInfoDoesNotBlockOnRateChangeOrSeek
+[/259:1210/140225.496308(UTC):INFO:application_player.mm(1084)] [ABHIJEET][SEEK] destroy mono_us=618499226518 main=1 tid=259
+[/259:1210/140225.496465(UTC):INFO:application_player.mm(1202)] [ABHIJEET][SEEK] shutdownPlayer replacing item with nil mono_us=618499226677 main=1 tid=259
+[/259:1210/140225.496955(UTC):INFO:application_player.mm(1205)] [ABHIJEET][SEEK] shutdownPlayer item replaced mono_us=618499227157 main=1 tid=259
+[/259:1210/140225.498099(UTC):INFO:application_player.mm(429)] [ABHIJEET][SEEK] PROBE actionAtItemEnd=1 probes=none mono_us=618499228295 main=1 tid=259
+[/259:1210/140225.512715(UTC):INFO:application_player.mm(618)] [UrlPlayer] AVPlayer and its item are ready to play.
+[/259:1210/140225.512748(UTC):INFO:application_player.mm(1106)] [ABHIJEET][SEEK] updatePlayerState state=0 ticket=0 avplayer_t=-1 mono_us=618499242949 main=1 tid=259
+[/259:1210/140225.512776(UTC):INFO:url_player_create_test.cc(331)] URL player state 0 ticket 0
+[/259:1210/140225.512830(UTC):INFO:application_player.mm(736)] [ABHIJEET][SEEK] setPlaybackRate 1 avplayer_rate=0 avplayer_t=-1 mono_us=618499243034 main=1 tid=259
+[/259:1210/140225.816027(UTC):INFO:application_player.mm(1030)] [ABHIJEET][SEEK] seekTo (caller) target_us=1250000 ticket=1 mono_us=618499546263 main=1 tid=259
+[/259:1210/140225.816139(UTC):INFO:application_player.mm(1033)] [ABHIJEET][SEEK] seekTo (main queue) target_us=1250000 ticket 0 -> 1 initialized=1 mono_us=618499546344 main=1 tid=259
+[/259:1210/140225.816176(UTC):INFO:application_player.mm(837)] [ABHIJEET][SEEK] setCurrentMediaTime target_us=1250000 ticket=1 avplayer_t=-1 mono_us=618499546389 main=1 tid=259
+[/259:1210/140225.816216(UTC):INFO:application_player.mm(1106)] [ABHIJEET][SEEK] updatePlayerState state=1 ticket=1 avplayer_t=-1 mono_us=618499546413 main=1 tid=259
+[/259:1210/140225.816239(UTC):INFO:url_player_create_test.cc(331)] URL player state 1 ticket 1
+[/259:1210/140225.816296(UTC):INFO:application_player.mm(882)] [ABHIJEET][SEEK] seekToTime returned target_us=1250000 took_us=56 mono_us=618499546496 main=1 tid=259
+[/259:1210/140225.909177(UTC):INFO:application_player.mm(855)] [ABHIJEET][SEEK] seekToTime completion finished=1 target_us=1250000 start_ticket=1 cur_ticket=1 avplayer_t=-1 since_issue_us=92953 mono_us=618499639394 main=1 tid=259
+[/259:1210/140225.909232(UTC):INFO:application_player.mm(1106)] [ABHIJEET][SEEK] updatePlayerState state=2 ticket=1 avplayer_t=-1 mono_us=618499639438 main=1 tid=259
+[/259:1210/140225.909267(UTC):INFO:url_player_create_test.cc(331)] URL player state 2 ticket 1
+[/259:1210/140226.119583(UTC):INFO:application_player.mm(736)] [ABHIJEET][SEEK] setPlaybackRate 0 avplayer_rate=1 avplayer_t=-1 mono_us=618499849808 main=1 tid=259
+[0;32m[       OK ] [mSbUrlPlayerPrepareTest.GetInfoDoesNotBlockOnRateChangeOrSeek (927 ms)
+[0;32m[----------] [m8 tests from SbUrlPlayerPrepareTest (4429 ms total)
+
+[0;32m[----------] [m280 tests from SbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_null_output_decode_to_texture_key_system_null
+[dt_context/34331:1210/140229.074635(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:247: Skipped
+Unsupported output mode.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_null_output_decode_to_texture_key_system_null (2662 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_null_output_decode_to_texture_key_system_null
+[dt_context/34339:1210/140229.087415(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:247: Skipped
+Unsupported output mode.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_null_output_decode_to_texture_key_system_null (8 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_null_output_decode_to_texture_key_system_null
+[dt_context/34347:1210/140229.096385(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_null_output_decode_to_texture_key_system_null (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_null_output_decode_to_texture_key_system_null
+[dt_context/34355:1210/140229.098756(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_null_output_decode_to_texture_key_system_null (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_5_1_dmp_video_null_output_decode_to_texture_key_system_null
+[dt_context/34363:1210/140229.100958(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_5_1_dmp_video_null_output_decode_to_texture_key_system_null (18 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_mono_dmp_video_null_output_decode_to_texture_key_system_null
+[dt_context/34371:1210/140229.119657(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:247: Skipped
+Unsupported output mode.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_mono_dmp_video_null_output_decode_to_texture_key_system_null (8 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_5_1_dmp_video_null_output_decode_to_texture_key_system_null
+[dt_context/34379:1210/140229.128114(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_5_1_dmp_video_null_output_decode_to_texture_key_system_null (10 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_mono_dmp_video_null_output_decode_to_texture_key_system_null
+[dt_context/34387:1210/140229.138903(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:247: Skipped
+Unsupported output mode.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_mono_dmp_video_null_output_decode_to_texture_key_system_null (9 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_heaac_dmp_video_null_output_decode_to_texture_key_system_null
+[dt_context/34395:1210/140229.148087(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:247: Skipped
+Unsupported output mode.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_heaac_dmp_video_null_output_decode_to_texture_key_system_null (4 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_base_profile_stereo_ambisonics_dmp_video_null_output_decode_to_texture_key_system_null
+[dt_context/34403:1210/140229.151998(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_base_profile_stereo_ambisonics_dmp_video_null_output_decode_to_texture_key_system_null (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_simple_profile_5_1_dmp_video_null_output_decode_to_texture_key_system_null
+[dt_context/34411:1210/140229.154630(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_simple_profile_5_1_dmp_video_null_output_decode_to_texture_key_system_null (3 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_pcm_s16le_dmp_video_null_output_decode_to_texture_key_system_null
+[dt_context/34419:1210/140229.158702(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_pcm_s16le_dmp_video_null_output_decode_to_texture_key_system_null (3 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_flac_dmp_video_null_output_decode_to_texture_key_system_null
+[dt_context/34427:1210/140229.161937(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_flac_dmp_video_null_output_decode_to_texture_key_system_null (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_null
+[dt_context/34435:1210/140229.164287(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:247: Skipped
+Unsupported output mode.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_null (5 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_null
+[dt_context/34443:1210/140229.169671(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_null (6 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_null
+[dt_context/34451:1210/140229.175804(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_null (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_null
+[dt_context/34459:1210/140229.177905(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:247: Skipped
+Unsupported output mode.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_null (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_null
+[dt_context/34467:1210/140229.180181(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_null (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_null
+[dt_context/34475:1210/140229.182373(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_null (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_null
+[dt_context/34483:1210/140229.184190(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:247: Skipped
+Unsupported output mode.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_null (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_null
+[dt_context/34491:1210/140229.186404(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_null (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_null
+[dt_context/34499:1210/140229.188535(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_null (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_null
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/34507:1210/140229.190290(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_null (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_null
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/34515:1210/140229.191881(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_null (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_null
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/34523:1210/140229.193367(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_null (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_null
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/34531:1210/140229.195167(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_null (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_null
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/34539:1210/140229.196814(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_null (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_null
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/34547:1210/140229.198439(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_null (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_null_output_punch_out_key_system_null
+[dt_context/34555:1210/140229.199938(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[/259:1210/140229.199995(UTC):INFO:player_create.cc(92)] SbPlayerCreate() called with audio mime "", video mime "", and max video capabilities "".
+[player_worker/34823:1210/140229.200269(UTC):INFO:thread.cc(141)] Thread started: name=player_worker, priority=3
+[/259:1210/140229.200297(UTC):INFO:player_worker.cc(73)] New instance of PlayerWorker is created. We have 1 instances in total.
+[/259:1210/140229.200321(UTC):INFO:player_internal.cc(66)] Creating SbPlayerPrivateImpl. There are 1 players.
+[/259:1210/140229.200380(UTC):INFO:application_player.mm(1084)] [ABHIJEET][SEEK] destroy mono_us=618502930556 main=1 tid=259
+[/259:1210/140229.200563(UTC):INFO:application_player.mm(1202)] [ABHIJEET][SEEK] shutdownPlayer replacing item with nil mono_us=618502930736 main=1 tid=259
+[/259:1210/140229.201048(UTC):INFO:application_player.mm(1205)] [ABHIJEET][SEEK] shutdownPlayer item replaced mono_us=618502931242 main=1 tid=259
+[player_worker/34823:1210/140229.202011(UTC):INFO:filter_based_player_worker_handler.cc(127)] Initialize audio renderer with volume 1
+[player_worker/34823:1210/140229.202087(UTC):INFO:filter_based_player_worker_handler.cc(139)] Set playback rate to 1
+[player_worker/34823:1210/140229.202501(UTC):INFO:filter_based_player_worker_handler.cc(163)] Seek to 0, and media time provider is 0x12802c53690
+[player_worker/34823:1210/140229.202725(UTC):INFO:filter_based_player_worker_handler.cc(328)] Set playback rate from 1 to 1, and media time provider is 0x12802c53690
+[player_worker/34823:1210/140229.202831(UTC):INFO:filter_based_player_worker_handler.cc(349)] Set volume from 1 to 1, and audio renderer is 0x1280068ca80
+[player_worker/34823:1210/140229.214321(UTC):INFO:filter_based_player_worker_handler.cc(478)] Audio prerolled.
+[player_worker/34823:1210/140229.220615(UTC):INFO:filter_based_player_worker_handler.cc(284)] Audio EOS enqueued
+[player_worker/34823:1210/140229.221855(UTC):INFO:filter_based_player_worker_handler.cc(163)] Seek to 1000000, and media time provider is 0x12802c53690
+[player_worker/34823:1210/140229.279217(UTC):INFO:filter_based_player_worker_handler.cc(478)] Audio prerolled.
+[player_worker/34823:1210/140229.286195(UTC):INFO:filter_based_player_worker_handler.cc(284)] Audio EOS enqueued
+[player_worker/34823:1210/140230.508352(UTC):INFO:filter_based_player_worker_handler.cc(508)] Audio ended.
+[/20739:1210/140230.508441(UTC):INFO:player_internal.cc(211)] Destroying SbPlayerPrivateImpl. There are 0 players.
+[/20739:1210/140230.508474(UTC):INFO:player_worker.cc(79)] Instance of PlayerWorker is released. We have 1 instances in total.
+[player_worker/34823:1210/140230.508501(UTC):INFO:filter_based_player_worker_handler.cc(407)] FilterBasedPlayerWorkerHandler stopped.
+[0;32m[       OK ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_null_output_punch_out_key_system_null (1342 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_null_output_punch_out_key_system_null
+[dt_context/121491:1210/140230.543390(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[/259:1210/140230.543485(UTC):INFO:player_create.cc(92)] SbPlayerCreate() called with audio mime "", video mime "", and max video capabilities "".
+[player_worker/34307:1210/140230.543537(UTC):INFO:thread.cc(141)] Thread started: name=player_worker, priority=3
+[/259:1210/140230.543562(UTC):INFO:player_worker.cc(73)] New instance of PlayerWorker is created. We have 1 instances in total.
+[/259:1210/140230.543590(UTC):INFO:player_internal.cc(66)] Creating SbPlayerPrivateImpl. There are 1 players.
+[player_worker/34307:1210/140230.544849(UTC):INFO:filter_based_player_worker_handler.cc(127)] Initialize audio renderer with volume 1
+[player_worker/34307:1210/140230.544890(UTC):INFO:filter_based_player_worker_handler.cc(139)] Set playback rate to 1
+[player_worker/34307:1210/140230.545132(UTC):INFO:filter_based_player_worker_handler.cc(163)] Seek to 0, and media time provider is 0x12802c571a0
+[player_worker/34307:1210/140230.545326(UTC):INFO:filter_based_player_worker_handler.cc(328)] Set playback rate from 1 to 1, and media time provider is 0x12802c571a0
+[player_worker/34307:1210/140230.545382(UTC):INFO:filter_based_player_worker_handler.cc(349)] Set volume from 1 to 1, and audio renderer is 0x1280068c1c0
+[player_worker/34307:1210/140230.553368(UTC):INFO:filter_based_player_worker_handler.cc(284)] Audio EOS enqueued
+[player_worker/34307:1210/140230.554145(UTC):INFO:filter_based_player_worker_handler.cc(478)] Audio prerolled.
+[player_worker/34307:1210/140230.560479(UTC):INFO:filter_based_player_worker_handler.cc(163)] Seek to 1000000, and media time provider is 0x12802c571a0
+[player_worker/34307:1210/140230.608731(UTC):INFO:filter_based_player_worker_handler.cc(478)] Audio prerolled.
+[player_worker/34307:1210/140230.616813(UTC):INFO:filter_based_player_worker_handler.cc(284)] Audio EOS enqueued
+[player_worker/34307:1210/140231.799996(UTC):INFO:filter_based_player_worker_handler.cc(508)] Audio ended.
+[/21507:1210/140231.800086(UTC):INFO:player_internal.cc(211)] Destroying SbPlayerPrivateImpl. There are 0 players.
+[/21507:1210/140231.800118(UTC):INFO:player_worker.cc(79)] Instance of PlayerWorker is released. We have 1 instances in total.
+[player_worker/34307:1210/140231.800157(UTC):INFO:filter_based_player_worker_handler.cc(407)] FilterBasedPlayerWorkerHandler stopped.
+[0;32m[       OK ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_null_output_punch_out_key_system_null (1290 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_null_output_punch_out_key_system_null
+[dt_context/98675:1210/140231.833954(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_null_output_punch_out_key_system_null (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_null_output_punch_out_key_system_null
+[dt_context/98683:1210/140231.835663(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_null_output_punch_out_key_system_null (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_5_1_dmp_video_null_output_punch_out_key_system_null
+[dt_context/98691:1210/140231.837227(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_5_1_dmp_video_null_output_punch_out_key_system_null (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_mono_dmp_video_null_output_punch_out_key_system_null
+[dt_context/98699:1210/140231.838871(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[/259:1210/140231.838937(UTC):INFO:player_create.cc(92)] SbPlayerCreate() called with audio mime "", video mime "", and max video capabilities "".
+[player_worker/120967:1210/140231.838982(UTC):INFO:thread.cc(141)] Thread started: name=player_worker, priority=3
+[/259:1210/140231.839004(UTC):INFO:player_worker.cc(73)] New instance of PlayerWorker is created. We have 1 instances in total.
+[/259:1210/140231.839033(UTC):INFO:player_internal.cc(66)] Creating SbPlayerPrivateImpl. There are 1 players.
+[player_worker/120967:1210/140231.839478(UTC):INFO:filter_based_player_worker_handler.cc(127)] Initialize audio renderer with volume 1
+[player_worker/120967:1210/140231.839520(UTC):INFO:filter_based_player_worker_handler.cc(139)] Set playback rate to 1
+[player_worker/120967:1210/140231.839812(UTC):INFO:filter_based_player_worker_handler.cc(163)] Seek to 0, and media time provider is 0x12802c59cf0
+[player_worker/120967:1210/140231.840037(UTC):INFO:filter_based_player_worker_handler.cc(328)] Set playback rate from 1 to 1, and media time provider is 0x12802c59cf0
+[player_worker/120967:1210/140231.840100(UTC):INFO:filter_based_player_worker_handler.cc(349)] Set volume from 1 to 1, and audio renderer is 0x1280068c1c0
+[player_worker/120967:1210/140231.848570(UTC):INFO:filter_based_player_worker_handler.cc(478)] Audio prerolled.
+[player_worker/120967:1210/140231.854815(UTC):INFO:filter_based_player_worker_handler.cc(284)] Audio EOS enqueued
+[player_worker/120967:1210/140231.855826(UTC):INFO:filter_based_player_worker_handler.cc(163)] Seek to 1000000, and media time provider is 0x12802c59cf0
+[player_worker/120967:1210/140231.914375(UTC):INFO:filter_based_player_worker_handler.cc(478)] Audio prerolled.
+[player_worker/120967:1210/140231.921514(UTC):INFO:filter_based_player_worker_handler.cc(284)] Audio EOS enqueued
+[player_worker/120967:1210/140233.132890(UTC):INFO:filter_based_player_worker_handler.cc(508)] Audio ended.
+[/21507:1210/140233.133013(UTC):INFO:player_internal.cc(211)] Destroying SbPlayerPrivateImpl. There are 0 players.
+[/21507:1210/140233.133062(UTC):INFO:player_worker.cc(79)] Instance of PlayerWorker is released. We have 1 instances in total.
+[player_worker/120967:1210/140233.133115(UTC):INFO:filter_based_player_worker_handler.cc(407)] FilterBasedPlayerWorkerHandler stopped.
+[0;32m[       OK ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_mono_dmp_video_null_output_punch_out_key_system_null (1328 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_5_1_dmp_video_null_output_punch_out_key_system_null
+[dt_context/124451:1210/140233.167723(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_5_1_dmp_video_null_output_punch_out_key_system_null (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_mono_dmp_video_null_output_punch_out_key_system_null
+[dt_context/124459:1210/140233.169709(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[/259:1210/140233.169779(UTC):INFO:player_create.cc(92)] SbPlayerCreate() called with audio mime "", video mime "", and max video capabilities "".
+[player_worker/98707:1210/140233.169832(UTC):INFO:thread.cc(141)] Thread started: name=player_worker, priority=3
+[/259:1210/140233.169853(UTC):INFO:player_worker.cc(73)] New instance of PlayerWorker is created. We have 1 instances in total.
+[/259:1210/140233.169878(UTC):INFO:player_internal.cc(66)] Creating SbPlayerPrivateImpl. There are 1 players.
+[player_worker/98707:1210/140233.170347(UTC):INFO:filter_based_player_worker_handler.cc(127)] Initialize audio renderer with volume 1
+[player_worker/98707:1210/140233.170412(UTC):INFO:filter_based_player_worker_handler.cc(139)] Set playback rate to 1
+[player_worker/98707:1210/140233.170667(UTC):INFO:filter_based_player_worker_handler.cc(163)] Seek to 0, and media time provider is 0x12802c50b40
+[player_worker/98707:1210/140233.170893(UTC):INFO:filter_based_player_worker_handler.cc(328)] Set playback rate from 1 to 1, and media time provider is 0x12802c50b40
+[player_worker/98707:1210/140233.170958(UTC):INFO:filter_based_player_worker_handler.cc(349)] Set volume from 1 to 1, and audio renderer is 0x1280068ec40
+[player_worker/98707:1210/140233.177392(UTC):INFO:filter_based_player_worker_handler.cc(284)] Audio EOS enqueued
+[player_worker/98707:1210/140233.178017(UTC):INFO:filter_based_player_worker_handler.cc(478)] Audio prerolled.
+[player_worker/98707:1210/140233.184412(UTC):INFO:filter_based_player_worker_handler.cc(163)] Seek to 1000000, and media time provider is 0x12802c50b40
+[player_worker/98707:1210/140233.232983(UTC):INFO:filter_based_player_worker_handler.cc(478)] Audio prerolled.
+[player_worker/98707:1210/140233.240879(UTC):INFO:filter_based_player_worker_handler.cc(284)] Audio EOS enqueued
+[player_worker/98707:1210/140234.425044(UTC):INFO:filter_based_player_worker_handler.cc(508)] Audio ended.
+[/3587:1210/140234.425112(UTC):INFO:player_internal.cc(211)] Destroying SbPlayerPrivateImpl. There are 0 players.
+[/3587:1210/140234.425137(UTC):INFO:player_worker.cc(79)] Instance of PlayerWorker is released. We have 1 instances in total.
+[player_worker/98707:1210/140234.425159(UTC):INFO:filter_based_player_worker_handler.cc(407)] FilterBasedPlayerWorkerHandler stopped.
+[0;32m[       OK ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_mono_dmp_video_null_output_punch_out_key_system_null (1287 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_heaac_dmp_video_null_output_punch_out_key_system_null
+[dt_context/31159:1210/140234.458243(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[/259:1210/140234.458401(UTC):INFO:player_create.cc(92)] SbPlayerCreate() called with audio mime "", video mime "", and max video capabilities "".
+[player_worker/124467:1210/140234.458453(UTC):INFO:thread.cc(141)] Thread started: name=player_worker, priority=3
+[/259:1210/140234.458475(UTC):INFO:player_worker.cc(73)] New instance of PlayerWorker is created. We have 1 instances in total.
+[/259:1210/140234.458500(UTC):INFO:player_internal.cc(66)] Creating SbPlayerPrivateImpl. There are 1 players.
+[player_worker/124467:1210/140234.458953(UTC):INFO:filter_based_player_worker_handler.cc(127)] Initialize audio renderer with volume 1
+[player_worker/124467:1210/140234.459000(UTC):INFO:filter_based_player_worker_handler.cc(139)] Set playback rate to 1
+[player_worker/124467:1210/140234.459283(UTC):INFO:filter_based_player_worker_handler.cc(163)] Seek to 0, and media time provider is 0x12802c5c330
+[player_worker/124467:1210/140234.459500(UTC):INFO:filter_based_player_worker_handler.cc(328)] Set playback rate from 1 to 1, and media time provider is 0x12802c5c330
+[player_worker/124467:1210/140234.459552(UTC):INFO:filter_based_player_worker_handler.cc(349)] Set volume from 1 to 1, and audio renderer is 0x1280068eb00
+[player_worker/124467:1210/140234.472166(UTC):INFO:filter_based_player_worker_handler.cc(478)] Audio prerolled.
+[player_worker/124467:1210/140234.478523(UTC):INFO:filter_based_player_worker_handler.cc(284)] Audio EOS enqueued
+[player_worker/124467:1210/140234.479246(UTC):INFO:filter_based_player_worker_handler.cc(163)] Seek to 1000000, and media time provider is 0x12802c5c330
+[player_worker/124467:1210/140234.537949(UTC):INFO:filter_based_player_worker_handler.cc(478)] Audio prerolled.
+[player_worker/124467:1210/140234.544578(UTC):INFO:filter_based_player_worker_handler.cc(284)] Audio EOS enqueued
+[player_worker/124467:1210/140235.710598(UTC):INFO:filter_based_player_worker_handler.cc(508)] Audio ended.
+[/21507:1210/140235.710723(UTC):INFO:player_internal.cc(211)] Destroying SbPlayerPrivateImpl. There are 0 players.
+[/21507:1210/140235.710758(UTC):INFO:player_worker.cc(79)] Instance of PlayerWorker is released. We have 1 instances in total.
+[player_worker/124467:1210/140235.710787(UTC):INFO:filter_based_player_worker_handler.cc(407)] FilterBasedPlayerWorkerHandler stopped.
+[0;32m[       OK ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_heaac_dmp_video_null_output_punch_out_key_system_null (1290 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_base_profile_stereo_ambisonics_dmp_video_null_output_punch_out_key_system_null
+[dt_context/34327:1210/140235.748908(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_base_profile_stereo_ambisonics_dmp_video_null_output_punch_out_key_system_null (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_simple_profile_5_1_dmp_video_null_output_punch_out_key_system_null
+[dt_context/34331:1210/140235.750431(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_simple_profile_5_1_dmp_video_null_output_punch_out_key_system_null (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_pcm_s16le_dmp_video_null_output_punch_out_key_system_null
+[dt_context/34335:1210/140235.751927(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_pcm_s16le_dmp_video_null_output_punch_out_key_system_null (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_flac_dmp_video_null_output_punch_out_key_system_null
+[dt_context/34339:1210/140235.753491(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_flac_dmp_video_null_output_punch_out_key_system_null (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_null
+[dt_context/34343:1210/140235.755003(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[/259:1210/140235.755687(UTC):INFO:player_create.cc(92)] SbPlayerCreate() called with audio mime "", video mime "", and max video capabilities "".
+[player_worker/31171:1210/140235.755737(UTC):INFO:thread.cc(141)] Thread started: name=player_worker, priority=3
+[/259:1210/140235.755755(UTC):INFO:player_worker.cc(73)] New instance of PlayerWorker is created. We have 1 instances in total.
+[/259:1210/140235.755780(UTC):INFO:player_internal.cc(66)] Creating SbPlayerPrivateImpl. There are 1 players.
+[player_worker/31171:1210/140235.761389(UTC):INFO:filter_based_player_worker_handler.cc(139)] Set playback rate to 1
+[player_worker/31171:1210/140235.761439(UTC):INFO:filter_based_player_worker_handler.cc(142)] Initialize video renderer.
+[player_worker/31171:1210/140235.761467(UTC):INFO:filter_based_player_worker_handler.cc(163)] Seek to 0, and media time provider is 0x12802c57e00
+[player_worker/31171:1210/140235.761669(UTC):INFO:filter_based_player_worker_handler.cc(328)] Set playback rate from 1 to 1, and media time provider is 0x12802c57e00
+[player_worker/31171:1210/140235.761713(UTC):INFO:filter_based_player_worker_handler.cc(349)] Set volume from 1 to 1, and audio renderer is 0
+[player_worker/31171:1210/140235.763351(UTC):INFO:filter_based_player_worker_handler.cc(295)] Video EOS enqueued
+[player_worker/31171:1210/140235.763376(UTC):INFO:filter_based_player_worker_handler.cc(481)] Video prerolled.
+[player_worker/31171:1210/140235.763638(UTC):INFO:filter_based_player_worker_handler.cc(163)] Seek to 1000000, and media time provider is 0x12802c57e00
+[player_worker/31171:1210/140235.765649(UTC):INFO:filter_based_player_worker_handler.cc(295)] Video EOS enqueued
+[player_worker/31171:1210/140235.996304(UTC):INFO:filter_based_player_worker_handler.cc(481)] Video prerolled.
+[player_worker/31171:1210/140236.946270(UTC):INFO:filter_based_player_worker_handler.cc(510)] Video ended.
+[/20739:1210/140236.946372(UTC):INFO:player_internal.cc(211)] Destroying SbPlayerPrivateImpl. There are 0 players.
+[/20739:1210/140236.946400(UTC):INFO:player_worker.cc(79)] Instance of PlayerWorker is released. We have 1 instances in total.
+[player_worker/31171:1210/140236.946421(UTC):INFO:filter_based_player_worker_handler.cc(407)] FilterBasedPlayerWorkerHandler stopped.
+[0;32m[       OK ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_null (1196 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_null
+[dt_context/35955:1210/140236.952282(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_null (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_sintel_399_av1_dmp_output_punch_out_key_system_null
+[dt_context/35971:1210/140236.954933(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_sintel_399_av1_dmp_output_punch_out_key_system_null (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_null
+[dt_context/35987:1210/140236.956914(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[/259:1210/140236.957672(UTC):INFO:player_create.cc(92)] SbPlayerCreate() called with audio mime "", video mime "", and max video capabilities "".
+[player_worker/98707:1210/140236.957728(UTC):INFO:thread.cc(141)] Thread started: name=player_worker, priority=3
+[/259:1210/140236.957760(UTC):INFO:player_worker.cc(73)] New instance of PlayerWorker is created. We have 1 instances in total.
+[/259:1210/140236.957780(UTC):INFO:player_internal.cc(66)] Creating SbPlayerPrivateImpl. There are 1 players.
+[player_worker/98707:1210/140236.959490(UTC):INFO:filter_based_player_worker_handler.cc(127)] Initialize audio renderer with volume 1
+[player_worker/98707:1210/140236.959536(UTC):INFO:filter_based_player_worker_handler.cc(139)] Set playback rate to 1
+[player_worker/98707:1210/140236.959586(UTC):INFO:filter_based_player_worker_handler.cc(142)] Initialize video renderer.
+[player_worker/98707:1210/140236.959632(UTC):INFO:filter_based_player_worker_handler.cc(163)] Seek to 0, and media time provider is 0x12802c5c210
+[player_worker/98707:1210/140236.959959(UTC):INFO:filter_based_player_worker_handler.cc(328)] Set playback rate from 1 to 1, and media time provider is 0x12802c5c210
+[player_worker/98707:1210/140236.960026(UTC):INFO:filter_based_player_worker_handler.cc(349)] Set volume from 1 to 1, and audio renderer is 0x1280068b900
+[player_worker/98707:1210/140236.967677(UTC):INFO:filter_based_player_worker_handler.cc(478)] Audio prerolled.
+[player_worker/98707:1210/140236.967742(UTC):INFO:filter_based_player_worker_handler.cc(284)] Audio EOS enqueued
+[player_worker/98707:1210/140236.968914(UTC):INFO:filter_based_player_worker_handler.cc(295)] Video EOS enqueued
+[player_worker/98707:1210/140236.968955(UTC):INFO:filter_based_player_worker_handler.cc(481)] Video prerolled.
+[player_worker/98707:1210/140236.976683(UTC):INFO:filter_based_player_worker_handler.cc(163)] Seek to 1000000, and media time provider is 0x12802c5c210
+[player_worker/98707:1210/140237.034892(UTC):INFO:filter_based_player_worker_handler.cc(478)] Audio prerolled.
+[player_worker/98707:1210/140237.035503(UTC):INFO:filter_based_player_worker_handler.cc(295)] Video EOS enqueued
+[player_worker/98707:1210/140237.036070(UTC):INFO:filter_based_player_worker_handler.cc(284)] Audio EOS enqueued
+[player_worker/98707:1210/140237.264842(UTC):INFO:filter_based_player_worker_handler.cc(481)] Video prerolled.
+[player_worker/98707:1210/140238.421536(UTC):INFO:filter_based_player_worker_handler.cc(510)] Video ended.
+[player_worker/98707:1210/140238.496551(UTC):INFO:filter_based_player_worker_handler.cc(508)] Audio ended.
+[/21507:1210/140238.496625(UTC):INFO:player_internal.cc(211)] Destroying SbPlayerPrivateImpl. There are 0 players.
+[/21507:1210/140238.496660(UTC):INFO:player_worker.cc(79)] Instance of PlayerWorker is released. We have 1 instances in total.
+[player_worker/98707:1210/140238.496686(UTC):INFO:filter_based_player_worker_handler.cc(407)] FilterBasedPlayerWorkerHandler stopped.
+[0;32m[       OK ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_null (1583 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_null
+[dt_context/36003:1210/140238.540568(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_null (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_null
+[dt_context/44595:1210/140238.543140(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_null (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_null
+[dt_context/44599:1210/140238.544869(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[/259:1210/140238.545565(UTC):INFO:player_create.cc(92)] SbPlayerCreate() called with audio mime "", video mime "", and max video capabilities "".
+[player_worker/34363:1210/140238.545623(UTC):INFO:thread.cc(141)] Thread started: name=player_worker, priority=3
+[/259:1210/140238.545647(UTC):INFO:player_worker.cc(73)] New instance of PlayerWorker is created. We have 1 instances in total.
+[/259:1210/140238.545671(UTC):INFO:player_internal.cc(66)] Creating SbPlayerPrivateImpl. There are 1 players.
+[player_worker/34363:1210/140238.547123(UTC):INFO:filter_based_player_worker_handler.cc(127)] Initialize audio renderer with volume 1
+[player_worker/34363:1210/140238.547156(UTC):INFO:filter_based_player_worker_handler.cc(139)] Set playback rate to 1
+[player_worker/34363:1210/140238.547198(UTC):INFO:filter_based_player_worker_handler.cc(142)] Initialize video renderer.
+[player_worker/34363:1210/140238.547239(UTC):INFO:filter_based_player_worker_handler.cc(163)] Seek to 0, and media time provider is 0x12802c5a4d0
+[player_worker/34363:1210/140238.547531(UTC):INFO:filter_based_player_worker_handler.cc(328)] Set playback rate from 1 to 1, and media time provider is 0x12802c5a4d0
+[player_worker/34363:1210/140238.547581(UTC):INFO:filter_based_player_worker_handler.cc(349)] Set volume from 1 to 1, and audio renderer is 0x12800687440
+[player_worker/34363:1210/140238.550508(UTC):INFO:filter_based_player_worker_handler.cc(284)] Audio EOS enqueued
+[player_worker/34363:1210/140238.551368(UTC):INFO:filter_based_player_worker_handler.cc(295)] Video EOS enqueued
+[player_worker/34363:1210/140238.551393(UTC):INFO:filter_based_player_worker_handler.cc(478)] Audio prerolled.
+[player_worker/34363:1210/140238.551422(UTC):INFO:filter_based_player_worker_handler.cc(481)] Video prerolled.
+[player_worker/34363:1210/140238.557895(UTC):INFO:filter_based_player_worker_handler.cc(163)] Seek to 1000000, and media time provider is 0x12802c5a4d0
+[player_worker/34363:1210/140238.610233(UTC):INFO:filter_based_player_worker_handler.cc(478)] Audio prerolled.
+[player_worker/34363:1210/140238.610454(UTC):INFO:filter_based_player_worker_handler.cc(295)] Video EOS enqueued
+[player_worker/34363:1210/140238.612608(UTC):INFO:filter_based_player_worker_handler.cc(284)] Audio EOS enqueued
+[player_worker/34363:1210/140238.839291(UTC):INFO:filter_based_player_worker_handler.cc(481)] Video prerolled.
+[player_worker/34363:1210/140239.993918(UTC):INFO:filter_based_player_worker_handler.cc(510)] Video ended.
+[player_worker/34363:1210/140240.019036(UTC):INFO:filter_based_player_worker_handler.cc(508)] Audio ended.
+[/20739:1210/140240.019100(UTC):INFO:player_internal.cc(211)] Destroying SbPlayerPrivateImpl. There are 0 players.
+[/20739:1210/140240.019130(UTC):INFO:player_worker.cc(79)] Instance of PlayerWorker is released. We have 1 instances in total.
+[player_worker/34363:1210/140240.019149(UTC):INFO:filter_based_player_worker_handler.cc(407)] FilterBasedPlayerWorkerHandler stopped.
+[0;32m[       OK ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_null (1513 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_null
+[dt_context/30995:1210/140240.058937(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_null (3 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_null
+[dt_context/31003:1210/140240.061874(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_null (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_null
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/31011:1210/140240.063722(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_null (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_null
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/31019:1210/140240.065368(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_null (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_null
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25171:1210/140240.067134(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_null (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_null
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25179:1210/140240.068900(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_null (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_null
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25187:1210/140240.070689(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_null (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_null
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25195:1210/140240.072299(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_null (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_null_output_decode_to_texture_key_system_com_widevine
+[dt_context/25203:1210/140240.074093(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_null_output_decode_to_texture_key_system_com_widevine (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_null_output_decode_to_texture_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25211:1210/140240.076700(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_null_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_null_output_decode_to_texture_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25219:1210/140240.078416(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_null_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_null_output_decode_to_texture_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25227:1210/140240.080183(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_null_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_5_1_dmp_video_null_output_decode_to_texture_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25235:1210/140240.081851(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_5_1_dmp_video_null_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_mono_dmp_video_null_output_decode_to_texture_key_system_com_widevine
+[dt_context/25243:1210/140240.083787(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_mono_dmp_video_null_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_5_1_dmp_video_null_output_decode_to_texture_key_system_com_widevine
+[dt_context/25251:1210/140240.085370(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_5_1_dmp_video_null_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_mono_dmp_video_null_output_decode_to_texture_key_system_com_widevine
+[dt_context/25259:1210/140240.086933(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_mono_dmp_video_null_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_heaac_dmp_video_null_output_decode_to_texture_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25267:1210/140240.088471(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_heaac_dmp_video_null_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_base_profile_stereo_ambisonics_dmp_video_null_output_decode_to_texture_key_system_com_widevine
+[dt_context/25275:1210/140240.090125(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_base_profile_stereo_ambisonics_dmp_video_null_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_simple_profile_5_1_dmp_video_null_output_decode_to_texture_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25283:1210/140240.091846(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_simple_profile_5_1_dmp_video_null_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_pcm_s16le_dmp_video_null_output_decode_to_texture_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25291:1210/140240.093459(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_pcm_s16le_dmp_video_null_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_flac_dmp_video_null_output_decode_to_texture_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25299:1210/140240.094994(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_flac_dmp_video_null_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_widevine
+[dt_context/25307:1210/140240.096437(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_widevine (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_widevine
+[dt_context/25315:1210/140240.099093(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_widevine (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_widevine
+[dt_context/25323:1210/140240.101410(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_widevine
+[dt_context/25331:1210/140240.103163(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_widevine
+[dt_context/25339:1210/140240.104820(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_widevine
+[dt_context/25091:1210/140240.106521(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_widevine
+[dt_context/25095:1210/140240.108251(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_widevine
+[dt_context/25099:1210/140240.110002(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_widevine
+[dt_context/25103:1210/140240.111990(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_widevine
+[dt_context/25107:1210/140240.113715(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25111:1210/140240.115311(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25115:1210/140240.116886(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25119:1210/140240.118441(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25123:1210/140240.120030(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_widevine
+[dt_context/25127:1210/140240.121626(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_null_output_punch_out_key_system_com_widevine
+[dt_context/25131:1210/140240.123191(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_null_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_null_output_punch_out_key_system_com_widevine
+[dt_context/25135:1210/140240.124796(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_null_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_null_output_punch_out_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25139:1210/140240.126540(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_null_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_null_output_punch_out_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25143:1210/140240.128193(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_null_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_5_1_dmp_video_null_output_punch_out_key_system_com_widevine
+[dt_context/25147:1210/140240.130165(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_5_1_dmp_video_null_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_mono_dmp_video_null_output_punch_out_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25151:1210/140240.132057(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_mono_dmp_video_null_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_5_1_dmp_video_null_output_punch_out_key_system_com_widevine
+[dt_context/25155:1210/140240.134214(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_5_1_dmp_video_null_output_punch_out_key_system_com_widevine (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_mono_dmp_video_null_output_punch_out_key_system_com_widevine
+[dt_context/25159:1210/140240.135968(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_mono_dmp_video_null_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_heaac_dmp_video_null_output_punch_out_key_system_com_widevine
+[dt_context/25163:1210/140240.137630(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_heaac_dmp_video_null_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_base_profile_stereo_ambisonics_dmp_video_null_output_punch_out_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25167:1210/140240.139319(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_base_profile_stereo_ambisonics_dmp_video_null_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_simple_profile_5_1_dmp_video_null_output_punch_out_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25171:1210/140240.140944(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_simple_profile_5_1_dmp_video_null_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_pcm_s16le_dmp_video_null_output_punch_out_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25175:1210/140240.142734(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_pcm_s16le_dmp_video_null_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_flac_dmp_video_null_output_punch_out_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25179:1210/140240.144364(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_flac_dmp_video_null_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_widevine
+[dt_context/25183:1210/140240.146024(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_widevine (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_widevine
+[dt_context/25187:1210/140240.148771(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_widevine (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_sintel_399_av1_dmp_output_punch_out_key_system_com_widevine
+[dt_context/25191:1210/140240.150931(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_sintel_399_av1_dmp_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_widevine
+[dt_context/25195:1210/140240.152685(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_widevine
+[dt_context/25199:1210/140240.154318(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_widevine
+[dt_context/25203:1210/140240.155950(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_widevine
+[dt_context/25207:1210/140240.157780(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_widevine
+[dt_context/25211:1210/140240.159606(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_widevine
+[dt_context/25215:1210/140240.161324(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25219:1210/140240.163303(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25223:1210/140240.165321(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_widevine (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25227:1210/140240.167142(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25231:1210/140240.168655(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25235:1210/140240.170269(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_widevine
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25239:1210/140240.171897(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_widevine (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha
+[dt_context/25243:1210/140240.173651(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha
+[dt_context/25247:1210/140240.175442(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25251:1210/140240.177162(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha
+[dt_context/25255:1210/140240.178839(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_5_1_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha
+[dt_context/25259:1210/140240.180829(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_5_1_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_mono_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha
+[dt_context/25263:1210/140240.182741(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_mono_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_5_1_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha
+[dt_context/25267:1210/140240.184345(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_5_1_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_mono_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha
+[dt_context/25271:1210/140240.186247(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_mono_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_heaac_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha
+[dt_context/25275:1210/140240.187994(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_heaac_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_base_profile_stereo_ambisonics_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25279:1210/140240.189866(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_base_profile_stereo_ambisonics_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_simple_profile_5_1_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25283:1210/140240.191727(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_simple_profile_5_1_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_pcm_s16le_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25287:1210/140240.193443(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_pcm_s16le_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_flac_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25291:1210/140240.195065(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_flac_dmp_video_null_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_widevine_alpha
+[dt_context/25295:1210/140240.196837(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_widevine_alpha (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_widevine_alpha
+[dt_context/25299:1210/140240.199547(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_widevine_alpha (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_widevine_alpha
+[dt_context/25303:1210/140240.202159(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_widevine_alpha
+[dt_context/25307:1210/140240.204058(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_widevine_alpha
+[dt_context/25311:1210/140240.206006(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_widevine_alpha
+[dt_context/25315:1210/140240.207878(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_widevine_alpha
+[dt_context/25319:1210/140240.209790(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_widevine_alpha
+[dt_context/25323:1210/140240.211530(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_widevine_alpha
+[dt_context/25327:1210/140240.213795(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_widevine_alpha (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25331:1210/140240.215864(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_widevine_alpha (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25335:1210/140240.217856(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_widevine_alpha (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_widevine_alpha
+[dt_context/25339:1210/140240.219633(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25343:1210/140240.221384(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25091:1210/140240.223173(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25107:1210/140240.225129(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_null_output_punch_out_key_system_com_widevine_alpha
+[dt_context/25123:1210/140240.226801(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_null_output_punch_out_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_null_output_punch_out_key_system_com_widevine_alpha
+[dt_context/25139:1210/140240.228659(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_null_output_punch_out_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_null_output_punch_out_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25155:1210/140240.230182(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_null_output_punch_out_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_null_output_punch_out_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25171:1210/140240.232132(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_null_output_punch_out_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_5_1_dmp_video_null_output_punch_out_key_system_com_widevine_alpha
+[dt_context/25187:1210/140240.234662(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_5_1_dmp_video_null_output_punch_out_key_system_com_widevine_alpha (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_mono_dmp_video_null_output_punch_out_key_system_com_widevine_alpha
+[dt_context/25203:1210/140240.236572(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_mono_dmp_video_null_output_punch_out_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_5_1_dmp_video_null_output_punch_out_key_system_com_widevine_alpha
+[dt_context/25219:1210/140240.238764(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_5_1_dmp_video_null_output_punch_out_key_system_com_widevine_alpha (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_mono_dmp_video_null_output_punch_out_key_system_com_widevine_alpha
+[dt_context/25235:1210/140240.240957(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_mono_dmp_video_null_output_punch_out_key_system_com_widevine_alpha (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_heaac_dmp_video_null_output_punch_out_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25251:1210/140240.243081(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_heaac_dmp_video_null_output_punch_out_key_system_com_widevine_alpha (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_base_profile_stereo_ambisonics_dmp_video_null_output_punch_out_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25267:1210/140240.244959(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_base_profile_stereo_ambisonics_dmp_video_null_output_punch_out_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_simple_profile_5_1_dmp_video_null_output_punch_out_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25283:1210/140240.246486(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_simple_profile_5_1_dmp_video_null_output_punch_out_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_pcm_s16le_dmp_video_null_output_punch_out_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25299:1210/140240.248471(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_pcm_s16le_dmp_video_null_output_punch_out_key_system_com_widevine_alpha (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_flac_dmp_video_null_output_punch_out_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25315:1210/140240.250815(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_flac_dmp_video_null_output_punch_out_key_system_com_widevine_alpha (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_widevine_alpha
+[dt_context/25331:1210/140240.252726(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_widevine_alpha (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_widevine_alpha
+[dt_context/25091:1210/140240.255555(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_widevine_alpha (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_sintel_399_av1_dmp_output_punch_out_key_system_com_widevine_alpha
+[dt_context/25107:1210/140240.258226(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_sintel_399_av1_dmp_output_punch_out_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_widevine_alpha
+[dt_context/25123:1210/140240.260359(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_widevine_alpha (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_widevine_alpha
+[dt_context/25139:1210/140240.262197(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_widevine_alpha
+[dt_context/25155:1210/140240.264043(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_widevine_alpha
+[dt_context/25171:1210/140240.266288(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_widevine_alpha (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_widevine_alpha
+[dt_context/25187:1210/140240.268124(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_widevine_alpha
+[dt_context/25203:1210/140240.269700(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25219:1210/140240.271773(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_widevine_alpha (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25235:1210/140240.273844(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_widevine_alpha (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25251:1210/140240.275897(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_widevine_alpha (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_widevine_alpha
+[dt_context/25267:1210/140240.277702(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_widevine_alpha (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_widevine_alpha
+[dt_context/25283:1210/140240.279716(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_widevine_alpha (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_widevine_alpha
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25299:1210/140240.282106(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_widevine_alpha (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready
+[dt_context/25315:1210/140240.284692(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready
+[dt_context/25331:1210/140240.286669(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25091:1210/140240.288739(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25107:1210/140240.290710(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_5_1_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready
+[dt_context/25123:1210/140240.292855(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_5_1_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_mono_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready
+[dt_context/25139:1210/140240.294667(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_mono_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_5_1_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready
+[dt_context/25155:1210/140240.296389(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_5_1_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_mono_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready
+[dt_context/25171:1210/140240.298508(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_mono_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_heaac_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25187:1210/140240.300336(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_heaac_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_base_profile_stereo_ambisonics_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25203:1210/140240.302782(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_base_profile_stereo_ambisonics_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_simple_profile_5_1_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25219:1210/140240.304829(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_simple_profile_5_1_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_pcm_s16le_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25235:1210/140240.306881(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_pcm_s16le_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_flac_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25251:1210/140240.309131(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_flac_dmp_video_null_output_decode_to_texture_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_youtube_playready
+[dt_context/25267:1210/140240.311103(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_youtube_playready
+[dt_context/25283:1210/140240.314019(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_youtube_playready
+[dt_context/25299:1210/140240.317080(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_youtube_playready
+[dt_context/25315:1210/140240.319204(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_youtube_playready
+[dt_context/25331:1210/140240.321137(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_youtube_playready (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_youtube_playready
+[dt_context/25091:1210/140240.323165(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_youtube_playready
+[dt_context/25095:1210/140240.325218(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_youtube_playready
+[dt_context/25099:1210/140240.327347(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25103:1210/140240.329760(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25107:1210/140240.332130(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25111:1210/140240.336146(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_youtube_playready (4 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_youtube_playready
+[dt_context/25115:1210/140240.338489(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25119:1210/140240.340628(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25123:1210/140240.342829(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25127:1210/140240.344772(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_youtube_playready (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_null_output_punch_out_key_system_com_youtube_playready
+[dt_context/25131:1210/140240.346858(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_null_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_null_output_punch_out_key_system_com_youtube_playready
+[dt_context/25135:1210/140240.349150(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_null_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_null_output_punch_out_key_system_com_youtube_playready
+[dt_context/25139:1210/140240.351880(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_null_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_null_output_punch_out_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25143:1210/140240.354119(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_null_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_5_1_dmp_video_null_output_punch_out_key_system_com_youtube_playready
+[dt_context/25147:1210/140240.356281(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_5_1_dmp_video_null_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_mono_dmp_video_null_output_punch_out_key_system_com_youtube_playready
+[dt_context/25151:1210/140240.358768(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_mono_dmp_video_null_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_5_1_dmp_video_null_output_punch_out_key_system_com_youtube_playready
+[dt_context/25155:1210/140240.361273(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_5_1_dmp_video_null_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_mono_dmp_video_null_output_punch_out_key_system_com_youtube_playready
+[dt_context/25159:1210/140240.363967(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_mono_dmp_video_null_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_heaac_dmp_video_null_output_punch_out_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25163:1210/140240.366591(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_heaac_dmp_video_null_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_base_profile_stereo_ambisonics_dmp_video_null_output_punch_out_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25167:1210/140240.369391(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_base_profile_stereo_ambisonics_dmp_video_null_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_simple_profile_5_1_dmp_video_null_output_punch_out_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25171:1210/140240.371600(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_simple_profile_5_1_dmp_video_null_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_pcm_s16le_dmp_video_null_output_punch_out_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25175:1210/140240.373541(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_pcm_s16le_dmp_video_null_output_punch_out_key_system_com_youtube_playready (1 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_flac_dmp_video_null_output_punch_out_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25179:1210/140240.375650(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_flac_dmp_video_null_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_youtube_playready
+[dt_context/25183:1210/140240.378064(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_youtube_playready (3 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_youtube_playready
+[dt_context/25187:1210/140240.381300(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_youtube_playready (3 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_sintel_399_av1_dmp_output_punch_out_key_system_com_youtube_playready
+[dt_context/25191:1210/140240.384862(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_sintel_399_av1_dmp_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_youtube_playready
+[dt_context/25195:1210/140240.387053(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_youtube_playready
+[dt_context/25199:1210/140240.389392(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_youtube_playready
+[dt_context/25203:1210/140240.391770(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_youtube_playready
+[dt_context/25207:1210/140240.394222(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_youtube_playready
+[dt_context/25211:1210/140240.396431(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_youtube_playready
+[dt_context/25215:1210/140240.399304(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25219:1210/140240.402184(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25223:1210/140240.404939(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25227:1210/140240.408122(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_youtube_playready (3 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25231:1210/140240.410945(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_137_avc_dmp_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25235:1210/140240.413392(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_youtube_playready
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25239:1210/140240.415445(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_sintel_399_av1_dmp_output_punch_out_key_system_com_youtube_playready (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay
+[dt_context/25243:1210/140240.418043(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:247: Skipped
+Unsupported output mode.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay
+../../starboard/nplb/player_test_util.cc:247: Skipped
+Unsupported output mode.
+
+[dt_context/25247:1210/140240.420366(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25251:1210/140240.422909(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25255:1210/140240.425376(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_5_1_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay
+[dt_context/25259:1210/140240.427764(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_5_1_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_mono_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay
+[dt_context/25263:1210/140240.430134(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:247: Skipped
+Unsupported output mode.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_mono_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_5_1_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay
+[dt_context/25267:1210/140240.432864(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_5_1_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_mono_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay
+[dt_context/25271:1210/140240.434925(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:247: Skipped
+Unsupported output mode.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_mono_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_heaac_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay
+[dt_context/25275:1210/140240.437238(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:247: Skipped
+Unsupported output mode.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_heaac_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_base_profile_stereo_ambisonics_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay
+[dt_context/25279:1210/140240.439568(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_base_profile_stereo_ambisonics_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_simple_profile_5_1_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25283:1210/140240.441990(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_iamf_simple_profile_5_1_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_pcm_s16le_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25287:1210/140240.444460(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_pcm_s16le_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_flac_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay
+[dt_context/25291:1210/140240.447272(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_5s_flac_dmp_video_null_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_youtube_fairplay
+[dt_context/25295:1210/140240.449849(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:247: Skipped
+Unsupported output mode.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_youtube_fairplay (3 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_youtube_fairplay
+[dt_context/25299:1210/140240.453234(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_youtube_fairplay (3 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_youtube_fairplay
+[dt_context/25303:1210/140240.456865(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_null_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_youtube_fairplay
+[dt_context/25307:1210/140240.459463(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:247: Skipped
+Unsupported output mode.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_youtube_fairplay (3 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_youtube_fairplay
+[dt_context/25311:1210/140240.462764(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_youtube_fairplay (3 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_youtube_fairplay
+[dt_context/25315:1210/140240.466295(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_youtube_fairplay
+[dt_context/25319:1210/140240.468838(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:247: Skipped
+Unsupported output mode.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_youtube_fairplay (3 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_youtube_fairplay
+[dt_context/25323:1210/140240.472528(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_youtube_fairplay (3 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_youtube_fairplay
+[dt_context/25327:1210/140240.476223(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:240: Skipped
+Unsupported video config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_opus_stereo_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_youtube_fairplay
+[dt_context/25331:1210/140240.478546(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_youtube_fairplay
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25335:1210/140240.480834(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_youtube_fairplay
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25339:1210/140240.483126(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_329_ec3_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_youtube_fairplay
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[dt_context/25343:1210/140240.485759(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_137_avc_dmp_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_youtube_fairplay
+[dt_context/25091:1210/140240.488034(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_beneath_the_canopy_248_vp9_dmp_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_youtube_fairplay
+[dt_context/25103:1210/140240.490791(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+../../starboard/nplb/player_test_util.cc:228: Skipped
+Unsupported audio config.
+
+[0;32m[  SKIPPED ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_sintel_381_ac3_dmp_video_sintel_399_av1_dmp_output_decode_to_texture_key_system_com_youtube_fairplay (2 ms)
+[0;32m[ RUN      ] [mSbPlayerGetMediaTimeTests/SbPlayerGetMediaTimeTest.TimeAfterSeek/audio_beneath_the_canopy_aac_stereo_dmp_video_null_output_punch_out_key_system_com_youtube_fairplay
+[dt_context/25115:1210/140240.493258(UTC):INFO:thread.cc(141)] Thread started: name=dt_context, priority=(default)
+[/259:1210/140240.493346(UTC):INFO:player_create.cc(92)] SbPlayerCreate() called with audio mime "", video mime "", and max video capabilities "".
+[player_worker/31027:1210/140240.493442(UTC):INFO:thread.cc(141)] Thread started: name=player_worker, priority=3
+[/259:1210/140240.493483(UTC):INFO:player_worker.cc(73)] New instance of PlayerWorker is created. We have 1 instances in total.
+[/259:1210/140240.493524(UTC):INFO:player_internal.cc(66)] Creating SbPlayerPrivateImpl. There are 1 players.
+[player_worker/31027:1210/140240.494738(UTC):INFO:filter_based_player_worker_handler.cc(127)] Initialize audio renderer with volume 1
+[player_worker/31027:1210/140240.494812(UTC):INFO:filter_based_player_worker_handler.cc(139)] Set playback rate to 1
+[player_worker/31027:1210/140240.495333(UTC):INFO:filter_based_player_worker_handler.cc(163)] Seek to 0, and media time provider is 0x12802c5a560
+[player_worker/31027:1210/140240.495692(UTC):INFO:filter_based_player_worker_handler.cc(328)] Set playback rate from 1 to 1, and media time provider is 0x12802c5a560
+[player_worker/31027:1210/140240.495796(UTC):INFO:filter_based_player_worker_handler.cc(349)] Set volume from 1 to 1, and audio renderer is 0x1280068b900
+[player_worker/31027:1210/140240.497296(UTC):ERROR:av_sample_buffer_audio_renderer.mm(338)] AVSBAR status failed (seek to 0, offset 10000000). Error -11800(AVFoundationErrorDomain), underlying_err: Error Domain=NSOSStatusErrorDomain Code=1718449215 "(null)" UserInfo={AVErrorFourCharCode='fmt?'}
+[player_worker/31027:1210/140240.497331(UTC):WARNING:player_worker.cc(129)] Encountered player error 0 with message: AVSBAR status failed (seek to 0, offset 10000000). Error -11800(AVFoundationErrorDomain), underlying_err: Error Domain=NSOSStatusErrorDomain Code=1718449215 "(null)" UserInfo={AVErrorFourCharCode='fmt?'}
+[player_worker/31027:1210/140240.497377(UTC):ERROR:player_test_fixture.cc(457)] Got SbPlayerError 0 with message 'AVSBAR status failed (seek to 0, offset 10000000). Error -11800(AVFoundationErrorDomain), underlying_err: Error Domain=NSOSStatusErrorDomain Code=1718449215 "(null)" UserInfo={AVErrorFourCharCode='fmt?'}'
+[player_worker/31027:1210/140240.497418(UTC):ERROR:player_worker.cc(209)] Tried to write sample after error occurred.
+../../starboard/nplb/player_test_fixture.cc:334: Failure
+Failed
+Failed to write all samples.
+Stack trace:
+0 nplb 0x000102eb7c6c
+1 nplb 0x000102e8b2a8
+
+../../starboard/nplb/player_get_media_time_test.cc:106: Failure
+Expected: player_fixture.Write(samples) doesn't generate new fatal failures in the current thread.
+  Actual: it does.
+Stack trace:
+0 nplb 0x000102e8b2f0
+
+[/20739:1210/140245.499808(UTC):INFO:player_internal.cc(211)] Destroying SbPlayerPrivateImpl. There are 0 players.
+[/20739:1210/140245.499860(UTC):INFO:player_worker.cc(79)] Instance of PlayerWorker is released. We have 1 instances in total.
+[player_worker/31027:1210/140245.499898(UTC):INFO:filter_based_player_worker_handler.cc(407)] FilterBasedPlayerWorkerHandler stopped.
+[/259:1210/140245.500192(UTC):FATAL:player_test_fixture.cc(528)] Check failed: !destroy_player_called_ || HasReceivedPlayerState(kSbPlayerStateDestroyed). 
+	<unknown> [0x102eb76f0]
+	<unknown> [0x102eb747c]
+	<unknown> [0x102e8b360]
+	<unknown> [0x1030a70e8]
+	<unknown> [0x1030a7efc]
+	<unknown> [0x1030a8a44]
+	<unknown> [0x1030b6bc4]
+	<unknown> [0x1030b6584]
+	<unknown> [0x10332e6dc]
+	<unknown> [0x10332e75c]
+	<unknown> [0x1818c35ec]
+	<unknown> [0x1807749c4]
+	<unknown> [0x1807746b0]
+	<unknown> [0x180773d9c]
+	<unknown> [0x18076e914]
+	<unknown> [0x18076ddf0]
+	<unknown> [0x184adccc4]
+	<unknown> [0x1d20bbbb8]
+	<unknown> [0x1d20bff54]
+	<unknown> [0x10332e80c]
+	<unknown> [0x10332dd60]
+	<unknown> [0x102ebc824]
+	<unknown> [0x1037853d4]
+	<unknown> [0x103527e00]
+org.chromium.ost.chrome.unittests.dev: 69915

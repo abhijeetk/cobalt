@@ -50,6 +50,12 @@ static const NSString* kPlayerStatusContext = @"kPlayerStatusContext";
 static const NSString* kPlayerRateContext = @"kPlayerRateContext";
 
 /**
+ *  @brief The context used to track, through KVO, the player item buffer
+ *      state, to report the end of a stall.
+ */
+static const NSString* kPlaybackRecoveryContext = @"kPlaybackRecoveryContext";
+
+/**
  *  @brief The context used to track the HDCP status through KVO.
  */
 static const NSString*
@@ -214,6 +220,13 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
    *      Only accessed on the main thread.
    */
   BOOL _initializedReported;
+
+  /**
+   *  @brief Indicates that a stall during playback has been reported as
+   *      @c kSbPlayerStatePrerolling and that its end has not been reported
+   *      yet. Cleared by any reported state. Only accessed on the main thread.
+   */
+  BOOL _stalled;
 
   /**
    *  @brief Indicates that the output doesn't have hdcp protection.
@@ -392,6 +405,15 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
             forKeyPath:@"rate"
                options:0
                context:&kPlayerRateContext];
+  for (NSString* keyPath in @[
+         @"playbackBufferEmpty", @"playbackLikelyToKeepUp",
+         @"playbackBufferFull"
+       ]) {
+    [playerItem addObserver:self
+                 forKeyPath:keyPath
+                    options:0
+                    context:&kPlaybackRecoveryContext];
+  }
   [_player
       addObserver:self
        forKeyPath:@"outputObscuredDueToInsufficientExternalProtection"
@@ -406,7 +428,42 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
 }
 
 - (void)playbackStalled:(NSNotification*)notification {
-  [self updatePlayerStateOnMainThread:kSbPlayerStatePrerolling];
+  if ([NSThread isMainThread]) {
+    [self reportStall];
+    return;
+  }
+  __weak SBDApplicationPlayer* weakSelf = self;
+  dispatch_async(dispatch_get_main_queue(), ^{
+    [weakSelf reportStall];
+  });
+}
+
+// Reports a stall as kSbPlayerStatePrerolling. A stall after the player has
+// presented is an underflow during playback, whose end is reported as
+// kSbPlayerStatePresenting by -reportStallEndIfPlaybackCanContinue, when the
+// observed buffer state changes, or at once if playback can already continue.
+- (void)reportStall {
+  const BOOL presenting = _playerState == kSbPlayerStatePresenting;
+  [self updatePlayerState:kSbPlayerStatePrerolling];
+  if (presenting && !_destroyCalled) {
+    _stalled = YES;
+    [self reportStallEndIfPlaybackCanContinue];
+  }
+}
+
+- (void)reportStallEndIfPlaybackCanContinue {
+  if (!_stalled || _destroyCalled) {
+    return;
+  }
+  // AVPlayer.timeControlStatus is not used: when the stall notification is
+  // handled, it still reads AVPlayerTimeControlStatusPlaying, and changes to
+  // waiting shortly after.
+  AVPlayerItem* item = _player.currentItem;
+  if (!item.playbackLikelyToKeepUp && !item.playbackBufferFull) {
+    return;
+  }
+  SB_LOG(INFO) << "[UrlPlayer] Playback can continue after a stall.";
+  [self updatePlayerState:kSbPlayerStatePresenting];
 }
 
 - (void)playerItemDidReachEnd:(NSNotification*)notification {
@@ -512,6 +569,14 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
     return;
   } else if (context == &kPlayerStatusContext) {
     [self playerStatusDidChange:object];
+    return;
+  } else if (context == &kPlaybackRecoveryContext) {
+    // KVO notifies on the thread that changed the value; |_stalled| and the
+    // player state are main-thread only.
+    __weak SBDApplicationPlayer* weakSelf = self;
+    dispatch_async(dispatch_get_main_queue(), ^{
+      [weakSelf reportStallEndIfPlaybackCanContinue];
+    });
     return;
   } else if (context == &kPlayerRateContext) {
     __weak AVPlayer* player = _player;
@@ -786,6 +851,7 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
     return;
   }
   _playerState = state;
+  _stalled = NO;
   _errorOccurred = false;
   if (state == kSbPlayerStateInitialized || state == kSbPlayerStatePresenting) {
     CGSize naturalSize = _player.currentItem.presentationSize;
@@ -886,6 +952,12 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
 - (void)removePlayerNotifications {
   [_player removeObserver:self forKeyPath:@"status"];
   [_player removeObserver:self forKeyPath:@"rate"];
+  for (NSString* keyPath in @[
+         @"playbackBufferEmpty", @"playbackLikelyToKeepUp",
+         @"playbackBufferFull"
+       ]) {
+    [_player.currentItem removeObserver:self forKeyPath:keyPath];
+  }
   [_player removeObserver:self
                forKeyPath:@"outputObscuredDueToInsufficientExternalProtection"];
   [_player.currentItem removeObserver:self forKeyPath:@"status"];

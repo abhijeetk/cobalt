@@ -4,6 +4,9 @@
 
 #include "media/mojo/clients/mojo_renderer.h"
 
+#include <time.h>
+#define ABH_US() (clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 1000)
+
 #include <utility>
 
 #include "base/functional/bind.h"
@@ -205,6 +208,7 @@ void MojoRenderer::OnTimeUpdate(base::TimeDelta time,
            << capture_time << ")";
   DCHECK(task_runner_->RunsTasksInCurrentSequence());
 
+  LOG(INFO) << "[ABHIJEET][SEEK] MojoRenderer::OnTimeUpdate time=" << time << " max_time=" << max_time << " mono_us=" << ABH_US();
   base::AutoLock auto_lock(lock_);
   media_time_interpolator_.SetBounds(time, max_time, capture_time);
 }
@@ -213,6 +217,7 @@ void MojoRenderer::OnBufferingStateChange(BufferingState state,
                                           BufferingStateChangeReason reason) {
   DVLOG(2) << __func__;
   DCHECK(task_runner_->RunsTasksInCurrentSequence());
+  LOG(INFO) << "[ABHIJEET][SEEK] MojoRenderer::OnBufferingStateChange (from mojo) state=" << state << " mono_us=" << ABH_US();
   client_->OnBufferingStateChange(state, reason);
 }
 
@@ -349,6 +354,7 @@ void MojoRenderer::OnFlushed() {
   DVLOG(1) << __func__;
   DCHECK(task_runner_->RunsTasksInCurrentSequence());
   DCHECK(flush_cb_);
+  LOG(INFO) << "[ABHIJEET][SEEK] MojoRenderer::OnFlushed (flush ack)" << " mono_us=" << ABH_US();
 
   std::move(flush_cb_).Run();
 }

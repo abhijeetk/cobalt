@@ -4,6 +4,9 @@
 
 #include "media/base/pipeline_impl.h"
 
+#include <time.h>
+#define ABH_US() (clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 1000)
+
 #include <algorithm>
 #include <memory>
 #include <utility>
@@ -934,6 +937,7 @@ void PipelineImpl::RendererWrapper::OnBufferingStateChange(
     BufferingStateChangeReason reason) {
   DCHECK(media_task_runner_->RunsTasksInCurrentSequence());
   DVLOG(2) << __func__ << "(" << state << ", " << reason << ") ";
+  LOG(INFO) << "[ABHIJEET][SEEK] RendererWrapper::OnBufferingStateChange posting to main state=" << state << " mono_us=" << ABH_US();
 
   main_task_runner_->PostTask(
       FROM_HERE, base::BindOnce(&PipelineImpl::OnBufferingStateChange,
@@ -1082,6 +1086,7 @@ void PipelineImpl::RendererWrapper::CompleteSeek(base::TimeDelta seek_time,
   shared_state_.renderer->SetPlaybackRate(playback_rate_);
 
   SetState(State::kPlaying);
+  LOG(INFO) << "[ABHIJEET][SEEK] RendererWrapper::CompleteSeek posted OnSeekDone seek_time=" << seek_time << " mono_us=" << ABH_US();
   main_task_runner_->PostTask(
       FROM_HERE,
       base::BindOnce(&PipelineImpl::OnSeekDone, weak_pipeline_, false));
@@ -1550,6 +1555,7 @@ base::TimeDelta PipelineImpl::GetMediaTime() const {
   // It is expected that such events are transient and will be recovered as
   // rendering continues over time.
   if (media_time < last_media_time_) {
+    LOG(INFO) << "[ABHIJEET][SEEK] PipelineImpl::GetMediaTime CLAMPED actual=" << media_time << " last=" << last_media_time_ << " mono_us=" << ABH_US();
     DVLOG(2) << __func__ << ": actual=" << media_time
              << " clamped=" << last_media_time_;
     return last_media_time_;
@@ -1658,6 +1664,7 @@ void PipelineImpl::OnBufferingStateChange(BufferingState state,
   DCHECK(IsRunning());
 
   DCHECK(client_);
+  LOG(INFO) << "[ABHIJEET][SEEK] PipelineImpl::OnBufferingStateChange (main) state=" << state << " seek_time_=" << seek_time_ << " mono_us=" << ABH_US();
   client_->OnBufferingStateChange(state, reason);
 }
 
@@ -1758,6 +1765,7 @@ void PipelineImpl::OnSeekDone(bool is_suspended) {
   DCHECK(thread_checker_.CalledOnValidThread());
   DCHECK(IsRunning());
 
+  LOG(INFO) << "[ABHIJEET][SEEK] PipelineImpl::OnSeekDone (main) seek_time_=" << seek_time_ << " mono_us=" << ABH_US();
   seek_time_ = kNoTimestamp;
   is_suspended_ = is_suspended;
 

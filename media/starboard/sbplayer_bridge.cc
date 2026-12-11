@@ -14,6 +14,9 @@
 
 #include "media/starboard/sbplayer_bridge.h"
 
+#include <time.h>
+#define ABH_US() (clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 1000)
+
 #include <algorithm>
 #include <atomic>
 #include <iomanip>
@@ -494,6 +497,8 @@ void SbPlayerBridge::PrepareForSeek() {
   }
 
   ++ticket_;
+  LOG(INFO) << "[ABHIJEET][SEEK] SbPlayerBridge::PrepareForSeek ticket="
+            << ticket_ << " mono_us=" << ABH_US();
   sbplayer_interface_->SetPlaybackRate(player_, 0.f);
 }
 
@@ -522,7 +527,11 @@ void SbPlayerBridge::Seek(TimeDelta time) {
   DCHECK(SbPlayerIsValid(player_));
 
   ++ticket_;
+  LOG(INFO) << "[ABHIJEET][SEEK] SbPlayerBridge::Seek time=" << time
+            << " ticket=" << ticket_ << " mono_us=" << ABH_US();
   sbplayer_interface_->Seek(player_, time, ticket_);
+  LOG(INFO) << "[ABHIJEET][SEEK] SbPlayerBridge::Seek SbPlayerSeek returned"
+            << " mono_us=" << ABH_US();
 }
 
 void SbPlayerBridge::SetVolume(float volume) {
@@ -548,9 +557,15 @@ void SbPlayerBridge::SetPlaybackRate(double playback_rate) {
   }
 
   if (seek_pending_) {
+    LOG(INFO) << "[ABHIJEET][SEEK] SbPlayerBridge::SetPlaybackRate deferred "
+                 "(seek_pending) rate="
+              << playback_rate << " mono_us=" << ABH_US();
     return;
   }
 
+  LOG(INFO)
+      << "[ABHIJEET][SEEK] SbPlayerBridge::SetPlaybackRate -> SbPlayer rate="
+      << playback_rate << " mono_us=" << ABH_US();
   sbplayer_interface_->SetPlaybackRate(player_, playback_rate);
 }
 
@@ -1230,8 +1245,15 @@ void SbPlayerBridge::OnPlayerStatus(SbPlayer player,
   DCHECK_NE(state_, kSuspended);
 
   if (ticket != SB_PLAYER_INITIAL_TICKET && ticket != ticket_) {
+    LOG(INFO)
+        << "[ABHIJEET][SEEK] SbPlayerBridge::OnPlayerStatus DROPPED state="
+        << state << " ticket=" << ticket << " cur=" << ticket_
+        << " mono_us=" << ABH_US();
     return;
   }
+  LOG(INFO) << "[ABHIJEET][SEEK] SbPlayerBridge::OnPlayerStatus ACCEPTED state="
+            << state << " ticket=" << ticket << " cur=" << ticket_
+            << " seek_pending=" << seek_pending_ << " mono_us=" << ABH_US();
 
   // Store the player state. Helpful for SbPlayerDestroy UMAs.
   switch (state) {

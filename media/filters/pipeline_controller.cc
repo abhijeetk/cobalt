@@ -4,6 +4,10 @@
 
 #include "media/filters/pipeline_controller.h"
 
+#include <time.h>
+#define ABH_US() (clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 1000)
+#include "base/logging.h"
+
 #include "base/functional/bind.h"
 #include "media/base/demuxer.h"
 
@@ -81,6 +85,7 @@ void PipelineController::Seek(base::TimeDelta time, bool time_updated) {
 
   pending_seek_time_ = time;
   pending_seek_ = true;
+  LOG(INFO) << "[ABHIJEET][SEEK] PipelineController::Seek " << time << " state=" << static_cast<int>(state_) << " waiting_for_seek=" << waiting_for_seek_ << " mono_us=" << ABH_US();
   Dispatch();
 }
 
@@ -325,6 +330,7 @@ void PipelineController::Dispatch() {
 
     pending_seek_ = false;
     state_ = State::SEEKING;
+    LOG(INFO) << "[ABHIJEET][SEEK] PipelineController::Dispatch -> pipeline Seek " << seek_time_ << " mono_us=" << ABH_US();
     pipeline_->Seek(seek_time_,
                     base::BindOnce(&PipelineController::OnPipelineStatus,
                                    weak_factory_.GetWeakPtr(), State::PLAYING));
@@ -345,6 +351,7 @@ void PipelineController::Dispatch() {
     pending_seek_except_start_ = false;
     bool was_pending_time_updated = pending_time_updated_;
     pending_time_updated_ = false;
+    LOG(INFO) << "[ABHIJEET][SEEK] PipelineController::Dispatch -> seeked_cb (OnPipelineSeeked)" << " mono_us=" << ABH_US();
     seeked_cb_.Run(was_pending_time_updated);
     return;
   }

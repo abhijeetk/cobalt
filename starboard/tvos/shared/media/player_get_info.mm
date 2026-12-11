@@ -13,9 +13,14 @@
 // limitations under the License.
 
 #import <Foundation/Foundation.h>
+#include <pthread.h>
+#include <time.h>
 
 #include <cstdint>
 #include <limits>
+
+#include "starboard/common/log.h"
+#define ABH_US() (clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 1000)
 
 #include "starboard/configuration.h"
 #include "starboard/player.h"
@@ -23,6 +28,11 @@
 #import "starboard/tvos/shared/media/application_player.h"
 #import "starboard/tvos/shared/media/player_manager.h"
 #import "starboard/tvos/shared/starboard_application.h"
+
+// [ABHIJEET] PROBE: implemented in application_player.mm.
+@interface SBDApplicationPlayer (AbhProbe)
+- (void)abhProbeGetInfo;
+@end
 
 namespace {
 
@@ -48,8 +58,11 @@ void SbPlayerGetInfo(SbPlayer player, SbPlayerInfo* out_player_info) {
       SBDApplicationPlayer* applicationPlayer =
           [playerManager applicationPlayerForStarboardPlayer:player];
 
+      [applicationPlayer abhProbeGetInfo];  // [ABHIJEET] PROBE
+      const uint64_t abh0 = ABH_US();
       out_player_info->current_media_timestamp =
           applicationPlayer.currentMediaTime;
+      const uint64_t abh1 = ABH_US();
 
       if (applicationPlayer.duration == NSIntegerMax) {
         out_player_info->duration = std::numeric_limits<int64_t>::max();
@@ -61,9 +74,11 @@ void SbPlayerGetInfo(SbPlayer player, SbPlayerInfo* out_player_info) {
           static_cast<int>(applicationPlayer.frameWidth);
       out_player_info->frame_height =
           static_cast<int>(applicationPlayer.frameHeight);
+      const uint64_t abh2 = ABH_US();
       out_player_info->is_paused = applicationPlayer.paused;
       out_player_info->playback_rate = applicationPlayer.playbackRate;
       out_player_info->volume = applicationPlayer.volume;
+      const uint64_t abh3 = ABH_US();
       out_player_info->dropped_video_frames =
           applicationPlayer.totalDroppedFrames;
       out_player_info->total_video_frames = applicationPlayer.totalFrames;
@@ -83,6 +98,17 @@ void SbPlayerGetInfo(SbPlayer player, SbPlayerInfo* out_player_info) {
 
       // Unfilled fields
       out_player_info->corrupted_video_frames = 0;
+      const uint64_t abh4 = ABH_US();
+      if (abh4 - abh0 > 3000) {
+        SB_LOG(INFO) << "[ABHIJEET][SEEK] SbPlayerGetInfo SLOW total_us="
+                     << (abh4 - abh0) << " currentTime_us=" << (abh1 - abh0)
+                     << " duration+size_us=" << (abh2 - abh1)
+                     << " paused+rate+volume_us=" << (abh3 - abh2)
+                     << " frames+date_us=" << (abh4 - abh3)
+                     << " mono_us=" << abh4
+                     << " main=" << (NSThread.isMainThread ? 1 : 0)
+                     << " tid=" << pthread_mach_thread_np(pthread_self());
+      }
       return;
     }
   }

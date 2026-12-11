@@ -448,9 +448,9 @@ void StarboardRenderer::Flush(base::OnceClosure flush_cb) {
   // Like RendererImpl, do not report BUFFERING_HAVE_NOTHING to the client on
   // Flush(): the pipeline ends a seek on the next BUFFERING_HAVE_ENOUGH, and a
   // HAVE_NOTHING arriving after the pipeline seek completes would end the seek
-  // in Blink at HAVE_CURRENT_DATA, before the SbPlayer presents. The state is
-  // kept so that GetMediaTime() reports |seek_time_| until then.
+  // in Blink at HAVE_CURRENT_DATA, before the SbPlayer presents.
   buffering_state_ = BUFFERING_HAVE_NOTHING;
+  seek_pending_ = true;
 
   // The function can be called when there are in-flight Demuxer::Read() calls
   // posted in OnDemuxerStreamRead(), we will wait until they are completed.
@@ -475,6 +475,7 @@ void StarboardRenderer::StartPlayingFrom(TimeDelta time) {
   // set before the delayed retry below, as the pipeline already queries media
   // time once StartPlayingFrom() has been called.
   seek_time_ = time;
+  seek_pending_ = true;
 
   if (audio_read_in_progress_ || video_read_in_progress_) {
     constexpr TimeDelta kDelay = base::Milliseconds(50);
@@ -588,17 +589,14 @@ TimeDelta StarboardRenderer::GetMediaTime() {
   }
 #endif  // BUILDFLAG(IS_IOS_TVOS)
 
-  // |buffering_state_| is BUFFERING_HAVE_NOTHING from Flush() until the
-  // SbPlayer reports kSbPlayerStatePresenting, i.e. while a seek is pending.
   // SbPlayerGetInfo() may keep reporting the pre-seek position until the
   // SbPlayer completes the seek asynchronously. PipelineImpl clamps media time
   // so that it never goes backwards, so leaking a stale pre-seek position here
   // would freeze currentTime after a backwards seek until playback catches up.
-  // Report the seek time until the SbPlayer presents.
-  // Note that this has to be revisited if StarboardRenderer ever reports
-  // underflow via BUFFERING_HAVE_NOTHING during playback, as media time would
-  // then jump back to the last seek time.
-  if (buffering_state_ == BUFFERING_HAVE_NOTHING) {
+  // Report the seek time until the SbPlayer presents. This is tied to the
+  // pending seek rather than to |buffering_state_|, so that underflow during
+  // playback does not move media time back to the last seek time.
+  if (seek_pending_) {
     media_time = seek_time_;
   }
 
@@ -1310,6 +1308,7 @@ void StarboardRenderer::OnPlayerStatus(SbPlayerState state) {
       break;
     case kSbPlayerStatePresenting:
       buffering_state_ = BUFFERING_HAVE_ENOUGH;
+      seek_pending_ = false;
       PostBufferingStateChange(buffering_state_,
                                BUFFERING_CHANGE_REASON_UNKNOWN);
       UpdateAudioWriteDuration();

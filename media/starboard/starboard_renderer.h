@@ -324,6 +324,9 @@ class MEDIA_EXPORT StarboardRenderer : public Renderer,
   DefaultSbPlayerInterface sbplayer_interface_;
 
   TimeDelta seek_time_;
+  // True from Flush() or StartPlayingFrom() until the SbPlayer presents, i.e.
+  // while a seek is pending. GetMediaTime() reports |seek_time_| meanwhile.
+  bool seek_pending_ = true;
 
   // The two variables below should always contain the same value.  They are
   // kept as separate variables so we can keep the existing implementation as

@@ -21,7 +21,9 @@ main_dec_9 = ae64fb7e1b852  "cobalt: Enable kCobaltFlushStorageOnFreeze by defau
         |
         `-- wip/issue-1-starboard-renderer-flush-no-have-nothing   (2026-12-10, from d6c0ecd7cfd7a)
               b448c4ea45fe7  media: Do not report BUFFERING_HAVE_NOTHING from StarboardRenderer::Flush()
-              <next>         seek-investigation: notes, test pages, tools and logs (this folder)
+              3e8a172f98154  seek-investigation: Add notes, test pages, tools and logs (this folder)
+              ec153c46b89fc  DO NOT SUBMIT: Add [ABHIJEET][SEEK] seek tracing
+              <next>         seek-investigation: branch notes update
 ```
 
 Branch names follow `wip/issue-<number>-<topic>`, where the number is the issue number in
@@ -42,9 +44,19 @@ Branch names follow `wip/issue-<number>-<topic>`, where the number is the issue 
   commit, so it builds and passes on its own and can be cherry-picked without the notes.
 - The investigation folder (notes, test pages, tools, logs) goes in a separate commit at the tip of
   the branch. Leave it out when sending a fix upstream.
-- The `[ABHIJEET][SEEK]` tracing is never committed. It stays uncommitted in the working tree, and
-  a copy is saved as a patch: `seek-tracing-logs-at-b448c4ea45fe7.patch` (10 files, applies on
-  `b448c4ea45fe7`). The older `seek-tracing-logs.patch` is an earlier version.
+- The `[ABHIJEET][SEEK]` tracing is its own commit, `ec153c46b89fc` ("DO NOT SUBMIT"), at the tip
+  (owner decision, 2026-12-11). Before that it was kept uncommitted. Never send it upstream.
+  - The pre-commit clang-format hook rewrapped its `LOG` lines. Only line breaks changed, and the
+    logged text is the same. The tip was rebuilt after the commit (`cobalt media_unittests`,
+    simulator, rc 0).
+  - `seek-tracing-logs-at-b448c4ea45fe7.patch` is the tracing before that rewrap. The older
+    `seek-tracing-logs.patch` is an earlier version.
+- Order of commits on a branch: fix commits first, then the notes commit, then the tracing commit.
+  To build or test a fix without the tracing, check out the fix commit, or revert
+  `ec153c46b89fc` in a scratch tree.
+- Building the fix commit on its own, without the tracing, was skipped by owner decision
+  (2026-12-11). The separation of the commits stands in for it, and CI covers it when the fix goes
+  for review.
 - To be fixed before anything goes upstream:
   - The `Refs: seek-investigation-20261209/...` trailers on `b67c12d397842`, `706b91b7be800` and
     `d6c0ecd7cfd7a` point to local files. Reword them (for example to a bug ID) or remove them.

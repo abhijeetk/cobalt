@@ -50,7 +50,9 @@ typedef enum SbPlayerState {
   // The player is prerolling, collecting enough data to fill the pipeline
   // before presentation starts. After the first preroll is completed, there
   // should always be a video frame to render, even if the player goes back to
-  // Prerolling after a Seek.
+  // Prerolling after a Seek. A player that runs out of data during playback may
+  // also go back to Prerolling, with the current ticket, and reports Presenting
+  // again once playback can continue.
   kSbPlayerStatePrerolling,
 
   // The player is presenting media, and it is either paused or actively playing

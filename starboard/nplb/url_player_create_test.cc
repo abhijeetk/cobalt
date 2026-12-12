@@ -422,24 +422,20 @@ TEST_F(SbUrlPlayerPrepareTest, SeekAfterInitializedReachesPresenting) {
   EXPECT_TRUE(errors().empty());
 }
 
-TEST_F(SbUrlPlayerPrepareTest, SeekBeforeInitializedIsIgnored) {
+// SbPlayerSeek() may be called at any time after the player is created. A seek
+// that arrives before AVPlayer is ready runs once Initialized is reported, and
+// Initialized keeps the initial ticket.
+TEST_F(SbUrlPlayerPrepareTest, SeekBeforeInitializedRunsAfterInitialized) {
   ASSERT_NO_FATAL_FAILURE(CreatePlayer(kFixturePath));
 
   SbPlayerSeek(player_, 0, kSeekTicket);
 
   ASSERT_NO_FATAL_FAILURE(WaitForPlayerState(
       kSbPlayerStateInitialized, SB_PLAYER_INITIAL_TICKET, kPrepareTimeout));
-
-  // WaitForPlayerState() stops at the state it wants, so a later Prerolling
-  // would otherwise go unrecorded and unnoticed.
-  DrainCallbacksFor(kSettleTime);
-  EXPECT_FALSE(HasReceivedPlayerState(kSbPlayerStatePrerolling, kSeekTicket));
+  ASSERT_NO_FATAL_FAILURE(
+      WaitForPlayerState(kSbPlayerStatePresenting, kSeekTicket, kSeekTimeout));
+  EXPECT_TRUE(HasReceivedPlayerState(kSbPlayerStatePrerolling, kSeekTicket));
   EXPECT_TRUE(errors().empty());
-
-  // Dropping the early seek does not cost the player its usability.
-  SbPlayerSeek(player_, 0, kSecondSeekTicket);
-  ASSERT_NO_FATAL_FAILURE(WaitForPlayerState(kSbPlayerStatePresenting,
-                                             kSecondSeekTicket, kSeekTimeout));
 }
 
 TEST_F(SbUrlPlayerPrepareTest, BackToBackSeeksReportPresentingOnce) {
@@ -479,7 +475,7 @@ TEST_F(SbUrlPlayerPrepareTest, GetInfoReportsSeekTargetOnceSeekIsIssued) {
   EXPECT_TRUE(errors().empty());
 }
 
-TEST_F(SbUrlPlayerPrepareTest, GetInfoIgnoresSeekBeforeInitialized) {
+TEST_F(SbUrlPlayerPrepareTest, GetInfoReportsSeekBeforeInitializedTarget) {
   ASSERT_NO_FATAL_FAILURE(CreatePlayer(kFixturePath));
 
   SbPlayerSeek(player_, kSeekTarget, kSeekTicket);
@@ -487,10 +483,15 @@ TEST_F(SbUrlPlayerPrepareTest, GetInfoIgnoresSeekBeforeInitialized) {
   ASSERT_NO_FATAL_FAILURE(WaitForPlayerState(
       kSbPlayerStateInitialized, SB_PLAYER_INITIAL_TICKET, kPrepareTimeout));
 
-  // The ignored seek leaves the paused player at the start.
+  // The seek is still to run, so its target is reported.
   SbPlayerInfo info = {};
   SbPlayerGetInfo(player_, &info);
-  EXPECT_LT(info.current_media_timestamp, kSeekTarget);
+  EXPECT_EQ(info.current_media_timestamp, kSeekTarget);
+
+  ASSERT_NO_FATAL_FAILURE(
+      WaitForPlayerState(kSbPlayerStatePresenting, kSeekTicket, kSeekTimeout));
+  SbPlayerGetInfo(player_, &info);
+  EXPECT_NEAR(info.current_media_timestamp, kSeekTarget, kSeekTolerance);
   EXPECT_TRUE(errors().empty());
 }
 

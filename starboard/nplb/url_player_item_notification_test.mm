@@ -335,5 +335,27 @@ TEST_F(SbUrlPlayerItemNotificationTest, InterruptedSeekIsReportedAtItsTarget) {
       << "The interrupted seek was reported as complete away from its target.";
 }
 
+// To seek during playback, Chromium asks for rate 0, seeks, and asks for the
+// playback rate again right away. The URL player starts the seek from a block
+// on the main queue, so the rate has to take effect after it: otherwise
+// AVPlayer plays on from the old position until the seek starts.
+TEST_F(SbUrlPlayerItemNotificationTest, RateAskedForAfterSeekWaitsForSeek) {
+  ASSERT_NO_FATAL_FAILURE(StartPlaying());
+  constexpr int kSeekTicket = SB_PLAYER_INITIAL_TICKET + 2;
+
+  ASSERT_TRUE(SbPlayerSetPlaybackRate(player_, 0.0));
+  SbPlayerSeek(player_, 1'000'000, kSeekTicket);
+  ASSERT_TRUE(SbPlayerSetPlaybackRate(player_, 1.0));
+
+  const StatusEvent prerolling =
+      WaitForState(kSbPlayerStatePrerolling, kStateTimeout);
+  ASSERT_TRUE(prerolling.valid) << "The seek did not start.";
+  EXPECT_EQ(prerolling.ticket, kSeekTicket);
+  EXPECT_EQ(prerolling.av_player_rate, 0.0f)
+      << "AVPlayer played before the seek started.";
+  EXPECT_TRUE(WaitForAVPlayerRate(1.0, kStateTimeout))
+      << "The rate asked for after the seek never took effect.";
+}
+
 }  // namespace
 }  // namespace nplb

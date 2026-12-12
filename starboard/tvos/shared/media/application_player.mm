@@ -227,6 +227,15 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
   BOOL _initializedReported;
 
   /**
+   *  @brief Indicates that a seek arrived before @c kSbPlayerStateInitialized
+   *      was reported, and runs once it has been, to @c _deferredSeekTime
+   *      with @c _deferredSeekTicket. Only accessed on the main thread.
+   */
+  BOOL _seekDeferred;
+  NSInteger _deferredSeekTime;
+  int _deferredSeekTicket;
+
+  /**
    *  @brief Indicates that a stall during playback has been reported as
    *      @c kSbPlayerStatePrerolling and that its end has not been reported
    *      yet. Cleared by any reported state. Only accessed on the main thread.
@@ -619,6 +628,13 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
   _initializedReported = YES;
   SB_LOG(INFO) << "[UrlPlayer] AVPlayer and its item are ready to play.";
   [self updatePlayerState:kSbPlayerStateInitialized];
+  if (_seekDeferred) {
+    _seekDeferred = NO;
+    SB_LOG(INFO) << "[UrlPlayer] Running the seek to " << _deferredSeekTime
+                 << " deferred until now.";
+    _ticket = _deferredSeekTicket;
+    self.currentMediaTime = _deferredSeekTime;
+  }
 }
 
 - (void)startAccessLogTimer {
@@ -906,17 +922,14 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
     _seekPending = true;
   }
   dispatch_async(dispatch_get_main_queue(), ^{
-    // Return before assigning _ticket, so that the Initialized still to come
-    // carries SB_PLAYER_INITIAL_TICKET.
+    // Deferred without assigning _ticket, so that the Initialized still to
+    // come carries SB_PLAYER_INITIAL_TICKET. A later seek replaces it.
     if (!self->_initializedReported) {
-      SB_LOG(WARNING) << "[UrlPlayer] Seek to " << time
-                      << " ignored: the player is not initialized yet.";
-      @synchronized(self) {
-        // Left set if a later seek is pending.
-        if (self->_seekTicket == ticket) {
-          self->_seekPending = false;
-        }
-      }
+      SB_LOG(INFO) << "[UrlPlayer] Seek to " << time
+                   << " deferred: the player is not initialized yet.";
+      self->_seekDeferred = YES;
+      self->_deferredSeekTime = time;
+      self->_deferredSeekTicket = ticket;
       return;
     }
     self->_ticket = ticket;

@@ -14,6 +14,7 @@
 
 #import <AVFoundation/AVFoundation.h>
 #import <Foundation/Foundation.h>
+#include <unistd.h>
 
 #include <string>
 
@@ -34,7 +35,8 @@
 // tests post the notifications the URL player observes from a background
 // queue, the way AVFoundation is allowed to, and check that the player state
 // they change is still updated and reported on the main thread, where the
-// rest of the URL player state is written.
+// rest of the URL player state is written. The last tests check how the URL
+// player handles AVPlayer changing its own rate.
 
 namespace nplb {
 namespace {
@@ -75,7 +77,11 @@ class SbUrlPlayerItemNotificationTest : public ::testing::Test {
 
   // The item the URL player registered its notification observers for.
   // Called on the test thread, which is the main thread on tvOS.
-  AVPlayerItem* GetPlayerItem() {
+  AVPlayerItem* GetPlayerItem() { return GetAVPlayer().currentItem; }
+
+  // The AVPlayer behind the URL player. Called on the test thread, which is
+  // the main thread on tvOS.
+  AVPlayer* GetAVPlayer() {
     SBDApplicationPlayer* application_player =
         [SBDGetApplication().playerManager
             applicationPlayerForStarboardPlayer:player_];
@@ -83,7 +89,36 @@ class SbUrlPlayerItemNotificationTest : public ::testing::Test {
     if (![layer isKindOfClass:[AVPlayerLayer class]]) {
       return nil;
     }
-    return ((AVPlayerLayer*)layer).player.currentItem;
+    return ((AVPlayerLayer*)layer).player;
+  }
+
+  // Seeks to 0, waits for Presenting, and asks for playback at rate 1.
+  void StartPlaying() {
+    ASSERT_NO_FATAL_FAILURE(CreatePlayerAndWaitForInitialized());
+    SbPlayerSeek(player_, 0, SB_PLAYER_INITIAL_TICKET + 1);
+    ASSERT_TRUE(WaitForState(kSbPlayerStatePresenting, kStateTimeout).valid)
+        << "The seek did not complete.";
+    ASSERT_TRUE(SbPlayerSetPlaybackRate(player_, 1.0));
+    ASSERT_TRUE(WaitForAVPlayerRate(1.0, kStateTimeout))
+        << "AVPlayer did not start playing.";
+  }
+
+  // Pumps the main loop until AVPlayer.rate is |rate|. Returns false if it
+  // is not within |timeout|.
+  bool WaitForAVPlayerRate(float rate, int64_t timeout) {
+    const int64_t wait_end = starboard::CurrentMonotonicTime() + timeout;
+    while (GetAVPlayer().rate != rate) {
+      if (starboard::CurrentMonotonicTime() >= wait_end) {
+        return false;
+      }
+      PumpMainLoop(10'000);  // 10ms
+    }
+    return true;
+  }
+
+  // Pumps the main loop for |duration| microseconds.
+  static void PumpMainLoop(int64_t duration) {
+    starboard::RunTestBlockingAction([duration] { usleep(duration); });
   }
 
   // Posts |name| for |item| from a background queue and returns once it has
@@ -226,6 +261,45 @@ TEST_F(SbUrlPlayerItemNotificationTest,
   EXPECT_FALSE(
       WaitForState(kSbPlayerStatePresenting, kNoPresentingTimeout).valid)
       << "A stall before the first seek reported Presenting.";
+}
+
+// AVPlayer can set its own rate to 0 while Chromium still asks for playback:
+// on the simulator after about 86 s of stall, and right after starting. No
+// SbPlayer state reports a pause, so the page would wait forever. The URL
+// player asks AVPlayer for the requested rate again.
+TEST_F(SbUrlPlayerItemNotificationTest,
+       PauseNotRequestedRestoresRequestedRate) {
+  ASSERT_NO_FATAL_FAILURE(StartPlaying());
+
+  // Behind the URL player, the way AVPlayer pauses itself.
+  GetAVPlayer().rate = 0;
+
+  EXPECT_TRUE(WaitForAVPlayerRate(1.0, kStateTimeout))
+      << "A pause Chromium did not ask for was not undone.";
+}
+
+TEST_F(SbUrlPlayerItemNotificationTest, RequestedPauseIsKept) {
+  ASSERT_NO_FATAL_FAILURE(StartPlaying());
+
+  ASSERT_TRUE(SbPlayerSetPlaybackRate(player_, 0.0));
+  ASSERT_TRUE(WaitForAVPlayerRate(0.0, kStateTimeout));
+
+  PumpMainLoop(1'000'000);  // 1s
+  EXPECT_EQ(GetAVPlayer().rate, 0.0f)
+      << "A pause Chromium asked for was undone.";
+}
+
+TEST_F(SbUrlPlayerItemNotificationTest, PauseAtEndOfStreamIsKept) {
+  ASSERT_NO_FATAL_FAILURE(StartPlaying());
+
+  // The fixture is about 2.7 s long.
+  constexpr int64_t kEndTimeout = 10'000'000;  // 10s
+  ASSERT_TRUE(WaitForState(kSbPlayerStateEndOfStream, kEndTimeout).valid)
+      << "Playback did not reach the end.";
+
+  PumpMainLoop(1'000'000);  // 1s
+  EXPECT_EQ(GetAVPlayer().rate, 0.0f)
+      << "AVPlayer was asked to play again after the end of the stream.";
 }
 
 }  // namespace

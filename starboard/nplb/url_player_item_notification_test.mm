@@ -54,6 +54,9 @@ class SbUrlPlayerItemNotificationTest : public ::testing::Test {
     SbPlayerState state = kSbPlayerStateInitialized;
     int ticket = SB_PLAYER_INITIAL_TICKET;
     bool on_main_thread = false;
+    // AVPlayer's position and rate when the state was reported.
+    double av_player_time = 0;
+    float av_player_rate = 0;
   };
 
   void TearDown() override {
@@ -165,10 +168,15 @@ class SbUrlPlayerItemNotificationTest : public ::testing::Test {
     event.state = state;
     event.ticket = ticket;
     event.on_main_thread = [NSThread isMainThread];
+    auto* test = static_cast<SbUrlPlayerItemNotificationTest*>(context);
+    if (event.on_main_thread && SbPlayerIsValid(test->player_)) {
+      AVPlayer* av_player = test->GetAVPlayer();
+      event.av_player_time = CMTimeGetSeconds(av_player.currentTime);
+      event.av_player_rate = av_player.rate;
+    }
     SB_LOG(INFO) << "URL player state " << state << " ticket " << ticket
                  << " on_main_thread " << event.on_main_thread;
-    static_cast<SbUrlPlayerItemNotificationTest*>(context)->status_events_.Put(
-        event);
+    test->status_events_.Put(event);
   }
 
   static void EncryptedMediaCallback(SbPlayer player,
@@ -300,6 +308,31 @@ TEST_F(SbUrlPlayerItemNotificationTest, PauseAtEndOfStreamIsKept) {
   PumpMainLoop(1'000'000);  // 1s
   EXPECT_EQ(GetAVPlayer().rate, 0.0f)
       << "AVPlayer was asked to play again after the end of the stream.";
+}
+
+// AVPlayer completes a seek with finished == NO when something interrupts it,
+// for instance -cancelPendingSeeks. Unless a newer seek replaced it, the seek
+// has not reached its target, and must not be reported as complete there.
+TEST_F(SbUrlPlayerItemNotificationTest, InterruptedSeekIsReportedAtItsTarget) {
+  ASSERT_NO_FATAL_FAILURE(CreatePlayerAndWaitForInitialized());
+  AVPlayerItem* item = GetPlayerItem();
+  ASSERT_TRUE(item != nil);
+  constexpr int kSeekTicket = SB_PLAYER_INITIAL_TICKET + 1;
+  constexpr int64_t kSeekTarget = 1'000'000;  // 1s
+
+  SbPlayerSeek(player_, kSeekTarget, kSeekTicket);
+  // SbPlayerSeek starts the AVPlayer seek from a block on the main queue. This
+  // block runs right after that one, and interrupts the seek.
+  dispatch_async(dispatch_get_main_queue(), ^{
+    [item cancelPendingSeeks];
+  });
+
+  const StatusEvent presenting =
+      WaitForState(kSbPlayerStatePresenting, kStateTimeout);
+  ASSERT_TRUE(presenting.valid) << "The seek was never reported as complete.";
+  EXPECT_EQ(presenting.ticket, kSeekTicket);
+  EXPECT_NEAR(presenting.av_player_time, 1.0, 0.05)
+      << "The interrupted seek was reported as complete away from its target.";
 }
 
 }  // namespace

@@ -832,9 +832,16 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
     return;
   }
   [self updatePlayerState:kSbPlayerStatePrerolling];
-  const int seekTicket = _ticket;
+  [self startSeekTo:currentMediaTime ticket:_ticket retryIfInterrupted:YES];
+}
+
+// Starts the AVPlayer seek for |ticket|, and reports Presenting when it
+// completes, unless a newer seek replaced it.
+- (void)startSeekTo:(NSInteger)time
+                ticket:(int)seekTicket
+    retryIfInterrupted:(BOOL)retryIfInterrupted {
   __weak SBDApplicationPlayer* weakSelf = self;
-  [_player seekToTime:CMTimeMake(currentMediaTime, 1000000)
+  [_player seekToTime:CMTimeMake(time, 1000000)
         toleranceBefore:kCMTimeZero
          toleranceAfter:kCMTimeZero
       completionHandler:^(BOOL finished) {
@@ -842,12 +849,29 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
         // written on main.
         dispatch_async(dispatch_get_main_queue(), ^{
           SBDApplicationPlayer* strongSelf = weakSelf;
-          if (!strongSelf) {
+          if (!strongSelf || strongSelf->_destroyCalled) {
             return;
           }
           // A newer seek has replaced this one and reports its own completion.
           if (seekTicket != strongSelf->_ticket) {
             return;
+          }
+          // Something other than a newer seek interrupted this one, for
+          // instance -[AVPlayerItem cancelPendingSeeks], so AVPlayer has not
+          // reached the target yet. The seek is started once more. If that
+          // one is interrupted too, it is reported as complete, so that the
+          // pipeline does not wait forever.
+          if (!finished) {
+            if (retryIfInterrupted) {
+              SB_LOG(WARNING) << "[UrlPlayer] Seek to " << time
+                              << " was interrupted; seeking again.";
+              [strongSelf startSeekTo:time
+                               ticket:seekTicket
+                   retryIfInterrupted:NO];
+              return;
+            }
+            SB_LOG(ERROR) << "[UrlPlayer] Seek to " << time
+                          << " was interrupted again; reported as complete.";
           }
           @synchronized(strongSelf) {
             // Left set if a later seek is pending.

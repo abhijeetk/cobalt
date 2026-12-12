@@ -257,8 +257,8 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
   bool _seekPending;
 
   /**
-   *  @brief The playback rate Chromium asked for last. Protected by
-   *      @synchronized(self).
+   *  @brief The playback rate Chromium asked for last. Only accessed on the
+   *      main thread.
    */
   double _requestedRate;
 
@@ -516,10 +516,7 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
       [reason isEqualToString:AVPlayerRateDidChangeReasonAppBackgrounded]) {
     return;
   }
-  double requestedRate;
-  @synchronized(self) {
-    requestedRate = _requestedRate;
-  }
+  const double requestedRate = _requestedRate;
   if (requestedRate <= 0) {
     return;
   }
@@ -733,14 +730,21 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
 }
 
 - (void)setPaused:(BOOL)paused {
-  @synchronized(self) {
-    _requestedRate = paused ? 0 : _player.defaultRate;
-  }
-  if (paused) {
-    [_player pause];
-    return;
-  }
-  [_player play];
+  // Applied on the main queue, for the reason given in -setPlaybackRate:.
+  __weak SBDApplicationPlayer* weakSelf = self;
+  dispatch_async(dispatch_get_main_queue(), ^{
+    SBDApplicationPlayer* strongSelf = weakSelf;
+    if (!strongSelf || strongSelf->_destroyCalled) {
+      return;
+    }
+    AVPlayer* player = strongSelf->_player;
+    strongSelf->_requestedRate = paused ? 0 : player.defaultRate;
+    if (paused) {
+      [player pause];
+      return;
+    }
+    [player play];
+  });
 }
 
 - (double)playbackRate {
@@ -748,13 +752,22 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
 }
 
 - (void)setPlaybackRate:(double)playbackRate {
-  @synchronized(self) {
-    _requestedRate = playbackRate;
-  }
-  if (_player.rate == playbackRate) {
-    return;
-  }
-  _player.rate = playbackRate;
+  // SbPlayerSeek() starts the seek from a block on the main queue, and
+  // Chromium asks for the playback rate right after it. The rate is applied
+  // and recorded from the main queue too, so that it takes effect after the
+  // seek starts: otherwise AVPlayer would play on from the old position.
+  __weak SBDApplicationPlayer* weakSelf = self;
+  dispatch_async(dispatch_get_main_queue(), ^{
+    SBDApplicationPlayer* strongSelf = weakSelf;
+    if (!strongSelf || strongSelf->_destroyCalled) {
+      return;
+    }
+    strongSelf->_requestedRate = playbackRate;
+    if (strongSelf->_player.rate == playbackRate) {
+      return;
+    }
+    strongSelf->_player.rate = playbackRate;
+  });
 }
 
 - (NSInteger)totalDroppedFrames {

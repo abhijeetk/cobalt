@@ -2275,6 +2275,15 @@ bool WebMediaPlayerImpl::CanPlayThrough() {
     return true;
   if (GetDemuxerType() == media::DemuxerType::kChunkDemuxer)
     return true;
+#if BUILDFLAG(IS_IOS_TVOS) && BUILDFLAG(USE_STARBOARD_MEDIA)
+  // The URL player (AVPlayer) downloads and buffers the media itself, so
+  // there is no data source here to measure the download, and nothing would
+  // ask again later. Like MSE, rely on the buffering state alone: the URL
+  // player reports a network stall as underflow.
+  if (GetDemuxerType() == media::DemuxerType::kUrlPlayerDemuxer) {
+    return true;
+  }
+#endif  // BUILDFLAG(IS_IOS_TVOS) && BUILDFLAG(USE_STARBOARD_MEDIA)
   if (demuxer_manager_->DataSourceFullyBuffered()) {
     return true;
   }

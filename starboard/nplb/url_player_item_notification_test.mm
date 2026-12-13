@@ -36,8 +36,7 @@
 // tests post the notifications the URL player observes from a background
 // queue, the way AVFoundation is allowed to, and check that the player state
 // they change is still updated and reported on the main thread, where the
-// rest of the URL player state is written. The last tests check how the URL
-// player handles AVPlayer changing its own rate.
+// rest of the URL player state is written.
 
 // Reports a player error the way the URL player does when AVPlayer or its item
 // fails, which a test cannot make AVFoundation do on cue.
@@ -53,8 +52,6 @@ const char kFixturePath[] = "test/starboard/nplb/url_player/bear-1280x720.mp4";
 // Microseconds.
 constexpr int64_t kPrepareTimeout = 10'000'000;  // 10s
 constexpr int64_t kStateTimeout = 5'000'000;     // 5s
-// Longer than the URL player's minimum interval between two rate restores.
-constexpr int64_t kRateRestoreInterval = 1'100'000;  // 1.1s
 
 class SbUrlPlayerItemNotificationTest : public ::testing::Test {
  protected:
@@ -342,48 +339,6 @@ TEST_F(SbUrlPlayerItemNotificationTest,
   EXPECT_FALSE(
       WaitForState(kSbPlayerStatePrerolling, kNoPrerollingTimeout).valid)
       << "A stall after an error was reported as Prerolling.";
-}
-
-// AVPlayer can set its own rate to 0 while Chromium still asks for playback:
-// on the simulator after about 86 s of stall, and right after starting. No
-// SbPlayer state reports a pause, so the page would wait forever. The URL
-// player asks AVPlayer for the requested rate again.
-TEST_F(SbUrlPlayerItemNotificationTest,
-       PauseNotRequestedRestoresRequestedRate) {
-  ASSERT_NO_FATAL_FAILURE(StartPlaying());
-  // AVPlayer may have paused itself while starting, and had its rate restored:
-  // a second restore within the minimum interval would not happen.
-  PumpMainLoop(kRateRestoreInterval);
-
-  // Behind the URL player, the way AVPlayer pauses itself.
-  GetAVPlayer().rate = 0;
-
-  EXPECT_TRUE(WaitForAVPlayerRate(1.0, kStateTimeout))
-      << "A pause Chromium did not ask for was not undone.";
-}
-
-TEST_F(SbUrlPlayerItemNotificationTest, RequestedPauseIsKept) {
-  ASSERT_NO_FATAL_FAILURE(StartPlaying());
-
-  ASSERT_TRUE(SbPlayerSetPlaybackRate(player_, 0.0));
-  ASSERT_TRUE(WaitForAVPlayerRate(0.0, kStateTimeout));
-
-  PumpMainLoop(1'000'000);  // 1s
-  EXPECT_EQ(GetAVPlayer().rate, 0.0f)
-      << "A pause Chromium asked for was undone.";
-}
-
-TEST_F(SbUrlPlayerItemNotificationTest, PauseAtEndOfStreamIsKept) {
-  ASSERT_NO_FATAL_FAILURE(StartPlaying());
-
-  // The fixture is about 2.7 s long.
-  constexpr int64_t kEndTimeout = 10'000'000;  // 10s
-  ASSERT_TRUE(WaitForState(kSbPlayerStateEndOfStream, kEndTimeout).valid)
-      << "Playback did not reach the end.";
-
-  PumpMainLoop(1'000'000);  // 1s
-  EXPECT_EQ(GetAVPlayer().rate, 0.0f)
-      << "AVPlayer was asked to play again after the end of the stream.";
 }
 
 // AVPlayer completes a seek with finished == NO when something interrupts it,

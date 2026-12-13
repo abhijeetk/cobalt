@@ -55,11 +55,6 @@ static const NSString* kPlayerRateContext = @"kPlayerRateContext";
  */
 static const NSString* kPlaybackRecoveryContext = @"kPlaybackRecoveryContext";
 
-// The shortest time between two requests for the requested rate after AVPlayer
-// paused itself. A shorter time means AVPlayer cannot play, and asking again
-// would only loop.
-constexpr NSTimeInterval kMinRateRestoreInterval = 1.0;
-
 /**
  *  @brief The context used to track the HDCP status through KVO.
  */
@@ -264,19 +259,6 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
    *      @synchronized(self).
    */
   bool _seekPending;
-
-  /**
-   *  @brief The playback rate Chromium asked for last. Only accessed on the
-   *      main thread.
-   */
-  double _requestedRate;
-
-  /**
-   *  @brief When the requested rate was last asked for again after AVPlayer
-   *      paused itself, as system uptime in seconds. Only accessed on the main
-   *      thread.
-   */
-  NSTimeInterval _lastRateRestoreTime;
 }
 
 @synthesize totalDroppedFrames = _totalDroppedFrames;
@@ -432,11 +414,6 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
             forKeyPath:@"rate"
                options:0
                context:&kPlayerRateContext];
-  [[NSNotificationCenter defaultCenter]
-      addObserver:self
-         selector:@selector(playerRateDidChange:)
-             name:AVPlayerRateDidChangeNotification
-           object:_player];
   for (NSString* keyPath in @[
          @"playbackBufferEmpty", @"playbackLikelyToKeepUp",
          @"playbackBufferFull"
@@ -504,61 +481,6 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
   }
   SB_LOG(INFO) << "[UrlPlayer] Playback can continue after a stall.";
   [self updatePlayerState:kSbPlayerStatePresenting];
-}
-
-- (void)playerRateDidChange:(NSNotification*)notification {
-  NSString* reason = notification.userInfo[AVPlayerRateDidChangeReasonKey];
-  if ([NSThread isMainThread]) {
-    [self restoreRequestedRateIfPausedByPlayer:reason];
-    return;
-  }
-  __weak SBDApplicationPlayer* weakSelf = self;
-  dispatch_async(dispatch_get_main_queue(), ^{
-    [weakSelf restoreRequestedRateIfPausedByPlayer:reason];
-  });
-}
-
-// AVPlayer can set its rate to 0 by itself while Chromium still asks for
-// playback: on the simulator about 86 s into a stall, and right after playback
-// starts. No SbPlayer state reports a pause, so the page would wait forever.
-// AVPlayer is asked for the requested rate again, unless the pause was asked
-// for, belongs to the system, or ends the item.
-- (void)restoreRequestedRateIfPausedByPlayer:(NSString*)reason {
-  if (_destroyCalled || _errorOccurred || _playerShouldPause ||
-      _playerState == kSbPlayerStateEndOfStream || _player.rate != 0) {
-    return;
-  }
-  if ([reason
-          isEqualToString:AVPlayerRateDidChangeReasonAudioSessionInterrupted] ||
-      [reason isEqualToString:AVPlayerRateDidChangeReasonAppBackgrounded]) {
-    return;
-  }
-  const double requestedRate = _requestedRate;
-  if (requestedRate <= 0) {
-    return;
-  }
-  AVPlayerItem* item = _player.currentItem;
-  if (item.status != AVPlayerItemStatusReadyToPlay) {
-    return;
-  }
-  // AVPlayer pauses at the end of the item, possibly before
-  // AVPlayerItemDidPlayToEndTimeNotification is handled.
-  if (CMTIME_IS_NUMERIC(item.duration) &&
-      CMTimeCompare(item.currentTime, item.duration) >= 0) {
-    return;
-  }
-  const NSTimeInterval now = NSProcessInfo.processInfo.systemUptime;
-  if (now - _lastRateRestoreTime < kMinRateRestoreInterval) {
-    SB_LOG(ERROR) << "[UrlPlayer] AVPlayer paused itself again within "
-                  << kMinRateRestoreInterval << " s; rate " << requestedRate
-                  << " is not asked for again.";
-    return;
-  }
-  _lastRateRestoreTime = now;
-  SB_LOG(WARNING) << "[UrlPlayer] AVPlayer paused itself (reason: "
-                  << (reason ? reason.UTF8String : "none")
-                  << "); asking for rate " << requestedRate << " again.";
-  _player.rate = requestedRate;
 }
 
 - (void)playerItemDidReachEnd:(NSNotification*)notification {
@@ -762,7 +684,6 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
       return;
     }
     AVPlayer* player = strongSelf->_player;
-    strongSelf->_requestedRate = paused ? 0 : player.defaultRate;
     if (paused) {
       [player pause];
       return;
@@ -778,15 +699,14 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
 - (void)setPlaybackRate:(double)playbackRate {
   // SbPlayerSeek() starts the seek from a block on the main queue, and
   // Chromium asks for the playback rate right after it. The rate is applied
-  // and recorded from the main queue too, so that it takes effect after the
-  // seek starts: otherwise AVPlayer would play on from the old position.
+  // from the main queue too, so that it takes effect after the seek starts:
+  // otherwise AVPlayer would play on from the old position.
   __weak SBDApplicationPlayer* weakSelf = self;
   dispatch_async(dispatch_get_main_queue(), ^{
     SBDApplicationPlayer* strongSelf = weakSelf;
     if (!strongSelf || strongSelf->_destroyCalled) {
       return;
     }
-    strongSelf->_requestedRate = playbackRate;
     if (strongSelf->_player.rate == playbackRate) {
       return;
     }
@@ -1097,10 +1017,6 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
 - (void)removePlayerNotifications {
   [_player removeObserver:self forKeyPath:@"status"];
   [_player removeObserver:self forKeyPath:@"rate"];
-  [[NSNotificationCenter defaultCenter]
-      removeObserver:self
-                name:AVPlayerRateDidChangeNotification
-              object:_player];
   for (NSString* keyPath in @[
          @"playbackBufferEmpty", @"playbackLikelyToKeepUp",
          @"playbackBufferFull"

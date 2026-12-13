@@ -474,7 +474,15 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
 // presented is an underflow during playback, whose end is reported as
 // kSbPlayerStatePresenting by -reportStallEndIfPlaybackCanContinue, when the
 // observed buffer state changes, or at once if playback can already continue.
+// A stall after the end of the item or after an error is ignored: the
+// pipeline is not waiting for data, and a new state would clear the error.
 - (void)reportStall {
+  if (_destroyCalled || _errorOccurred ||
+      _playerState == kSbPlayerStateEndOfStream) {
+    SB_LOG(INFO) << "[UrlPlayer] Ignoring a stall in state " << _playerState
+                 << (_errorOccurred ? " after an error." : ".");
+    return;
+  }
   const BOOL presenting = _playerState == kSbPlayerStatePresenting;
   [self updatePlayerState:kSbPlayerStatePrerolling];
   if (presenting && !_destroyCalled) {

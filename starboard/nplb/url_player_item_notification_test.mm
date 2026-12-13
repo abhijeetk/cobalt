@@ -14,6 +14,7 @@
 
 #import <AVFoundation/AVFoundation.h>
 #import <Foundation/Foundation.h>
+#import <UIKit/UIKit.h>
 #include <unistd.h>
 
 #include <string>
@@ -52,6 +53,8 @@ const char kFixturePath[] = "test/starboard/nplb/url_player/bear-1280x720.mp4";
 // Microseconds.
 constexpr int64_t kPrepareTimeout = 10'000'000;  // 10s
 constexpr int64_t kStateTimeout = 5'000'000;     // 5s
+// Longer than the URL player's minimum interval between two rate restores.
+constexpr int64_t kRateRestoreInterval = 1'100'000;  // 1.1s
 
 class SbUrlPlayerItemNotificationTest : public ::testing::Test {
  protected:
@@ -104,8 +107,13 @@ class SbUrlPlayerItemNotificationTest : public ::testing::Test {
     return ((AVPlayerLayer*)layer).player;
   }
 
-  // Seeks to 0, waits for Presenting, and asks for playback at rate 1.
+  // Waits for the application to be active, creates the player, seeks to 0,
+  // waits for Presenting, and asks for playback at rate 1. Right after the
+  // test app launches, it is not active yet, and the URL player keeps AVPlayer
+  // paused until it is.
   void StartPlaying() {
+    ASSERT_TRUE(WaitForApplicationActive(kPrepareTimeout))
+        << "The application did not become active.";
     ASSERT_NO_FATAL_FAILURE(CreatePlayerAndWaitForInitialized());
     SbPlayerSeek(player_, 0, SB_PLAYER_INITIAL_TICKET + 1);
     ASSERT_TRUE(WaitForState(kSbPlayerStatePresenting, kStateTimeout).valid)
@@ -120,6 +128,20 @@ class SbUrlPlayerItemNotificationTest : public ::testing::Test {
   bool WaitForAVPlayerRate(float rate, int64_t timeout) {
     const int64_t wait_end = starboard::CurrentMonotonicTime() + timeout;
     while (GetAVPlayer().rate != rate) {
+      if (starboard::CurrentMonotonicTime() >= wait_end) {
+        return false;
+      }
+      PumpMainLoop(10'000);  // 10ms
+    }
+    return true;
+  }
+
+  // Pumps the main loop until the application is active. Returns false if it
+  // is not within |timeout|.
+  static bool WaitForApplicationActive(int64_t timeout) {
+    const int64_t wait_end = starboard::CurrentMonotonicTime() + timeout;
+    while (UIApplication.sharedApplication.applicationState !=
+           UIApplicationStateActive) {
       if (starboard::CurrentMonotonicTime() >= wait_end) {
         return false;
       }
@@ -329,6 +351,9 @@ TEST_F(SbUrlPlayerItemNotificationTest,
 TEST_F(SbUrlPlayerItemNotificationTest,
        PauseNotRequestedRestoresRequestedRate) {
   ASSERT_NO_FATAL_FAILURE(StartPlaying());
+  // AVPlayer may have paused itself while starting, and had its rate restored:
+  // a second restore within the minimum interval would not happen.
+  PumpMainLoop(kRateRestoreInterval);
 
   // Behind the URL player, the way AVPlayer pauses itself.
   GetAVPlayer().rate = 0;

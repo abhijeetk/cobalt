@@ -38,6 +38,12 @@
 // rest of the URL player state is written. The last tests check how the URL
 // player handles AVPlayer changing its own rate.
 
+// Reports a player error the way the URL player does when AVPlayer or its item
+// fails, which a test cannot make AVFoundation do on cue.
+@interface SBDApplicationPlayer (UrlPlayerItemNotificationTest)
+- (void)updatePlayerError:(SbPlayerError)error message:(NSString*)message;
+@end
+
 namespace nplb {
 namespace {
 
@@ -82,13 +88,16 @@ class SbUrlPlayerItemNotificationTest : public ::testing::Test {
   // Called on the test thread, which is the main thread on tvOS.
   AVPlayerItem* GetPlayerItem() { return GetAVPlayer().currentItem; }
 
+  // The URL player behind |player_|.
+  SBDApplicationPlayer* GetApplicationPlayer() {
+    return [SBDGetApplication().playerManager
+        applicationPlayerForStarboardPlayer:player_];
+  }
+
   // The AVPlayer behind the URL player. Called on the test thread, which is
   // the main thread on tvOS.
   AVPlayer* GetAVPlayer() {
-    SBDApplicationPlayer* application_player =
-        [SBDGetApplication().playerManager
-            applicationPlayerForStarboardPlayer:player_];
-    CALayer* layer = application_player.view.layer;
+    CALayer* layer = GetApplicationPlayer().view.layer;
     if (![layer isKindOfClass:[AVPlayerLayer class]]) {
       return nil;
     }
@@ -269,6 +278,48 @@ TEST_F(SbUrlPlayerItemNotificationTest,
   EXPECT_FALSE(
       WaitForState(kSbPlayerStatePresenting, kNoPresentingTimeout).valid)
       << "A stall before the first seek reported Presenting.";
+}
+
+// Once the item has ended, a late stall notification is not an underflow:
+// Prerolling would tell the pipeline that playback is waiting for data again.
+TEST_F(SbUrlPlayerItemNotificationTest, PlaybackStalledAfterEndIsNotReported) {
+  ASSERT_NO_FATAL_FAILURE(CreatePlayerAndWaitForInitialized());
+  SbPlayerSeek(player_, 0, SB_PLAYER_INITIAL_TICKET + 1);
+  ASSERT_TRUE(WaitForState(kSbPlayerStatePresenting, kStateTimeout).valid)
+      << "The seek did not complete.";
+  AVPlayerItem* item = GetPlayerItem();
+  ASSERT_TRUE(item != nil);
+  PostFromBackgroundQueue(AVPlayerItemDidPlayToEndTimeNotification, item);
+  ASSERT_TRUE(WaitForState(kSbPlayerStateEndOfStream, kStateTimeout).valid)
+      << "The end of the item was not reported.";
+
+  PostFromBackgroundQueue(AVPlayerItemPlaybackStalledNotification, item);
+
+  constexpr int64_t kNoPrerollingTimeout = 1'000'000;  // 1s
+  EXPECT_FALSE(
+      WaitForState(kSbPlayerStatePrerolling, kNoPrerollingTimeout).valid)
+      << "A stall after the end of the item was reported as Prerolling.";
+}
+
+// After an error, the player stays in error: a late stall notification must
+// not report a state, which would also clear the error.
+TEST_F(SbUrlPlayerItemNotificationTest,
+       PlaybackStalledAfterErrorIsNotReported) {
+  ASSERT_NO_FATAL_FAILURE(CreatePlayerAndWaitForInitialized());
+  SbPlayerSeek(player_, 0, SB_PLAYER_INITIAL_TICKET + 1);
+  ASSERT_TRUE(WaitForState(kSbPlayerStatePresenting, kStateTimeout).valid)
+      << "The seek did not complete.";
+  AVPlayerItem* item = GetPlayerItem();
+  ASSERT_TRUE(item != nil);
+  [GetApplicationPlayer() updatePlayerError:kSbPlayerErrorDecode
+                                    message:@"Test error"];
+
+  PostFromBackgroundQueue(AVPlayerItemPlaybackStalledNotification, item);
+
+  constexpr int64_t kNoPrerollingTimeout = 1'000'000;  // 1s
+  EXPECT_FALSE(
+      WaitForState(kSbPlayerStatePrerolling, kNoPrerollingTimeout).valid)
+      << "A stall after an error was reported as Prerolling.";
 }
 
 // AVPlayer can set its own rate to 0 while Chromium still asks for playback:

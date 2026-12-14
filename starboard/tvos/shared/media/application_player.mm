@@ -716,13 +716,6 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
   });
 }
 
-- (NSTimeInterval)currentDate {
-  // Called from SbPlayerGetInfo(), which must not block, but
-  // AVPlayerItem.currentDate blocks like AVPlayer.currentTime. Nothing reads
-  // SbPlayerInfo.start_date on tvOS, so no date is reported.
-  return 0;
-}
-
 - (NSInteger)duration {
   if (_errorOccurred || _player.status != AVPlayerStatusReadyToPlay ||
       _player.currentItem.status != AVPlayerItemStatusReadyToPlay) {

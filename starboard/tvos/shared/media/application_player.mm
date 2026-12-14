@@ -617,10 +617,13 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
   if (!timebase) {
     return 0;
   }
-  int64_t mediaTime = CMTimeConvertScale(CMTimebaseGetTime(timebase), 1000000,
-                                         kCMTimeRoundingMethod_QuickTime)
-                          .value;
-  return std::max(mediaTime, 0ll);
+  CMTime time = CMTimebaseGetTime(timebase);
+  if (!CMTIME_IS_NUMERIC(time)) {
+    return 0;
+  }
+  int64_t mediaTime =
+      CMTimeConvertScale(time, 1000000, kCMTimeRoundingMethod_QuickTime).value;
+  return std::max<int64_t>(mediaTime, 0);
 }
 
 - (NSRange)bufferRange {

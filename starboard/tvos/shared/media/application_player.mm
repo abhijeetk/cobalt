@@ -653,17 +653,21 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
   return NSMakeRange(startTimestamp, durationTimestamp);
 }
 
+// Ends the pending seek with |ticket|, unless a later seek has replaced it.
+- (void)clearPendingSeekForTicket:(int)ticket {
+  @synchronized(self) {
+    if (_seekTicket == ticket) {
+      _seekPending = false;
+    }
+  }
+}
+
 - (void)setCurrentMediaTime:(NSInteger)currentMediaTime {
   if (_player.status != AVPlayerStatusReadyToPlay ||
       _player.currentItem.status != AVPlayerItemStatusReadyToPlay) {
     SB_LOG(ERROR) << "[UrlPlayer] Seek to " << currentMediaTime
                   << " ignored: the player is not ready to play.";
-    @synchronized(self) {
-      // Left set if a later seek is pending.
-      if (_seekTicket == _ticket) {
-        _seekPending = false;
-      }
-    }
+    [self clearPendingSeekForTicket:_ticket];
     return;
   }
   [self updatePlayerState:kSbPlayerStatePrerolling];
@@ -684,12 +688,7 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
           if (seekTicket != strongSelf->_ticket) {
             return;
           }
-          @synchronized(strongSelf) {
-            // Left set if a later seek is pending.
-            if (strongSelf->_seekTicket == seekTicket) {
-              strongSelf->_seekPending = false;
-            }
-          }
+          [strongSelf clearPendingSeekForTicket:seekTicket];
           [strongSelf updatePlayerState:kSbPlayerStatePresenting];
         });
       }];
@@ -709,12 +708,7 @@ static NSTimeInterval kAccessLogTimerInterval = 1;
     if (!self->_initializedReported) {
       SB_LOG(WARNING) << "[UrlPlayer] Seek to " << time
                       << " ignored: the player is not initialized yet.";
-      @synchronized(self) {
-        // Left set if a later seek is pending.
-        if (self->_seekTicket == ticket) {
-          self->_seekPending = false;
-        }
-      }
+      [self clearPendingSeekForTicket:ticket];
       return;
     }
     self->_ticket = ticket;

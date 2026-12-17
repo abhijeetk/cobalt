@@ -41,6 +41,10 @@ namespace starboard {
 // AddPlayer() can wait for the main thread, the first time a range is seen,
 // to build its AVDisplayCriteria. All policy state and all AVDisplayManager
 // calls live on the main thread.
+//
+// All calls for one player must come from the same thread, as they do from
+// the player's worker thread, so that its events reach the main thread in
+// order: bounds posted before the player is added would be dropped.
 class DisplayCriteriaController {
  public:
   static DisplayCriteriaController* GetInstance();

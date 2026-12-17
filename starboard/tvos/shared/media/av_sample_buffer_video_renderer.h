@@ -66,7 +66,10 @@ class AVSBVideoRenderer : public VideoRenderer, private JobQueue::JobOwner {
   bool IsEndOfStreamWritten() const override;
   bool CanAcceptMoreData() const override;
 
-  // Both of the following two functions can be called on any threads.
+  // Both of the following two functions can be called on any threads, but
+  // SetBounds() is expected on the player's worker thread, like the
+  // constructor and destructor: DisplayCriteriaController relies on that to
+  // receive this player's events in order.
   void SetBounds(int z_index, const Rect& rect) override;
   SbDecodeTarget GetCurrentDecodeTarget() override {
     return kSbDecodeTargetInvalid;

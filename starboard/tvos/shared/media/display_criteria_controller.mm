@@ -448,13 +448,16 @@ void DisplayCriteriaController::Impl::ApplyDesiredRange(
   if (desired) {
     criteria = GetCachedCriteria(*desired);
     if (!criteria) {
-      // Logged once per range: reconciles happen on every resize frame.
+      // Without criteria for the content, the display goes back to its
+      // default mode rather than keeping the mode of earlier content, as it
+      // did before this controller existed. Logged once per range:
+      // reconciles happen on every resize frame.
       if (missing_criteria_logged_.insert(*desired).second) {
         SB_LOG(WARNING) << "Display criteria: no criteria built for "
                         << GetRangeName(*desired)
-                        << ", leaving the display as is.";
+                        << ", using the default mode.";
       }
-      return;
+      desired.reset();
     }
   }
   // AVDisplayCriteria is immutable, so the copy kept by the manager is

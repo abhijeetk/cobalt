@@ -116,6 +116,11 @@ class DisplayCriteriaPolicy {
     // Order in which the player was promoted, or nullopt if it has not been.
     // A larger value means a more recent promotion.
     std::optional<int64_t> promotion_order;
+
+    // Whether the player covers the screen but is not promoted yet.
+    bool IsSettling() const {
+      return !promotion_order && full_screen_since_us.has_value();
+    }
   };
 
   // Starts or stops the settle timer of an unpromoted |player| according to

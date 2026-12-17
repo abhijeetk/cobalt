@@ -73,7 +73,7 @@ void DisplayCriteriaPolicy::SetBackgrounded(bool backgrounded, int64_t now_us) {
   // Players only settle while the app is visible, so a player that covered
   // the screen in the background starts settling now.
   for (auto& [id, player] : players_) {
-    if (!player.promotion_order && player.full_screen_since_us) {
+    if (player.IsSettling()) {
       player.full_screen_since_us = now_us;
     }
   }
@@ -130,7 +130,7 @@ std::optional<int64_t> DisplayCriteriaPolicy::GetNextDeadline() const {
     return std::nullopt;
   }
   for (const auto& [id, player] : players_) {
-    if (!player.promotion_order && player.full_screen_since_us) {
+    if (player.IsSettling()) {
       consider(*player.full_screen_since_us + options_.full_screen_settle_us);
     }
   }
@@ -145,8 +145,7 @@ std::optional<int64_t> DisplayCriteriaPolicy::GetNextDeadline() const {
 
 bool DisplayCriteriaPolicy::IsAnyPlayerSettling() const {
   return std::any_of(players_.begin(), players_.end(), [](const auto& entry) {
-    return !entry.second.promotion_order &&
-           entry.second.full_screen_since_us.has_value();
+    return entry.second.IsSettling();
   });
 }
 
@@ -177,9 +176,8 @@ void DisplayCriteriaPolicy::PromoteSettledPlayers(int64_t now_us) {
   // settled last is the latest promoted one even when several settle at once.
   std::vector<Player*> settled;
   for (auto& [id, player] : players_) {
-    if (!player.promotion_order && player.full_screen_since_us &&
-        now_us - *player.full_screen_since_us >=
-            options_.full_screen_settle_us) {
+    if (player.IsSettling() && now_us - *player.full_screen_since_us >=
+                                   options_.full_screen_settle_us) {
       settled.push_back(&player);
     }
   }

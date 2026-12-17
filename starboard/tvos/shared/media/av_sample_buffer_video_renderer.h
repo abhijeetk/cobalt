@@ -87,7 +87,6 @@ class AVSBVideoRenderer : public VideoRenderer, private JobQueue::JobOwner {
   AVSBVideoRenderer& operator=(const AVSBVideoRenderer&) = delete;
 
   void ReportError(const std::string& message);
-  void UpdatePreferredDisplayCriteria();
 
   void OnSampleBufferBuilderOutput(
       const scoped_refptr<AVSampleBuffer>& sample_buffer);
@@ -114,6 +113,8 @@ class AVSBVideoRenderer : public VideoRenderer, private JobQueue::JobOwner {
   NSObject* status_observer_ = nullptr;
 
   DrmSystemPlatform* drm_system_ = nullptr;
+  // Identifies this renderer to DisplayCriteriaController.
+  int display_criteria_player_id_ = 0;
   std::unique_ptr<AVVideoSampleBufferBuilder> sample_buffer_builder_;
   std::queue<scoped_refptr<AVSampleBuffer>> video_sample_buffers_;
   JobQueue::JobToken enqueue_sample_buffers_job_token_ =

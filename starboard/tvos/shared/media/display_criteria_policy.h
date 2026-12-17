@@ -76,8 +76,11 @@ class DisplayCriteriaPolicy {
   DisplayCriteriaPolicy(const DisplayCriteriaPolicy&) = delete;
   DisplayCriteriaPolicy& operator=(const DisplayCriteriaPolicy&) = delete;
 
-  // |screen_size| and all bounds are in pixels.
-  void SetScreenSize(const Size& screen_size, int64_t now_us);
+  // |screen_size| and all bounds are in pixels. Returns whether the size
+  // changed. Setting the current size again does nothing.
+  bool SetScreenSize(const Size& screen_size, int64_t now_us);
+  // Setting the current state again does nothing, so the caller can pass the
+  // application state on every update.
   void SetBackgrounded(bool backgrounded, int64_t now_us);
 
   void OnPlayerCreated(int player_id, DisplayDynamicRange range);

@@ -26,12 +26,16 @@ DisplayCriteriaPolicy::DisplayCriteriaPolicy(const Size& screen_size,
 DisplayCriteriaPolicy::DisplayCriteriaPolicy(const Size& screen_size)
     : DisplayCriteriaPolicy(screen_size, Options()) {}
 
-void DisplayCriteriaPolicy::SetScreenSize(const Size& screen_size,
+bool DisplayCriteriaPolicy::SetScreenSize(const Size& screen_size,
                                           int64_t now_us) {
+  if (screen_size == screen_size_) {
+    return false;
+  }
   screen_size_ = screen_size;
   for (auto& [id, player] : players_) {
     UpdateFullScreenState(player, now_us);
   }
+  return true;
 }
 
 void DisplayCriteriaPolicy::OnPlayerCreated(int player_id,
@@ -52,6 +56,9 @@ void DisplayCriteriaPolicy::OnPlayerBoundsChanged(int player_id,
 }
 
 void DisplayCriteriaPolicy::SetBackgrounded(bool backgrounded, int64_t now_us) {
+  if (backgrounded == backgrounded_) {
+    return;
+  }
   backgrounded_ = backgrounded;
   if (backgrounded_) {
     // Nothing is held for later: the display goes back to its default mode

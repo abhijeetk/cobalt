@@ -20,7 +20,6 @@
 #include <atomic>
 #include <cstdint>
 #include <map>
-#include <memory>
 #include <mutex>
 #include <optional>
 #include <set>
@@ -72,8 +71,9 @@ class DisplayCriteriaController {
   AVDisplayCriteria* GetCachedCriteria(DisplayDynamicRange range);
 
   // The following methods run on the main thread only.
-  // Creates |policy_| on first use and keeps its screen size current.
-  void UpdateScreenSize(int64_t now_us);
+  // Returns the current time, after giving the policy the current screen
+  // size. Called first by every main thread entry point.
+  int64_t BeginUpdate();
   void OnPlayerCreated(int player_id, DisplayDynamicRange range);
   void OnPlayerBoundsChanged(int player_id, const Rect& bounds);
   void OnPlayerDestroyed(int player_id);
@@ -92,9 +92,8 @@ class DisplayCriteriaController {
   std::map<DisplayDynamicRange, AVDisplayCriteria*> criteria_;
 
   // Main thread only.
-  std::unique_ptr<DisplayCriteriaPolicy> policy_;
-  Size screen_size_;
-  bool backgrounded_ = false;
+  // The screen size is set by BeginUpdate() on the main thread.
+  DisplayCriteriaPolicy policy_{Size()};
   // Whether each live player covers the screen, so that bounds are only
   // logged when that changes.
   std::map<int, bool> covers_screen_;

@@ -550,5 +550,41 @@ TEST_F(DisplayCriteriaPolicyTest, DeadlinesAloneDriveLateHandoff) {
   EXPECT_EQ(actions_[1].time_us, full_screen_us + kSettleUs);
 }
 
+TEST_F(DisplayCriteriaPolicyTest, RepeatedForegroundStateDoesNotRestartSettle) {
+  // The controller passes the application state on every update.
+  Create(1, Range::kPq);
+  SetBounds(1, kFullScreen);
+  const int64_t full_screen_us = now_us_;
+  for (int i = 0; i < 40; ++i) {
+    AdvanceBy(10 * kMs);
+    SetBackgrounded(false);
+  }
+
+  ASSERT_EQ(actions_.size(), 1u);
+  EXPECT_EQ(actions_[0].action, Apply(Range::kPq));
+  EXPECT_EQ(actions_[0].time_us, full_screen_us + kSettleUs);
+}
+
+TEST_F(DisplayCriteriaPolicyTest, UnchangedScreenSizeDoesNotRestartSettle) {
+  Create(1, Range::kPq);
+  SetBounds(1, kFullScreen);
+  const int64_t full_screen_us = now_us_;
+  for (int i = 0; i < 40; ++i) {
+    AdvanceBy(10 * kMs);
+    EXPECT_FALSE(policy_.SetScreenSize(kScreen, now_us_));
+    Reconcile();
+  }
+
+  ASSERT_EQ(actions_.size(), 1u);
+  EXPECT_EQ(actions_[0].action, Apply(Range::kPq));
+  EXPECT_EQ(actions_[0].time_us, full_screen_us + kSettleUs);
+}
+
+TEST_F(DisplayCriteriaPolicyTest, ScreenSizeChangeIsReported) {
+  EXPECT_FALSE(policy_.SetScreenSize(kScreen, now_us_));
+  EXPECT_TRUE(policy_.SetScreenSize(Size(1920, 1080), now_us_));
+  EXPECT_FALSE(policy_.SetScreenSize(Size(1920, 1080), now_us_));
+}
+
 }  // namespace
 }  // namespace starboard

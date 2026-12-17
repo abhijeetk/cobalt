@@ -287,44 +287,35 @@ AVDisplayCriteria* DisplayCriteriaController::GetCachedCriteria(
   return it == criteria_.end() ? nil : it->second;
 }
 
-void DisplayCriteriaController::UpdateScreenSize(int64_t now_us) {
+int64_t DisplayCriteriaController::BeginUpdate() {
   SB_DCHECK(NSThread.isMainThread);
+  const int64_t now_us = CurrentMonotonicTime();
   const Size screen_size = GetScreenSizeInPixels();
-  if (!policy_) {
-    SB_LOG(INFO) << "Display criteria: screen size " << screen_size
+  if (policy_.SetScreenSize(screen_size, now_us)) {
+    SB_LOG(INFO) << "Display criteria: screen size is " << screen_size
                  << " pixels.";
-    screen_size_ = screen_size;
-    policy_ = std::make_unique<DisplayCriteriaPolicy>(screen_size);
-    return;
   }
-  if (screen_size != screen_size_) {
-    SB_LOG(INFO) << "Display criteria: screen size changed from "
-                 << screen_size_ << " to " << screen_size << " pixels.";
-    screen_size_ = screen_size;
-    policy_->SetScreenSize(screen_size, now_us);
-  }
+  return now_us;
 }
 
 void DisplayCriteriaController::OnPlayerCreated(int player_id,
                                                 DisplayDynamicRange range) {
   SB_DCHECK(NSThread.isMainThread);
-  const int64_t now_us = CurrentMonotonicTime();
-  UpdateScreenSize(now_us);
+  const int64_t now_us = BeginUpdate();
   SB_LOG(INFO) << "Display criteria: player " << player_id << " created with "
                << GetRangeName(range) << ".";
-  policy_->OnPlayerCreated(player_id, range);
+  policy_.OnPlayerCreated(player_id, range);
   Reconcile(now_us);
 }
 
 void DisplayCriteriaController::OnPlayerBoundsChanged(int player_id,
                                                       const Rect& bounds) {
   SB_DCHECK(NSThread.isMainThread);
-  const int64_t now_us = CurrentMonotonicTime();
-  UpdateScreenSize(now_us);
+  const int64_t now_us = BeginUpdate();
 
   // Resize animations change the bounds every frame, so only the first bounds
   // and changes to whether the player covers the screen are logged.
-  const bool covers_screen = policy_->CoversScreen(bounds);
+  const bool covers_screen = policy_.CoversScreen(bounds);
   auto it = covers_screen_.find(player_id);
   if (it == covers_screen_.end() || it->second != covers_screen) {
     SB_LOG(INFO) << "Display criteria: player " << player_id << " bounds "
@@ -333,24 +324,22 @@ void DisplayCriteriaController::OnPlayerBoundsChanged(int player_id,
     covers_screen_[player_id] = covers_screen;
   }
 
-  policy_->OnPlayerBoundsChanged(player_id, bounds, now_us);
+  policy_.OnPlayerBoundsChanged(player_id, bounds, now_us);
   Reconcile(now_us);
 }
 
 void DisplayCriteriaController::OnPlayerDestroyed(int player_id) {
   SB_DCHECK(NSThread.isMainThread);
-  const int64_t now_us = CurrentMonotonicTime();
-  UpdateScreenSize(now_us);
+  const int64_t now_us = BeginUpdate();
   SB_LOG(INFO) << "Display criteria: player " << player_id << " destroyed.";
   covers_screen_.erase(player_id);
-  policy_->OnPlayerDestroyed(player_id, now_us);
+  policy_.OnPlayerDestroyed(player_id, now_us);
   Reconcile(now_us);
 }
 
 void DisplayCriteriaController::OnNotification(const char* reason) {
   SB_DCHECK(NSThread.isMainThread);
-  const int64_t now_us = CurrentMonotonicTime();
-  UpdateScreenSize(now_us);
+  const int64_t now_us = BeginUpdate();
   SB_LOG(INFO) << "Display criteria: " << reason << ".";
   Reconcile(now_us);
 }
@@ -360,15 +349,12 @@ void DisplayCriteriaController::Reconcile(int64_t now_us) {
   // The application state is the source of truth: blocks posted by players
   // can run after the app went to the background but before the
   // notification is delivered.
-  const bool backgrounded = UIApplication.sharedApplication.applicationState ==
-                            UIApplicationStateBackground;
-  if (backgrounded != backgrounded_) {
-    backgrounded_ = backgrounded;
-    policy_->SetBackgrounded(backgrounded, now_us);
-  }
+  policy_.SetBackgrounded(UIApplication.sharedApplication.applicationState ==
+                              UIApplicationStateBackground,
+                          now_us);
 
   const std::optional<DisplayDynamicRange> desired =
-      policy_->GetDesiredRange(now_us);
+      policy_.GetDesiredRange(now_us);
   ApplyDesiredRange(desired);
   ScheduleNextReconcile(now_us);
 }
@@ -408,8 +394,7 @@ void DisplayCriteriaController::ApplyDesiredRange(
   manager.preferredDisplayCriteria = criteria;
   if (desired) {
     SB_LOG(INFO) << "Display criteria: applied " << GetRangeName(*desired)
-                 << " for player "
-                 << policy_->GetDecidingPlayerId().value_or(-1)
+                 << " for player " << policy_.GetDecidingPlayerId().value_or(-1)
                  << ", matching enabled "
                  << (manager.isDisplayCriteriaMatchingEnabled ? "YES" : "NO")
                  << ", mode switch in progress "
@@ -426,7 +411,7 @@ void DisplayCriteriaController::ScheduleNextReconcile(int64_t now_us) {
   // fires. This also cancels pending timers when the app goes to the
   // background, where the policy has no deadline.
   const uint64_t generation = ++timer_generation_;
-  const std::optional<int64_t> deadline_us = policy_->GetNextDeadline();
+  const std::optional<int64_t> deadline_us = policy_.GetNextDeadline();
   if (!deadline_us) {
     return;
   }
@@ -442,8 +427,7 @@ void DisplayCriteriaController::OnTimer(uint64_t generation) {
   if (generation != timer_generation_) {
     return;
   }
-  const int64_t now_us = CurrentMonotonicTime();
-  UpdateScreenSize(now_us);
+  const int64_t now_us = BeginUpdate();
   Reconcile(now_us);
 }
 

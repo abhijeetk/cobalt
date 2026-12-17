@@ -21,8 +21,10 @@
 namespace starboard {
 
 // Applies the decisions of DisplayCriteriaPolicy to
-// AVDisplayManager.preferredDisplayCriteria for all video players of the
-// process.
+// AVDisplayManager.preferredDisplayCriteria for the players that report to
+// it, which are the AVSBVideoRenderer players. The URL player
+// (SBDApplicationPlayer) does not report to it and never sets display
+// criteria.
 //
 // The public methods can be called from any thread other than the main
 // thread. They post the event to the main thread with dispatch_async. Only

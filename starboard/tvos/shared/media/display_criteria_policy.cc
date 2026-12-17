@@ -40,7 +40,10 @@ bool DisplayCriteriaPolicy::SetScreenSize(const Size& screen_size,
 
 void DisplayCriteriaPolicy::OnPlayerCreated(int player_id,
                                             DisplayDynamicRange range) {
-  // A new player has no bounds yet, so it cannot be full screen.
+  // A new player has no bounds yet, so it cannot be full screen. Its view
+  // does start at the screen size, but Cobalt sets the bounds of every player
+  // right after creating it. A player whose bounds are never set never
+  // changes the display mode.
   players_[player_id] = Player{range, Rect(), std::nullopt, std::nullopt};
 }
 

@@ -15,19 +15,8 @@
 #ifndef STARBOARD_TVOS_SHARED_MEDIA_DISPLAY_CRITERIA_CONTROLLER_H_
 #define STARBOARD_TVOS_SHARED_MEDIA_DISPLAY_CRITERIA_CONTROLLER_H_
 
-#import <AVFoundation/AVFoundation.h>
-
-#include <atomic>
-#include <cstdint>
-#include <map>
-#include <mutex>
-#include <optional>
-#include <set>
-
 #include "starboard/common/rect.h"
-#include "starboard/common/size.h"
 #include "starboard/media.h"
-#include "starboard/tvos/shared/media/display_criteria_policy.h"
 
 namespace starboard {
 
@@ -62,46 +51,13 @@ class DisplayCriteriaController {
   void RemovePlayer(int player_id);
 
  private:
+  // Holds the state and the Objective-C++ parts, in the .mm file.
+  class Impl;
+
   DisplayCriteriaController();
   ~DisplayCriteriaController() = delete;
 
-  // Builds the AVDisplayCriteria for |range| once per process. Runs on the
-  // calling (non main) thread.
-  void EnsureCriteriaBuilt(DisplayDynamicRange range);
-  AVDisplayCriteria* GetCachedCriteria(DisplayDynamicRange range);
-
-  // The following methods run on the main thread only.
-  // Returns the current time, after giving the policy the current screen
-  // size. Called first by every main thread entry point.
-  int64_t BeginUpdate();
-  void OnPlayerCreated(int player_id, DisplayDynamicRange range);
-  void OnPlayerBoundsChanged(int player_id, const Rect& bounds);
-  void OnPlayerDestroyed(int player_id);
-  void OnNotification(const char* reason);
-  // Asks the policy for the desired range and makes the display manager
-  // match it, then schedules the next deadline.
-  void Reconcile(int64_t now_us);
-  void ApplyDesiredRange(std::optional<DisplayDynamicRange> desired);
-  void ScheduleNextReconcile(int64_t now_us);
-  void OnTimer(uint64_t generation);
-
-  std::atomic_int next_player_id_{1};
-
-  std::mutex criteria_mutex_;
-  // Guarded by |criteria_mutex_|.
-  std::map<DisplayDynamicRange, AVDisplayCriteria*> criteria_;
-
-  // Main thread only.
-  // The screen size is set by BeginUpdate() on the main thread.
-  DisplayCriteriaPolicy policy_{Size()};
-  // Whether each live player covers the screen, so that bounds are only
-  // logged when that changes.
-  std::map<int, bool> covers_screen_;
-  // Incremented every time a timer is scheduled, so that only the latest
-  // timer reconciles.
-  uint64_t timer_generation_ = 0;
-  // Ranges whose missing criteria have already been logged.
-  std::set<DisplayDynamicRange> missing_criteria_logged_;
+  Impl* const impl_;
 };
 
 }  // namespace starboard

@@ -19,14 +19,21 @@
 #import <UIKit/UIKit.h>
 
 #include <algorithm>
+#include <atomic>
 #include <cmath>
+#include <cstdint>
+#include <map>
+#include <mutex>
 #include <optional>
+#include <set>
 
 #include "base/apple/foundation_util.h"
 #include "starboard/common/check_op.h"
 #include "starboard/common/log.h"
+#include "starboard/common/size.h"
 #include "starboard/common/time.h"
 #import "starboard/tvos/shared/defines.h"
+#include "starboard/tvos/shared/media/display_criteria_policy.h"
 
 // Serves a one line HLS master playlist so that AVURLAsset can produce the
 // AVDisplayCriteria for a given video range. There is no public API to build
@@ -164,15 +171,81 @@ Size GetScreenSizeInPixels() {
 
 }  // namespace
 
+class DisplayCriteriaController::Impl {
+ public:
+  Impl();
+
+  Impl(const Impl&) = delete;
+  Impl& operator=(const Impl&) = delete;
+
+  int AddPlayer(SbMediaTransferId transfer_id);
+  void SetPlayerBounds(int player_id, const Rect& bounds);
+  void RemovePlayer(int player_id);
+
+ private:
+  // Builds the AVDisplayCriteria for |range| once per process. Runs on the
+  // calling (non main) thread.
+  void EnsureCriteriaBuilt(DisplayDynamicRange range);
+  AVDisplayCriteria* GetCachedCriteria(DisplayDynamicRange range);
+
+  // The following methods run on the main thread only.
+  // Returns the current time, after giving the policy the current screen
+  // size. Called first by every main thread entry point.
+  int64_t BeginUpdate();
+  void OnPlayerCreated(int player_id, DisplayDynamicRange range);
+  void OnPlayerBoundsChanged(int player_id, const Rect& bounds);
+  void OnPlayerDestroyed(int player_id);
+  void OnNotification(const char* reason);
+  // Asks the policy for the desired range and makes the display manager
+  // match it, then schedules the next deadline.
+  void Reconcile(int64_t now_us);
+  void ApplyDesiredRange(std::optional<DisplayDynamicRange> desired);
+  void ScheduleNextReconcile(int64_t now_us);
+  void OnTimer(uint64_t generation);
+
+  std::atomic_int next_player_id_{1};
+
+  std::mutex criteria_mutex_;
+  // Guarded by |criteria_mutex_|.
+  std::map<DisplayDynamicRange, AVDisplayCriteria*> criteria_;
+
+  // Main thread only.
+  // The screen size is set by BeginUpdate() on the main thread.
+  DisplayCriteriaPolicy policy_{Size()};
+  // Whether each live player covers the screen, so that bounds are only
+  // logged when that changes.
+  std::map<int, bool> covers_screen_;
+  // Incremented every time a timer is scheduled, so that only the latest
+  // timer reconciles.
+  uint64_t timer_generation_ = 0;
+  // Ranges whose missing criteria have already been logged.
+  std::set<DisplayDynamicRange> missing_criteria_logged_;
+};
+
 // static
 DisplayCriteriaController* DisplayCriteriaController::GetInstance() {
-  // Intentionally leaked: blocks posted to the main queue may run at any
-  // time, including during shutdown.
+  // Intentionally leaked, with its Impl: blocks posted to the main queue
+  // refer to the Impl and may run at any time, including during shutdown.
   static DisplayCriteriaController* instance = new DisplayCriteriaController();
   return instance;
 }
 
-DisplayCriteriaController::DisplayCriteriaController() {
+DisplayCriteriaController::DisplayCriteriaController() : impl_(new Impl()) {}
+
+int DisplayCriteriaController::AddPlayer(SbMediaTransferId transfer_id) {
+  return impl_->AddPlayer(transfer_id);
+}
+
+void DisplayCriteriaController::SetPlayerBounds(int player_id,
+                                                const Rect& bounds) {
+  impl_->SetPlayerBounds(player_id, bounds);
+}
+
+void DisplayCriteriaController::RemovePlayer(int player_id) {
+  impl_->RemovePlayer(player_id);
+}
+
+DisplayCriteriaController::Impl::Impl() {
   // The observers are never removed: the controller lives as long as the
   // process. Every notification only triggers a reconcile on the main thread.
   NSNotificationCenter* center = NSNotificationCenter.defaultCenter;
@@ -183,7 +256,7 @@ DisplayCriteriaController::DisplayCriteriaController() {
                       object:nil
                        queue:main_queue
                   usingBlock:^(NSNotification* notification) {
-                    GetInstance()->OnNotification("app entered background");
+                    OnNotification("app entered background");
                   }];
   // WillEnterForeground is posted while the app is still in the background
   // state, so the app is only treated as foreground once it is active.
@@ -191,19 +264,18 @@ DisplayCriteriaController::DisplayCriteriaController() {
                       object:nil
                        queue:main_queue
                   usingBlock:^(NSNotification* notification) {
-                    GetInstance()->OnNotification("app became active");
+                    OnNotification("app became active");
                   }];
   [center
       addObserverForName:AVDisplayManagerModeSwitchSettingsChangedNotification
                   object:nil
                    queue:main_queue
               usingBlock:^(NSNotification* notification) {
-                GetInstance()->OnNotification(
-                    "display mode switch settings changed");
+                OnNotification("display mode switch settings changed");
               }];
 }
 
-int DisplayCriteriaController::AddPlayer(SbMediaTransferId transfer_id) {
+int DisplayCriteriaController::Impl::AddPlayer(SbMediaTransferId transfer_id) {
   const int player_id = next_player_id_++;
   const DisplayDynamicRange range = GetDynamicRange(transfer_id);
 
@@ -212,25 +284,26 @@ int DisplayCriteriaController::AddPlayer(SbMediaTransferId transfer_id) {
   EnsureCriteriaBuilt(range);
 
   dispatch_async(dispatch_get_main_queue(), ^{
-    GetInstance()->OnPlayerCreated(player_id, range);
+    OnPlayerCreated(player_id, range);
   });
   return player_id;
 }
 
-void DisplayCriteriaController::SetPlayerBounds(int player_id,
-                                                const Rect& bounds) {
+void DisplayCriteriaController::Impl::SetPlayerBounds(int player_id,
+                                                      const Rect& bounds) {
   dispatch_async(dispatch_get_main_queue(), ^{
-    GetInstance()->OnPlayerBoundsChanged(player_id, bounds);
+    OnPlayerBoundsChanged(player_id, bounds);
   });
 }
 
-void DisplayCriteriaController::RemovePlayer(int player_id) {
+void DisplayCriteriaController::Impl::RemovePlayer(int player_id) {
   dispatch_async(dispatch_get_main_queue(), ^{
-    GetInstance()->OnPlayerDestroyed(player_id);
+    OnPlayerDestroyed(player_id);
   });
 }
 
-void DisplayCriteriaController::EnsureCriteriaBuilt(DisplayDynamicRange range) {
+void DisplayCriteriaController::Impl::EnsureCriteriaBuilt(
+    DisplayDynamicRange range) {
   // The resource loader delegate below runs on the main queue, so building
   // the criteria on the main thread would deadlock.
   {
@@ -280,14 +353,14 @@ void DisplayCriteriaController::EnsureCriteriaBuilt(DisplayDynamicRange range) {
   criteria_.emplace(range, criteria);
 }
 
-AVDisplayCriteria* DisplayCriteriaController::GetCachedCriteria(
+AVDisplayCriteria* DisplayCriteriaController::Impl::GetCachedCriteria(
     DisplayDynamicRange range) {
   std::lock_guard<std::mutex> lock(criteria_mutex_);
   auto it = criteria_.find(range);
   return it == criteria_.end() ? nil : it->second;
 }
 
-int64_t DisplayCriteriaController::BeginUpdate() {
+int64_t DisplayCriteriaController::Impl::BeginUpdate() {
   SB_DCHECK(NSThread.isMainThread);
   const int64_t now_us = CurrentMonotonicTime();
   const Size screen_size = GetScreenSizeInPixels();
@@ -298,8 +371,9 @@ int64_t DisplayCriteriaController::BeginUpdate() {
   return now_us;
 }
 
-void DisplayCriteriaController::OnPlayerCreated(int player_id,
-                                                DisplayDynamicRange range) {
+void DisplayCriteriaController::Impl::OnPlayerCreated(
+    int player_id,
+    DisplayDynamicRange range) {
   SB_DCHECK(NSThread.isMainThread);
   const int64_t now_us = BeginUpdate();
   SB_LOG(INFO) << "Display criteria: player " << player_id << " created with "
@@ -308,8 +382,9 @@ void DisplayCriteriaController::OnPlayerCreated(int player_id,
   Reconcile(now_us);
 }
 
-void DisplayCriteriaController::OnPlayerBoundsChanged(int player_id,
-                                                      const Rect& bounds) {
+void DisplayCriteriaController::Impl::OnPlayerBoundsChanged(
+    int player_id,
+    const Rect& bounds) {
   SB_DCHECK(NSThread.isMainThread);
   const int64_t now_us = BeginUpdate();
 
@@ -328,7 +403,7 @@ void DisplayCriteriaController::OnPlayerBoundsChanged(int player_id,
   Reconcile(now_us);
 }
 
-void DisplayCriteriaController::OnPlayerDestroyed(int player_id) {
+void DisplayCriteriaController::Impl::OnPlayerDestroyed(int player_id) {
   SB_DCHECK(NSThread.isMainThread);
   const int64_t now_us = BeginUpdate();
   SB_LOG(INFO) << "Display criteria: player " << player_id << " destroyed.";
@@ -337,14 +412,14 @@ void DisplayCriteriaController::OnPlayerDestroyed(int player_id) {
   Reconcile(now_us);
 }
 
-void DisplayCriteriaController::OnNotification(const char* reason) {
+void DisplayCriteriaController::Impl::OnNotification(const char* reason) {
   SB_DCHECK(NSThread.isMainThread);
   const int64_t now_us = BeginUpdate();
   SB_LOG(INFO) << "Display criteria: " << reason << ".";
   Reconcile(now_us);
 }
 
-void DisplayCriteriaController::Reconcile(int64_t now_us) {
+void DisplayCriteriaController::Impl::Reconcile(int64_t now_us) {
   SB_DCHECK(NSThread.isMainThread);
   // The application state is the source of truth: blocks posted by players
   // can run after the app went to the background but before the
@@ -359,7 +434,7 @@ void DisplayCriteriaController::Reconcile(int64_t now_us) {
   ScheduleNextReconcile(now_us);
 }
 
-void DisplayCriteriaController::ApplyDesiredRange(
+void DisplayCriteriaController::Impl::ApplyDesiredRange(
     std::optional<DisplayDynamicRange> desired) {
   SB_DCHECK(NSThread.isMainThread);
   AVDisplayManager* manager = GetDisplayManager();
@@ -405,7 +480,7 @@ void DisplayCriteriaController::ApplyDesiredRange(
   }
 }
 
-void DisplayCriteriaController::ScheduleNextReconcile(int64_t now_us) {
+void DisplayCriteriaController::Impl::ScheduleNextReconcile(int64_t now_us) {
   SB_DCHECK(NSThread.isMainThread);
   // Every call supersedes the previous timer, which then does nothing when it
   // fires. This also cancels pending timers when the app goes to the
@@ -418,11 +493,11 @@ void DisplayCriteriaController::ScheduleNextReconcile(int64_t now_us) {
   const int64_t delay_us = std::max<int64_t>(*deadline_us - now_us, 0);
   dispatch_after(dispatch_time(DISPATCH_TIME_NOW, delay_us * NSEC_PER_USEC),
                  dispatch_get_main_queue(), ^{
-                   GetInstance()->OnTimer(generation);
+                   OnTimer(generation);
                  });
 }
 
-void DisplayCriteriaController::OnTimer(uint64_t generation) {
+void DisplayCriteriaController::Impl::OnTimer(uint64_t generation) {
   SB_DCHECK(NSThread.isMainThread);
   if (generation != timer_generation_) {
     return;

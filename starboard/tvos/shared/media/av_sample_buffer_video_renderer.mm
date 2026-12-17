@@ -235,6 +235,8 @@ bool AVSBVideoRenderer::CanAcceptMoreData() const {
 }
 
 void AVSBVideoRenderer::SetBounds(int z_index, const Rect& rect) {
+  SB_DCHECK(BelongsToCurrentThread());
+
   DisplayCriteriaController::GetInstance()->SetPlayerBounds(
       display_criteria_player_id_, rect);
 

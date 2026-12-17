@@ -396,9 +396,11 @@ void DisplayCriteriaController::ApplyDesiredRange(
       return;
     }
   }
-  // AVDisplayCriteria is immutable, so the copy kept by the manager is the
-  // same object: comparing pointers tells whether anything would change.
-  if (manager.preferredDisplayCriteria == criteria) {
+  // AVDisplayCriteria is immutable, so the copy kept by the manager is
+  // currently the same object. isEqual: also covers a tvOS version whose
+  // copy returns a distinct but equal object, and == covers nil.
+  AVDisplayCriteria* current = manager.preferredDisplayCriteria;
+  if (current == criteria || [current isEqual:criteria]) {
     return;
   }
 

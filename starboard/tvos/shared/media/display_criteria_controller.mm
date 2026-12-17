@@ -255,7 +255,10 @@ void DisplayCriteriaController::EnsureCriteriaBuilt(DisplayDynamicRange range) {
   NSURL* url = [NSURL URLWithString:kDummyMasterPlaylistUrl];
   // TODO: Support frame rate match if needed. Currently we use default value,
   // so that tvOS won't change display frame rate.
-  SBAVAssetResourceLoaderDelegate* delegate =
+  // The resource loader holds its delegate weakly, so |delegate| must stay
+  // alive until the criteria below are read. Without this, ARC may release
+  // it right after setDelegate:queue:, its last use.
+  NS_VALID_UNTIL_END_OF_SCOPE SBAVAssetResourceLoaderDelegate* delegate =
       [[SBAVAssetResourceLoaderDelegate alloc]
           initWithVideoRange:@(GetRangeName(range))
                    frameRate:kDisplayCriteriaDefaultFrameRate];

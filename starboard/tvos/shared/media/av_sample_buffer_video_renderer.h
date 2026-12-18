@@ -87,7 +87,6 @@ class AVSBVideoRenderer : public VideoRenderer, private JobQueue::JobOwner {
   AVSBVideoRenderer& operator=(const AVSBVideoRenderer&) = delete;
 
   void ReportError(const std::string& message);
-  void UpdatePreferredDisplayCriteria();
 
   void OnSampleBufferBuilderOutput(
       const scoped_refptr<AVSampleBuffer>& sample_buffer);
@@ -118,6 +117,9 @@ class AVSBVideoRenderer : public VideoRenderer, private JobQueue::JobOwner {
   std::queue<scoped_refptr<AVSampleBuffer>> video_sample_buffers_;
   JobQueue::JobToken enqueue_sample_buffers_job_token_ =
       JobQueue::JobToken::kUnscheduled;
+  // Set when the player first covers the screen. The criteria are then kept
+  // until it is destroyed, even when resized. Main thread only.
+  bool acquired_display_criteria_ = false;
 
   int64_t seek_to_time_ = 0;
   int64_t media_time_offset_ = 0;

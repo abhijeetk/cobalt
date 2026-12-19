@@ -154,10 +154,11 @@ UIWindow* GetPlatformWindow() {
 }
 
 // How long the criteria are kept after the last player is released, so that
-// an ad followed by its content does not switch through the default mode. On
-// device, the next player covered the screen at most about 300 ms after the
-// previous one was destroyed, so this leaves a margin of about 3 times.
-constexpr int64_t kClearDelayNs = 1'000 * NSEC_PER_MSEC;
+// the next player does not switch through the default mode. On device, an ad
+// followed by its content took up to about 300 ms, and a video followed by
+// another video's ad about 1.2 s, as that ad is fetched before its player is
+// created.
+constexpr int64_t kClearDelayNs = 2'000 * NSEC_PER_MSEC;
 
 struct Player {
   const void* id;

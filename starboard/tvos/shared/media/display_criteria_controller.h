@@ -25,9 +25,9 @@ namespace starboard {
 // players set the criteria:
 // - A player that covers the screen acquires the criteria for its content.
 //   The newest player that acquired them decides.
-// - When the last such player is released, the criteria are cleared 1 s
+// - When the last such player is released, the criteria are cleared 2 s
 //   later, unless another player acquires them first (an ad followed by its
-//   content).
+//   content, or the next video).
 // - The criteria are cleared while the app is in the background.
 
 // Builds the criteria for |transfer_id| once. This waits for the main thread,

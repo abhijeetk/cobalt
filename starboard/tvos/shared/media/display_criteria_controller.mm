@@ -153,9 +153,9 @@ UIWindow* GetPlatformWindow() {
 }
 
 // How long the criteria are kept after the last player is released, so that
-// an ad followed by its content does not switch through the default mode.
-// On device, the gap was at most about 300 ms.
-constexpr int64_t kClearDelayNs = 1'000 * NSEC_PER_MSEC;
+// the next player does not switch through the default mode. On device, the
+// gap was at most about 1.2 s, from a video to another video's ad.
+constexpr int64_t kClearDelayNs = 2'000 * NSEC_PER_MSEC;
 
 struct Player {
   const void* id;

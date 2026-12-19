@@ -22,7 +22,7 @@ namespace starboard {
 // Sets AVDisplayManager.preferredDisplayCriteria for AVSBVideoRenderer. With
 // "Match Dynamic Range" on, each change blanks the TV for a few seconds, so:
 // - The newest player that covered the screen sets the criteria.
-// - When the last such player is released, they are cleared 1 s later,
+// - When the last such player is released, they are cleared 2 s later,
 //   unless another player acquires them first.
 // - They are cleared while the app is in the background.
 

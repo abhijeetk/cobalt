@@ -175,8 +175,9 @@ struct State {
 
   // Main thread only. The players that covered the screen, oldest first.
   std::vector<Player> players;
-  // Incremented to cancel the pending clear, if any.
-  uint64_t clear_generation = 0;
+  // Main thread only. Bumped each time the last player is released, so that a
+  // delayed clear can tell whether a newer release has replaced it.
+  int last_release_id = 0;
 };
 
 // Intentionally leaked: blocks on the main queue refer to it and may run at
@@ -205,9 +206,9 @@ void SetCriteria(AVDisplayCriteria* criteria, const char* name) {
                << ".";
 }
 
-// Sets the criteria of the newest player, or clears them when there is none
+// Sets the criteria of the newest player. Clears them if there is no player
 // or the app is in the background.
-void ApplyNewestPlayerOrClear() {
+void ApplyCriteria() {
   const std::vector<Player>& players = GetState().players;
   if (players.empty() || UIApplication.sharedApplication.applicationState ==
                              UIApplicationStateBackground) {
@@ -239,7 +240,7 @@ void ObserveAppStateOnce() {
                   SB_LOG(INFO)
                       << "Display criteria: " << notification.name.UTF8String
                       << ".";
-                  ApplyNewestPlayerOrClear();
+                  ApplyCriteria();
                 }];
   }
 }
@@ -301,9 +302,8 @@ void AcquireDisplayCriteria(const void* player, SbMediaTransferId transfer_id) {
                << " covers the screen with " << GetRangeName(range) << ".";
   ObserveAppStateOnce();
   State& state = GetState();
-  ++state.clear_generation;
   state.players.push_back({player, range, criteria});
-  ApplyNewestPlayerOrClear();
+  ApplyCriteria();
 }
 
 void ReleaseDisplayCriteria(const void* player) {
@@ -317,15 +317,20 @@ void ReleaseDisplayCriteria(const void* player) {
   SB_LOG(INFO) << "Display criteria: player " << player << " released.";
   state.players.erase(it);
   if (!state.players.empty()) {
-    ApplyNewestPlayerOrClear();
+    ApplyCriteria();
     return;
   }
-  // Cancelled by the next AcquireDisplayCriteria().
-  const uint64_t generation = ++state.clear_generation;
+
+  // That was the last player. Clear the criteria kClearDelayNs later, unless
+  // a player acquires them in the meantime.
+  const int release_id = ++state.last_release_id;
   dispatch_after(dispatch_time(DISPATCH_TIME_NOW, kClearDelayNs),
                  dispatch_get_main_queue(), ^{
-                   if (generation == GetState().clear_generation) {
-                     ApplyNewestPlayerOrClear();
+                   // Skip if a player acquired the criteria, or if a newer
+                   // release scheduled its own clear.
+                   if (GetState().players.empty() &&
+                       GetState().last_release_id == release_id) {
+                     SetCriteria(nil, "default");
                    }
                  });
 }

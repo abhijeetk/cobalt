@@ -217,30 +217,30 @@ void ApplyCriteria() {
 }
 
 void ObserveAppStateOnce() {
+  // Main thread only, so |observing| needs no lock.
+  SB_DCHECK(NSThread.isMainThread);
   static bool observing = false;
   if (observing) {
     return;
   }
   observing = true;
+  void (^on_app_state)(NSNotification*) = ^(NSNotification* notification) {
+    SB_LOG(INFO) << "Display criteria: " << notification.name.UTF8String << ".";
+    ApplyCriteria();
+  };
   // DidEnterBackground rather than WillResignActive, which also fires for
   // overlays that do not leave the app. DidBecomeActive rather than
   // WillEnterForeground, which is posted while the app is still in the
   // background state.
-  for (NSNotificationName name in @[
-         UIApplicationDidEnterBackgroundNotification,
-         UIApplicationDidBecomeActiveNotification
-       ]) {
-    [NSNotificationCenter.defaultCenter
-        addObserverForName:name
-                    object:nil
-                     queue:NSOperationQueue.mainQueue
-                usingBlock:^(NSNotification* notification) {
-                  SB_LOG(INFO)
-                      << "Display criteria: " << notification.name.UTF8String
-                      << ".";
-                  ApplyCriteria();
-                }];
-  }
+  NSNotificationCenter* center = NSNotificationCenter.defaultCenter;
+  [center addObserverForName:UIApplicationDidEnterBackgroundNotification
+                      object:nil
+                       queue:NSOperationQueue.mainQueue
+                  usingBlock:on_app_state];
+  [center addObserverForName:UIApplicationDidBecomeActiveNotification
+                      object:nil
+                       queue:NSOperationQueue.mainQueue
+                  usingBlock:on_app_state];
 }
 
 }  // namespace
